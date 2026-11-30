@@ -7409,7 +7409,7 @@ function jmScene(g,C,t,gy){
   // la boîte sous blister (carton derrière), l'adversaire, la coque transparente devant
   if(drop!==null){const by=gy+drop;jmCard(g,JM.OX2,by,d)}
   if(t<CINE_FIN){const dir=(t>=109&&t<113)?1:-1;actor(g,d,C.pd,ox,gy,dir,S,{flash:C.imp>0,dmg})}
-  else{const wig=(t>=136&&t<146)?Math.sin(t*2.4)*2.5:0;actor(g,d,P.stiff,JM.OX2+wig,gy-64,-1,S*0.84,{dmg,googly:true})}
+  else{const wig=(t>=136&&t<146)?Math.sin(t*2.4)*2.5:0;actor(g,d,P.stiff,JM.OX2+wig,gy-60,-1,S*0.72,{dmg,googly:true})}
   if(drop!==null)jmShellFront(g,JM.OX2,gy+drop);
   // devant
   const front=[];if(J.z>=0)front.push([J.z,drawJ]);if(Kp&&Kp.z>=0)front.push([Kp.z,drawK]);front.sort((p,q)=>p[0]-q[0]);for(const f of front)f[1]();
