@@ -325,7 +325,7 @@ canvas#c{position:absolute;display:block}
   <div class="logo"><div class="t1">Fighter</div><div class="t2">Khey</div></div>
   <div class="press">APPUIE SUR L'ÉCRAN</div>
   <div class="ver l">9 COMBATTANTS · 11 À VENIR</div>
-  <div class="ver">V6.7</div>
+  <div class="ver">V6.7.1</div>
 </div>
 
 <div class="screen" id="sMenu">
@@ -339,7 +339,7 @@ canvas#c{position:absolute;display:block}
     <div class="mi" data-mode="options" data-ic="◐" data-t="Options" data-desc="Musique, bruitages, voix de l'annonceur, sang et blessures, et le juke-box pour écouter toutes les musiques du jeu."><i>06</i>Options</div>
   </div>
   <div class="mright"><div class="mcard" id="mcard"><div class="ic" id="mcIc"></div><div class="ct" id="mcT"></div><div class="cd" id="mcD"></div><div class="tag" id="mcTag">BIENTÔT</div></div></div>
-  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V6.7</span></div>
+  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V6.7.1</span></div>
 </div>
 
 <div class="screen" id="sOptions">
@@ -1340,7 +1340,7 @@ function renderHot(id,bg){
   const T=TRACKS[id],spb=T.spb||16,sp=60/T.bpm/(spb/4);
   return mjAdd(ck,spb*sp+1.8,spb,s=>{const t=0.01+s*sp;if(s%2===1)DR.h(t,0.5);if(s===0)DR.x(t,0.45);if(s%(spb/4)===0)DR.k(t,0.55)},0,!bg);
 }
-function musIsArena(id){return id==="train"||ARENA_MUS.indexOf(id)>=0}
+function musIsArena(id){return id==="train"||ARENA_MUS.indexOf(id)>=0||/^co[a-z]/.test(id)&&id!=="comice"}
 // morceau qui va être joué : son début est attendu tout de suite, le reste est préparé d'avance
 function musPrefetch(id){
   if(!AC||!TRACKS[id])return;const T=TRACKS[id],ar=musIsArena(id);
@@ -8985,15 +8985,15 @@ const CO_FREE={guss:[["X","Je filmais… un fantôme ?"],["X","Non. C'était MOI
   crouzet:[["X","J'te rappelle, frérot…"]],leo:[["X","Ayaaa… j'ai rien vu passer."]],flo:[["X","La Mégane a calé."]],semi:[["X","J'avais mon casque…"]],stm:[["X","GG. Pense à t'abonner."]]};
 // --- les six chapitres (sections = combats à des endroits précis de la map ; talks = messages de Kev1 au talkie) ---
 const CO_LV=[
- {n:"La Promenade",map:"prom",len:11400,tease:"Le soleil se couche sur la Prom. Tout le monde a le nez sur l'appli MOI. Réveillez-les, du Négresco au port.",goal:"La Prom au coucher du soleil, puis Crouzet",
+ {n:"La Promenade",sub:"Le soir, au bord de la mer",map:"prom",len:11400,tease:"Le soleil se couche sur la Prom. Tout le monde a le nez sur l'appli MOI. Réveillez-les, du Négresco au port.",goal:"La Prom au coucher du soleil, puis Crouzet",
   boss:"crouzet",mobs:"walker selfie jogger casque",food:"socca",
   intro:[["K","Ici Kev1. Vous m'entendez ?"],["K","L'appli MOI a pris toute la ville."],["K","Elle te montre que toi. Et elle te vide."],["A","On les réveille comment ?"],["K","À l'ancienne. Une bonne baffe."]],
-  talks:[[1900,"K","Les selfies : tournez-leur le dos !"],[3300,"K","Cassez les poubelles : y a de la socca."],[6000,"K","Une mascotte ? Même elle a l'appli…"],[8400,"K","Crouzet n'est plus très loin."],[10300,"K","Je le vois. Il parle à son écran."]],
+  talks:[[420,"K","Ta croix : tu marches aussi vers le fond."],[1200,"K","Fonce sur un sans-âme : tu l'attrapes."],[1900,"K","Les selfies : tournez-leur le dos !"],[3300,"K","Les chaises bleues, ça glisse loin !"],[4400,"K","Cassez les poubelles : y a de la socca."],[6000,"K","Une mascotte ? Même elle a l'appli…"],[8400,"K","Crouzet n'est plus très loin."],[10300,"K","Je le vois. Il parle à son écran."]],
   secs:[[700,[["walker",3]],[["walker",3],["selfie",1]]],[2200,[["walker",3],["jogger",2]],[["selfie",2],["walker",3]]],[3700,[["jogger",3],["walker",2]],[["casque",1],["walker",3]]],
     [5200,[["selfie",2],["jogger",2],["walker",2]],[["casque",1],["jogger",2],["selfie",1]]],[6300,[["walker",2]],[["mascotte",1],["walker",2]]],
     [7700,[["jogger",3],["selfie",2]],[["casque",2],["walker",3]]],[9100,[["walker",4],["jogger",2]],[["selfie",2],["casque",1],["jogger",2]]],[-1,[["walker",3],["jogger",2]]]],
   outro:[["K","Direction le Vieux-Nice."]]},
- {n:"Le Vieux-Nice",map:"vn",len:11600,tease:"La nuit dans les ruelles. Les livreurs foncent, les perches à selfie tapent de loin. Léo vous attend.",goal:"Les ruelles la nuit, puis Léo",
+ {n:"Le Vieux-Nice",sub:"La nuit, dans les ruelles",map:"vn",len:11600,tease:"La nuit dans les ruelles. Les livreurs foncent, les perches à selfie tapent de loin. Léo vous attend.",goal:"Les ruelles la nuit, puis Léo",
   boss:"leo",mobs:"walker livreur touriste casque",food:"pissaladiere",
   intro:[["K","Le Vieux-Nice. Ruelles étroites."],["K","Attention aux livreurs pressés."],["B","Comme d'habitude, quoi."]],
   talks:[[2000,"K","Les perches à selfie tapent loin !"],[4400,"K","Saute par-dessus les livreurs."],[6800,"K","Ça sent la socca… et le piège."],[9000,"K","Léo est dans le coin. Je le sens."]],
@@ -9001,7 +9001,7 @@ const CO_LV=[
     [5300,[["livreur",2],["touriste",2]],[["casque",2],["walker",2]]],[6700,[["walker",4],["touriste",1]],[["livreur",2],["casque",1],["walker",2]]],
     [8200,[["touriste",3],["walker",2]],[["livreur",3],["casque",1]]],[9700,[["casque",2],["touriste",2]],[["walker",4],["livreur",2]]],[-1,[["walker",3],["touriste",1]]]],
   outro:[["K","On file au port."]]},
- {n:"Le port",map:"port",len:11800,tease:"Le lever du jour sur le port. Les dockers lancent des caisses, les drones piquent du ciel. Et Flo sort la Mégane.",goal:"Le port à l'aube, puis Flo",
+ {n:"Le port",sub:"À l'aube, sur les quais",map:"port",len:11800,tease:"Le lever du jour sur le port. Les dockers lancent des caisses, les drones piquent du ciel. Et Flo sort la Mégane.",goal:"Le port à l'aube, puis Flo",
   boss:"flo",mobs:"docker drone livreur walker",food:"panbagnat",
   intro:[["K","Le port, au lever du jour."],["K","Les dockers lancent des caisses."]],
   talks:[[2100,"K","Des drones ! Sautez pour les taper."],[4600,"K","Les caisses tombent : écartez-vous !"],[7000,"K","Même les pêcheurs ont l'appli…"],[9300,"K","J'entends un moteur. Une Mégane ?"]],
@@ -9009,7 +9009,7 @@ const CO_LV=[
     [5500,[["livreur",2],["drone",2],["walker",2]],[["docker",1],["drone",3]]],[6900,[["walker",4]],[["docker",2],["livreur",1],["drone",2]]],
     [8400,[["drone",4],["walker",2]],[["docker",2],["walker",3]]],[9900,[["livreur",3],["docker",1]],[["drone",3],["walker",3],["docker",1]]],[-1,[["drone",2],["walker",2]]]],
   outro:[["K","Au Château. Par les escaliers."]]},
- {n:"La colline du Château",map:"chateau",len:11600,tease:"Grand soleil sur la colline. Ils filment la cascade sans la regarder. Semi joue sur un banc, au wifi gratuit.",goal:"La colline en plein jour, puis Semi",
+ {n:"La colline du Château",sub:"En plein jour, tout là-haut",map:"chateau",len:11600,tease:"Grand soleil sur la colline. Ils filment la cascade sans la regarder. Semi joue sur un banc, au wifi gratuit.",goal:"La colline en plein jour, puis Semi",
   boss:"semi",mobs:"jogger touriste drone selfie",food:"tourte",
   intro:[["K","La colline du Château."],["K","Wifi gratuit partout… Méfiance."]],
   talks:[[2000,"K","Ils filment la cascade sans la voir."],[4500,"K","Les joggeurs arrivent par-derrière !"],[6900,"K","Regardez la vue ! Eux, non."],[9200,"K","Semi est là-haut. Sur un banc."]],
@@ -9017,7 +9017,7 @@ const CO_LV=[
     [5400,[["walker",3],["selfie",2]],[["jogger",3],["drone",2]]],[6800,[["touriste",3],["jogger",2]],[["drone",3],["selfie",2]]],
     [8300,[["jogger",4],["selfie",1]],[["touriste",2],["drone",2],["walker",2]]],[9800,[["selfie",3],["touriste",2]],[["jogger",3],["drone",3]]],[-1,[["jogger",2],["selfie",1]]]],
   outro:[["K","Son studio est sur l'avenue."]]},
- {n:"L'avenue",map:"avenue",len:12000,tease:"Le soir, les néons de l'avenue. La boutique MOI recrute des fans, le modo bannit tout le monde. En haut : le Streamer Masqué.",goal:"L'avenue au soir, puis le Streamer Masqué",
+ {n:"L'avenue",sub:"Le soir, sous les néons",map:"avenue",len:12000,tease:"Le soir, les néons de l'avenue. La boutique MOI recrute des fans, le modo bannit tout le monde. En haut : le Streamer Masqué.",goal:"L'avenue au soir, puis le Streamer Masqué",
   boss:"stm",mobs:"fan walker selfie casque",food:"socca",
   intro:[["K","L'avenue. Le tram, les boutiques."],["K","Et la boutique MOI… fermez-la."]],
   talks:[[2200,"K","Les fans arrivent par paquets."],[4300,"K","Le modo bannit d'un coup. Évitez !"],[7200,"K","La file devant MOI fait le tour."],[9500,"K","Le studio est au dernier étage."]],
@@ -9025,7 +9025,7 @@ const CO_LV=[
     [5600,[["fan",4],["selfie",1]],[["casque",2],["fan",2]]],[7100,[["walker",3],["fan",3]],[["casque",1],["selfie",2],["fan",2]]],
     [8600,[["fan",5]],[["modo",1],["fan",3]]],[10100,[["casque",2],["fan",3]],[["selfie",2],["walker",3],["fan",2]]],[-1,[["fan",3]]]],
   outro:[["K","Le fort. Dernière étape."]]},
- {n:"L'antenne",map:"fort",len:11800,tease:"L'orage sur le fort. Toute l'appli MOI part d'une antenne géante. Le Grand Sans-Âme la garde.",goal:"Le fort sous l'orage, puis le Grand Sans-Âme",
+ {n:"L'antenne",sub:"Sous l'orage, au sommet",map:"fort",len:11800,tease:"L'orage sur le fort. Toute l'appli MOI part d'une antenne géante. Le Grand Sans-Âme la garde.",goal:"Le fort sous l'orage, puis le Grand Sans-Âme",
   boss:"giant",mobs:"walker casque drone modo",food:"panbagnat",
   intro:[["K","L'antenne du fort. Sous l'orage."],["K","Tout le signal part d'ici."]],
   talks:[[2200,"K","Ils sont tous là. Tenez bon !"],[4700,"K","Les drones gardent l'antenne."],[7100,"K","On voit l'antenne ! Courage."],[9600,"K","C'est lui. Le Grand Sans-Âme."]],
@@ -9071,15 +9071,15 @@ function coStart(opt){
 function coBossId(C,id){if(id==="giant")return id;const H=coHeroes().map(h=>h.d.id);if(!H.includes(id))return id;return CO_SUBS.find(s=>!H.includes(s)&&s!==id&&rosterById(s))||id}
 function coLoad(lv,retry){const C=G.co,L=CO_LV[lv];
   C.lv=lv;C.L=lv;C.E=C.E.filter(e=>e.tm===0);C.P=[];C.HZ=[];C.N=[];C.tk=null;C.rd=null;C.wv=null;C.boss=null;C.fl=null;C.sup=null;C.card=null;C.fade=18;C.room=false;
-  C.cx=0;C.lock=null;C.sec=0;C.ti=0;C.go=0;C.lives=C.nH>1?4:3;C.bossId=coBossId(C,L.boss);
-  for(const h of coHeroes()){h.hp=h.mh;h.st="walk";h.t=0;h.vx=0;h.vz=0;h.vy=0;h.air=0;h.y=0;h.inv=0;h.rsp=0;h.atk=null;h.cd=0;h.dir=1;h.gc=0;
+  C.cx=0;C.lock=null;C.sec=0;C.ti=0;C.go=0;C.lives=C.nH>1?4:3;C.bossId=coBossId(C,L.boss);C.tt=0;C.ll=0;C.res=null;
+  for(const h of coHeroes()){h.ck=h.kills;h.bc=0;h.rv=0;h.rvA=0;h.hp=h.mh;h.st="walk";h.t=0;h.vx=0;h.vz=0;h.vy=0;h.air=0;h.y=0;h.inv=0;h.rsp=0;h.atk=null;h.cd=0;h.dir=1;h.gc=0;
     h.x=-80-h.side*70;h.z=h.side?650:575;h.tx=260-h.side*90}
   // poubelles et caisses à casser le long de la route (toujours aux mêmes endroits pour les deux joueurs)
-  {let x=520;const kinds=L.map==="port"?["caisse","caisse","poubelle"]:L.map==="avenue"?["carton","poubelle","carton"]:L.map==="vn"?["caisse","poubelle","carton"]:["poubelle","poubelle","carton"];
+  {let x=520;const kinds=L.map==="port"?["caisse","caisse","poubelle"]:L.map==="avenue"?["carton","poubelle","carton"]:L.map==="vn"?["caisse","poubelle","carton"]:L.map==="prom"?["chaise","poubelle","chaise"]:["poubelle","poubelle","carton"];
     while(x<L.len-900){x+=520+((coR(C)*420)|0);const z=BE_ZT+18+((coR(C)*(BE_ZB-BE_ZT-40))|0),k=kinds[(coR(C)*3)|0];
       C.E.push({id:C.nid++,tm:2,k,d:{b:1,h:0.5,stats:{def:50}},s:1,H:0.5,x,z,y:0,vx:0,vz:0,vy:0,air:0,dir:1,hp:2,mh:2,st:"idle",t:0,inv:0,ft:0,food:coR(C)<0.6})}}
   C.ph="in";C.pt=0;C.retry=!!retry;
-  try{musicPlay(ARENA_MUS[arenaIdx(L.map)]||"prom")}catch(e){}
+  try{musicPlay(CO_MUS[L.map]||"prom")}catch(e){}
 }
 /* --- entrées : en ligne, les touches des deux téléphones (rollback) ; seul, l'écran tactile ou le clavier --- */
 function coInp(h){if(h.ib)return ibInput(h.ib);if(h.side===0)return humanInput();return {}}
@@ -9090,7 +9090,7 @@ function coStep(){
   if(G.online&&LS&&LS.curW){for(const h of coHeroes())if(h.ib)ibApply(h.ib,LS.curW[h.side],G.frame)}
   if(hitstop>0){hitstop--;return}
   if(C.fade>0)C.fade--;if(C.go>0)C.go--;
-  C.pt++;
+  C.pt++;if(C.ph==="walk"||C.ph==="fight"||C.ph==="bossIn")C.tt++;
   coPhase(C);if(!G||G.co!==C)return;
   if(C.rd){C.rd.t++;if(C.rd.t>=C.rd.need){C.rd.i++;C.rd.t=0;if(C.rd.i>=C.rd.L.length)C.rd=null;else C.rd.need=coNeed(C.rd.L[C.rd.i][1])}}
   for(const n of C.N){const dx=n.tx-n.x;if(Math.abs(dx)>1.5){const s=dx>0?1:-1;n.x+=s*Math.min(4.4,Math.abs(dx));n.dir=s;n.wp+=0.21}else{n.x=n.tx;n.wp=0}}
@@ -9119,19 +9119,21 @@ function coCam(C){if(C.room)return;const L=CO_LV[C.lv],H=coHeroes().filter(h=>h.
 /* --- les phases d'un chapitre --- */
 function coPhase(C){const L=CO_LV[C.lv],H=coHeroes();
   if(C.tk){coTalkStep(C);return}
-  if(C.ph==="in"){if(C.pt===2&&!C.retry)announce("CHAPITRE "+(C.lv+1),90);
-    if(H.every(h=>h.tx==null)&&C.pt>40){for(const h of H){h.st="idle";h.vx=0}coTalk(C,L.intro,"walk")}return}
+  if(C.ph==="in"){
+    if(H.every(h=>h.tx==null)&&C.pt>(C.retry?40:175)){for(const h of H){h.st="idle";h.vx=0}coTalk(C,L.intro,"walk")}return}
   if(C.ph==="fight"){coSpawner(C);return}
   if(C.ph==="bossIn"){const b=C.E.find(e=>e.id===C.boss);if(b&&C.pt>40&&Math.abs(b.x-b.tx)<5){C.ph="boss";coTalk(C,(CO_BOSS[C.bossId]||CO_BOSS[L.boss]).start,"boss")}return}
   if(C.ph==="freed"){if(C.pt===70)for(const h of H)coRevive(h,true);
     if(C.pt===110){const B=CO_BOSS[C.bossId],fr=B?B.freed:(CO_FREE[C.bossId]||[["X","Merci…"]]).concat(CO_BOSS[L.boss].freed.slice(-1));coTalk(C,fr,"freed")}return}
   if(C.ph==="clear"){
     if(C.pt===2){announce(C.lv===CO_LV.length-1?"L'ANTENNE EST TOMBÉE !":"CHAPITRE TERMINÉ !",110,true);try{SFX.cheer()}catch(e){}for(const h of H){coRevive(h,true);h.st="win";h.t=0;h.vx=0;h.vz=0}}
-    if(C.pt===120)coTalk(C,L.outro||[],"outro");return}
+    if(C.pt===110)C.res=1;
+    if(C.pt>150&&C.pt<379){for(const h of H){const p=coInp(h);if(p.lp||p.hp){coUse(h,"lp");coUse(h,"hp");C.pt=379}}}
+    if(C.pt===380){C.res=null;coTalk(C,L.outro||[],"outro")}return}
   if(C.ph==="next"){if(C.pt===30){if(C.lv>=CO_LV.length-1){coEpilogue(C);return}coLoad(C.lv+1,false)}return}
   if(C.ph==="epi"){if(C.pt===60)coTalk(C,CO_EPI,"end");return}
   if(C.ph==="end"){if(C.card)C.card.t++;if(C.pt===330&&!C.done){C.done=true;coFinish(true)}return}
-  if(C.ph==="over"){if(C.pt===2){announce("TOUS K.-O. !",130,true);try{musicStop();musicPlay("defeat")}catch(e){}}
+  if(C.ph==="over"){if(C.pt===2){announce("TOUS K.-O. !",130,true);try{if(!RB_REPLAY){musicStop();musicPlay("defeat")}}catch(e){}}
     if(C.pt===244)coCheckpoint(C);return}
 }
 function coClear(C){C.ph="clear";C.pt=0;const p=stLoad();p.coop=Math.max(p.coop||0,C.lv+1);stSave(p)}
@@ -9144,7 +9146,7 @@ function coWave(C,i){const L=CO_LV[C.lv],s=L.secs[C.sec],W0=s[1+i];
   C.wv={i,q,t:20,side:coR(C)<0.5?-1:1};
   if(i===0&&C.sec>0)announce("COMBAT !",50)}
 function coSectionDone(C){const L=CO_LV[C.lv];C.wv=null;
-  if(C.sec===L.secs.length-1){const b=coSpawnBoss(C);C.boss=b.id;C.ph="bossIn";C.pt=0;announce("BOSS",80,true);return}
+  if(C.sec===L.secs.length-1){const b=coSpawnBoss(C);C.boss=b.id;C.ph="bossIn";C.pt=0;announce("BOSS",80,true);try{musicPlay("coboss")}catch(e){}return}
   C.sec++;C.lock=null;C.ph="walk";C.pt=0;C.go=240;announce("GO →",60)}
 function coSpawner(C){const w=C.wv;if(!w)return;
   const act=C.E.filter(coActive).length,mx=C.nH>1?7:5;
@@ -9193,13 +9195,18 @@ function coEpilogue(C){C.room=true;C.ph="epi";C.pt=0;C.fade=24;C.E=C.E.filter(e=
   try{musicPlay("cafe")}catch(e){}}
 function coCheckpoint(C){const L=CO_LV[C.lv];C.E=C.E.filter(e=>e.tm!==1);C.P=[];C.HZ=[];C.lives=C.nH>1?4:3;C.fade=20;
   for(const h of coHeroes()){h.hp=h.mh;h.st="idle";h.t=0;h.y=0;h.air=0;h.vx=0;h.vz=0;h.inv=60;h.rsp=0;h.x=C.cx+260-h.side*90;h.z=h.side?650:575}
-  try{musicPlay(ARENA_MUS[arenaIdx(L.map)]||"prom")}catch(e){}
+  try{musicPlay(CO_MUS[L.map]||"prom")}catch(e){}
   if(C.boss!=null){C.boss=null;coSectionDone(Object.assign(C,{sec:L.secs.length-1}))}
   else if(C.lock!=null){coSection(C)}else{C.ph="walk";C.pt=0}}
 /* --- héros --- */
 function coHero(e,inp){const C=G.co;
   if(e.inv>0)e.inv--;if(e.ft>0)e.ft--;if(e.cd>0)e.cd--;
-  if(e.st==="dead"){e.vx*=0.8;if(e.rsp>0&&--e.rsp===0)coRespawn(e);coPhys(e);return}
+  if(e.st==="dead"){e.vx*=0.8;
+    // ton pote reste à côté de toi : il te relève (plus vite qu'un retour du ciel, et même quand il n'y a plus de vies)
+    const mate=C.ph==="over"?null:coHeroes().find(h=>h!==e&&h.st!=="dead"&&h.st!=="drop"&&Math.abs(h.x-e.x)<90&&Math.abs(h.z-e.z)<45);e.rvA=mate?1:0;
+    if(e.rsp>0){e.rsp-=mate?3:1;if(e.rsp<=0){e.rsp=0;if(mate)coReviveHere(e,false);else coRespawn(e)}}
+    else if(mate){e.rv=(e.rv||0)+1;if(e.rv>=240)coReviveHere(e,true)}else e.rv=Math.max(0,(e.rv||0)-2);
+    coPhys(e);return}
   if(!(C.ph==="fight"||C.ph==="walk")||C.tk){
     if(e.tx!=null&&(e.st==="walk"||e.st==="idle")){const dx=e.tx-e.x;if(Math.abs(dx)>2){e.st="walk";e.dir=dx>0?1:-1;e.vx=e.dir*Math.min(4.2,Math.abs(dx));e.vz=0;e.wp+=0.21}else{e.x=e.tx;e.tx=null;e.vx=0;e.st="idle";e.dir=1}coPhys(e);return}
     inp={}}
@@ -9264,6 +9271,9 @@ function coHitCheck(e,A){const C=G.co,h=e.H;let x1=e.x+e.dir*A.hb[0]*h,x2=e.x+e.
 // un coup qui porte : dégâts, jauge, étincelles, réaction
 function coHit(a,d,A,dmgX,dirX){const C=G.co;
   const q=coFXp(d),dir0=dirX!=null?dirX:(a.x<=d.x?1:-1);
+  // une chaise bleue de la Prom : on ne la casse pas, elle part en glissant et renverse ceux qu'elle touche
+  if(d.tm===2&&d.k==="chaise"){d.st="gone";C.P.push({kind:"chair",x:d.x+dir0*10,z:d.z,y:-14,vx:dir0*14,life:70,r:30,tm:0,ah:{},pierce:3,dmg:70,owner:a.tm===0?a:null,rot:0,lane:1.6,col:"#3d8bd9"});
+    try{SFX.whoosh()}catch(x){}hitstop=Math.max(hitstop,4);const q2=coFXp(d);dust(q2.x,q2.y,5);return}
   if(d.tm===2){d.hp--;d.ft=8;spark(d.x,d.z-40,"#fff",0.7);try{SFX.hitL()}catch(x){}hitstop=Math.max(hitstop,3);
     if(d.hp<=0){d.st="gone";for(let i=0;i<10;i++)fx.parts.push({x:d.x+rnd(-20,20),y:d.z-30+rnd(-20,10),vx:rnd(-4,4)+dir0*2,vy:rnd(-7,-2),life:30,max:30,col:d.k==="poubelle"?"#3f7a4a":"#b98a52",r:rnd(3,6),spark:true});
       if(d.food){const L=CO_LV[C.lv];C.E.push({id:C.nid++,tm:3,k:L.food,d:{b:1,h:0.3},s:1,H:0.3,x:d.x,z:d.z,y:0,vx:0,vz:0,vy:0,air:0,dir:1,hp:1,mh:1,st:"idle",t:0,inv:0,ft:0})}}return}
@@ -9272,7 +9282,8 @@ function coHit(a,d,A,dmgX,dirX){const C=G.co;
   else dmg=Math.round(dmg*(a.dm||1)*(1.3-(d.d.stats?d.d.stats.def:70)/100*0.6));
   if(d.tm===0&&d.st==="super")return;
   d.hp=Math.max(0,d.hp-dmg);d.ft=6;
-  if(a.tm===0){a.mt=Math.min(100,a.mt+dmg*0.11);a.cmb=a.cmbT>0?a.cmb+1:1;a.cmbT=70;d.lh=a.side}
+  if(d.boss&&!d.p2&&d.hp>0&&d.hp<d.mh*0.5)coEnrage(d);
+  if(a.tm===0){a.mt=Math.min(100,a.mt+dmg*0.11);a.cmb=a.cmbT>0?a.cmb+1:1;a.cmbT=70;d.lh=a.side;if(a.cmb>(a.bc||0))a.bc=a.cmb}
   if(d.tm===0)d.mt=Math.min(100,d.mt+dmg*0.09);
   const big=A.big||A.down||dmg>=70,hy=q.y-(d.st==="down"?50:120)*d.H;
   spark(d.x-dir0*14,hy,big?"#ffcf33":"#fff",big?1.25:0.85);impactFX(d.x-dir0*14,hy,dir0,big,big?"#fff3c4":"#ffffff",q);
@@ -9293,7 +9304,7 @@ function coDownish(e){const C=G.co;
   e.t++;e.vx*=0.6;
   if(e.hp<=0){
     if(e.tm===0){e.st="dead";e.t=0;e.rsp=C.lives>0?150:0;return}
-    if(e.boss){if(e.t>=40){e.st="freed";e.t=0;e.col=e.d.col||e.col;e.vx=0;C.ph="freed";C.pt=0;if(e.k==="boss")C.freedIds.push(e.d.id);
+    if(e.boss){if(e.t>=40){e.st="freed";e.t=0;e.col=e.d.col||e.col;e.vx=0;C.ph="freed";C.pt=0;try{musicPlay("victory")}catch(x){}if(e.k==="boss")C.freedIds.push(e.d.id);
         for(const o of C.E)if(o.tm===1&&o!==e&&coLive(o)){coKnock(o,o.x<e.x?-1:1,6);o.hp=0}
         floatTxt(e.x,e.z-260*e.H,"!","#ffe14a",44)}return}
     if(e.t>=34){e.st="awake";e.t=0;if(e.lh>=0){C.kills[e.lh]++;const h=coHeroes().find(x=>x.side===e.lh);if(h)h.kills++}
@@ -9302,7 +9313,13 @@ function coDownish(e){const C=G.co;
       else floatTxt(e.x,e.z-215*e.H,["HEIN ?","OÙ JE SUIS ?","OH !","MERCI !","J'AVAIS RIEN VU…"][(e.id*7)%5],"#fff6cf")}
     return}
   if(e.t>=38){e.st="getup";e.t=0;e.inv=22}}
-function coRespawn(e){const C=G.co;if(C.lives<=0||C.ph==="over"){e.rsp=0;return}C.lives--;
+function coReviveHere(e,free){const C=G.co;if(!free){if(C.lives<=0){e.rsp=0;return}C.lives--;C.ll++}
+  e.hp=free?Math.round(e.mh*0.5):e.mh;e.st="getup";e.t=0;e.inv=90;e.y=0;e.air=0;e.vx=0;e.vz=0;e.rsp=0;e.rv=0;e.rvA=0;
+  floatTxt(e.x,e.z-240*e.H,"RELEVÉ !","#5ff2ff",34);try{SFX.select()}catch(x){}}
+// à mi-vie, le boss s'énerve : il va plus vite, sort son coup plus souvent et appelle du renfort une fois
+function coEnrage(e){const C=G.co;e.p2=1;e.spd*=1.15;e.sg=Math.min(e.sg||0,40);floatTxt(e.x,e.z-260*e.H,"IL S'ÉNERVE !","#ff3b1f",36);shake=Math.max(shake,8);
+  const ks=CO_LV[C.lv].mobs.split(" ").filter(k=>!CO_MOB[k].mini);const n=C.nH>1?3:2;for(let i=0;i<n;i++)coSpawn(C,ks[i%ks.length],i%2?1:-1)}
+function coRespawn(e){const C=G.co;if(C.lives<=0||C.ph==="over"){e.rsp=0;return}C.lives--;C.ll++;
   const mate=coHeroes().find(h=>h!==e&&h.st!=="dead");
   e.hp=e.mh;e.st="drop";e.t=0;e.air=1;e.y=-520;e.vy=0;e.vx=0;e.vz=0;e.inv=150;e.x=mate?Math.max(C.cx+80,Math.min(C.cx+BE_VW-80,mate.x-60*mate.dir)):C.cx+300;e.z=mate?mate.z:600;
   announce("ON REVIENT !",60)}
@@ -9342,6 +9359,7 @@ function coProjStep(C){
     if(p.kind==="paint"||p.kind==="grenade"||p.kind==="crate"){p.vy=(p.vy||0)+0.5;p.y+=p.vy;if(p.y>=-12){coBoom(C,p);p.life=0;continue}}
     if(p.kind==="boxrang"){p.age=(p.age||0)+1;p.sp+=0.42;if(p.age>24&&!p.ret)p.ret=1;if(p.ret){const o=p.owner;if(o){const dx=o.x-p.x;p.vx=(dx>0?1:-1)*13;if(Math.abs(dx)<26){p.life=0;continue}}}}
     if(p.kind==="cam"||p.kind==="palm"||p.kind==="ghost")p.age=(p.age||0)+1;
+    if(p.kind==="chair"){p.vx*=0.975;if(Math.abs(p.vx)<2.6){p.life=0;dust(p.x,p.z,6);continue}}
     if(p.life<=0)continue;
     for(const o of C.E){if(o.tm===p.tm||p.ah[o.id]||!coHittable(o)||(o.tm===2&&p.tm!==0)||Math.abs(o.z-p.z)>BE_LANE*(p.lane||1.1)*(o.s||1))continue;const r=coHurt(o);
       if(p.kind==="wave"&&o.air)continue;
@@ -9431,7 +9449,7 @@ function coBoss(e){const C=G.co;
     if(Math.abs(dz)>8){if(dz>0)inp.down=1;else inp.up=1}
     if(ad>170&&e.cd<=0&&r<0.04&&Math.abs(dz)<16)inp.sp=1;
     else if(ad>92){if(f>0)inp.right=1;else inp.left=1;if(r<0.006&&ad<300)inp.th=1}
-    else if(e.ai.cd<=0&&T.st!=="down"&&T.st!=="dead"&&Math.abs(dz)<14){if(r<0.55)inp.lp=1;else inp.hp=1;e.ai.cd=22+((coR(C)*30)|0)}
+    else if(e.ai.cd<=0&&T.st!=="down"&&T.st!=="dead"&&Math.abs(dz)<14){if(r<0.55)inp.lp=1;else inp.hp=1;e.ai.cd=(e.p2?14:22)+((coR(C)*30)|0)}
     else if(ad<60){if(f>0)inp.left=1;else inp.right=1}}
   if(e.st==="attack"&&e.atk==="jab"&&e.t===6&&coR(C)<0.6)e.nq="jab2";
   if(e.st==="attack"&&e.atk==="jab2"&&e.t===6&&coR(C)<0.5)e.nq="kick";
@@ -9450,7 +9468,7 @@ function coBoss(e){const C=G.co;
   coPhys(e)}
 // coups de signature (une fois toutes les 5 à 7 secondes)
 function coSig(e){const C=G.co;if(e.sg>0||C.ph!=="fight"||C.tk)return false;const H=coHeroes().filter(h=>h.st!=="dead");if(!H.length)return false;
-  e.sg=300+((coR(C)*120)|0);const s=e.sig;
+  e.sg=(e.p2?190:300)+((coR(C)*120)|0);const s=e.sig;
   if(s==="zinzin"){e.st="zin";e.t=0;floatTxt(e.x,e.z-250*e.H,"WOUHOUHOU !","#ff6bd6");try{SFX.boing()}catch(x){}return true}
   if(s==="spam"||s==="paint"){const n=C.nH>1?7:5;for(let i=0;i<n;i++){const h=H[i%H.length];C.HZ.push({k:"rain",x:h.x+(coR(C)-0.5)*260,z:Math.max(BE_ZT,Math.min(BE_ZB,h.z+(coR(C)-0.5)*90)),t:-i*9,fall:46,r:58,by:e.id,col:s==="spam"?"#ff7ae0":"#ffd23d",look:s})}
     floatTxt(e.x,e.z-250*e.H,s==="spam"?"SPAM !":"PEINTURE !",s==="spam"?"#ff7ae0":"#ffd23d");return false}
@@ -9986,8 +10004,9 @@ BE_MAPS.avenue={id:"be_avenue",seed:5521,fp:0.3,fw:1600,fb:240,
     bePave(g,x0,x1,[506,526,552,584,624,672,730,800],{w0:120,dw:30,seed:41,joint:"rgba(20,20,30,.3)",hi:"rgba(200,210,255,.10)",stain:0.12,tint:(v)=>`rgba(${v<0.5?255:20},${v<0.5?230:20},${v<0.5?200:40},${0.02+Math.abs(v-0.5)*0.06})`});
     g.fillStyle="#3c3a40";g.fillRect(x0,476,w,30);for(const y of [484,498]){g.fillStyle="#1d1c22";g.fillRect(x0,y,w,5);g.fillStyle="rgba(220,225,255,.55)";g.fillRect(x0,y,w,1.4)}
     g.fillStyle="#9a96a0";g.fillRect(x0,505,w,3);
-    g.save();g.globalCompositeOperation="lighter";for(const e of beEls(M,x0-200,x1+200,0)){const lit=e.shop==="MOI"?"rgba(95,242,255,":"rgba(255,200,130,";
-      g.fillStyle=lin(g,0,508,0,700,[[0,lit+"0.22)"],[1,lit+"0)"]]);g.fillRect(e.x-e.w*0.3,508,e.w*0.6,192)}g.restore();
+    g.save();g.globalCompositeOperation="lighter";for(const e of beEls(M,x0-300,x1+300,0)){const lit=e.shop==="MOI"?"rgba(95,242,255,":"rgba(255,200,130,";
+      g.save();g.translate(e.x,512);g.scale(1,1.9);const rg=g.createRadialGradient(0,0,0,0,0,e.w*0.4);rg.addColorStop(0,lit+"0.2)");rg.addColorStop(0.5,lit+"0.09)");rg.addColorStop(1,lit+"0)");
+      g.fillStyle=rg;g.fillRect(-e.w*0.4,-10,e.w*0.8,e.w*0.4);g.restore()}g.restore();
     beDrawEls(g,M,x0,x1,1);beDrawEls(g,M,x0,x1,2);
     // fil de contact du tram, câble porteur et ses pendules (d'un poteau à l'autre), un câble plus haut
     g.strokeStyle="rgba(10,10,14,.85)";g.lineWidth=1.6;g.beginPath();g.moveTo(x0,158);g.lineTo(x1,158);g.stroke();
@@ -10026,7 +10045,12 @@ BE_MAPS.avenue={id:"be_avenue",seed:5521,fp:0.3,fw:1600,fb:240,
         for(let i=0;i<3;i++){const px=sx+sw*(i+0.5)/3;g.fillStyle="#0d1a1e";g.fillRect(px-26,base+40,52,34);g.fillStyle="#5ff2ff";g.beginPath();g.ellipse(px,base+57,14,8,0,0,6.2832);g.fill();g.fillStyle="#0d1a1e";g.beginPath();g.arc(px,base+57,4.5,0,6.2832);g.fill()}
         g.fillStyle="#0d1a1e";g.fillRect(sx-10,base-6,sw+20,28);g.fillStyle="#5ff2ff";g.font=`26px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.fillText("MOI",sx+sw/2,base+9)}
       else{const pharm=e.shop==="PHARMACIE";g.fillStyle=lin(g,0,base+24,0,476,pharm?[[0,"#f4fff4"],[1,"#9ad4a2"]]:[[0,"#ffe2ad"],[1,"#cc8442"]]);g.fillRect(sx,base+26,sw,gh-26);
-        g.fillStyle="rgba(60,30,20,.35)";for(let i=0;i<5;i++)g.fillRect(sx+8+i*sw/5,base+70,sw/5-16,26);g.fillStyle="rgba(0,0,0,.4)";g.fillRect(sx+sw/2-1,base+26,2,gh-26);
+        // l'étalage : deux étagères et de petits objets de couleur (selon la boutique)
+        const pal={CHAUSSURES:["#3a2a20","#c9a27a","#f2ede4","#8a3a2a"],LIBRAIRIE:["#a8323a","#2f5a8a","#e2c07a","#3f7a52","#f2ede4"],FLEURS:["#e2483a","#f2c230","#d95a9a","#f2ede4","#3f8a3a"],OPTIQUE:["#1d1a22","#8a5a3a","#c9ced6"],
+          PÂTISSERIE:["#f2e2c8","#c97a4a","#e8b0c0","#7a4a2a"],PHARMACIE:["#f2f2f2","#3fae5a","#9ad4e2"],FROMAGES:["#f2d27a","#e8b45a","#f6ecd0"],VÊTEMENTS:["#2f4a6a","#a8323a","#d9c9a8","#3a3a40"],CAFÉ:["#5a3a22","#f2ede4","#c9a27a"],JOUETS:["#e2483a","#2f6fb0","#f2c230","#3fae5a"]}[e.shop]||["#c9a27a","#f2ede4"];
+        for(const yy of [base+62,base+92]){g.fillStyle="rgba(70,40,20,.55)";g.fillRect(sx+4,yy,sw-8,3);for(let X=sx+10;X<sx+sw-14;X+=12+r()*10){g.fillStyle=pal[(r()*pal.length)|0];const hh=6+r()*12;if(r()<0.5)g.fillRect(X,yy-hh,8+r()*4,hh);else{g.beginPath();g.arc(X+5,yy-5,4+r()*2,0,6.2832);g.fill()}}}
+        g.fillStyle="rgba(255,255,255,.22)";g.beginPath();g.moveTo(sx+sw*0.12,base+26);g.lineTo(sx+sw*0.22,base+26);g.lineTo(sx+sw*0.08,476);g.lineTo(sx-sw*0.02,476);g.closePath();g.fill();
+        g.fillStyle="rgba(0,0,0,.4)";g.fillRect(sx+sw/2-1,base+26,2,gh-26);
         g.fillStyle="#1a1820";g.fillRect(sx-8,base-4,sw+16,24);g.fillStyle="#f6ead2";g.font=`800 15px ${FU}`;g.textAlign="center";g.textBaseline="middle";g.fillText(e.shop,sx+sw/2,base+8.5);
         if(pharm){g.fillStyle="#2fd46a";g.fillRect(x1-22,base-46,8,26);g.fillRect(x1-31,base-37,26,8)}
         if(e.awn){const c=r()<0.5?"#a8323a":"#2f5a8a";for(let i=0;i<10;i++){g.fillStyle=i%2?c:"#efe6d6";g.beginPath();g.moveTo(sx+i*sw/10,base+18);g.lineTo(sx+(i+1)*sw/10,base+18);g.lineTo(sx+(i+1)*sw/10+3,base+40);g.lineTo(sx+i*sw/10+3,base+40);g.closePath();g.fill()}
@@ -10098,9 +10122,18 @@ BE_MAPS.fort={id:"be_fort",seed:6611,fp:0.25,fw:1800,fb:476,
       g.lineWidth=2.4;g.beginPath();for(let y=b;y>-20;y-=46){const a=wd(y),c=wd(y-46);g.moveTo(x-a,y);g.lineTo(x+c,y-46);g.moveTo(x+a,y);g.lineTo(x-c,y-46);g.moveTo(x-a,y);g.lineTo(x+a,y)}g.stroke();
       g.strokeStyle="rgba(220,230,245,.35)";g.lineWidth=1.4;g.beginPath();g.moveTo(x-wd(b)+2,b);g.lineTo(x-wd(-20)+2,-20);g.stroke();
       // paraboles, dont la grande avec le logo
-      const dish=(dx,dy,s,big)=>{g.save();g.translate(x+dx,dy);g.fillStyle="#c9ced6";g.beginPath();g.ellipse(0,0,30*s,46*s,0,0,6.2832);g.fill();g.fillStyle="#9aa1ab";g.beginPath();g.ellipse(4*s,0,22*s,36*s,0,0,6.2832);g.fill();
-        g.strokeStyle="#5a5f66";g.lineWidth=3*s;g.beginPath();g.moveTo(-4*s,0);g.lineTo(-30*s,0);g.stroke();
-        if(big){g.fillStyle="#0d1a1e";g.font=`${26*s}px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.save();g.scale(1,1.3);g.fillText("MOI",4*s,0);g.restore()}g.restore()};
+      const dish=(dx,dy,s,big)=>{const f=dx<0?-1:1;g.save();g.translate(x+dx,dy);g.scale(f,1);
+        // le bras qui la tient au mât
+        g.strokeStyle="#5a5f66";g.lineWidth=5*s;g.beginPath();g.moveTo(10*s,0);g.lineTo(-dx*f,0);g.stroke();
+        // le dos de l'antenne, puis la face creuse (plus sombre au fond), le bord clair
+        g.fillStyle="#7d848e";g.beginPath();g.ellipse(9*s,0,22*s,44*s,0,0,6.2832);g.fill();
+        const gr=g.createRadialGradient(-6*s,-10*s,2*s,0,0,46*s);gr.addColorStop(0,"#e6ebf2");gr.addColorStop(0.6,"#b9c1cc");gr.addColorStop(1,"#8a929c");
+        g.fillStyle=gr;g.beginPath();g.ellipse(0,0,16*s,44*s,0,0,6.2832);g.fill();
+        g.strokeStyle="#eef2f7";g.lineWidth=2.4*s;g.beginPath();g.ellipse(0,0,16*s,44*s,0,0,6.2832);g.stroke();
+        if(big){g.save();g.scale(0.42*f,1);g.fillStyle="#0d1a1e";g.font=`${30*s}px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.fillText("MOI",0,2*s);g.restore()}
+        // la tête de réception, tenue par trois tiges devant l'antenne
+        g.strokeStyle="#5a5f66";g.lineWidth=1.6*s;g.beginPath();g.moveTo(-2*s,-40*s);g.lineTo(-44*s,0);g.lineTo(-2*s,40*s);g.moveTo(-14*s,0);g.lineTo(-44*s,0);g.stroke();
+        g.fillStyle="#3a3f47";g.fillRect(-52*s,-5*s,12*s,10*s);g.restore()};
       dish(-70,170,1.6,true);dish(60,250,1,false);dish(-50,330,0.9,false);
       // armoires techniques, grillage
       for(const dx of [-160,-100,110,170]){g.fillStyle="#4a4f57";g.fillRect(x+dx-24,b-70,48,70);g.fillStyle="#2a2e34";g.fillRect(x+dx-20,b-64,40,40);g.fillStyle="rgba(220,230,245,.2)";g.fillRect(x+dx-24,b-70,48,2)}
@@ -10248,6 +10281,7 @@ function beDrone(g,e,x,y){const f=G.frame,dn=e.st==="down"||e.st==="awake",tilt=
   g.restore()}
 // poubelle, carton, caisse : on les casse, parfois il y a à manger dedans
 function beBreak(g,e,x,y){const k=e.k,j=e.ft>0?Math.sin(e.ft*2.2)*3:0,dmg=e.hp<e.mh;g.save();g.translate(x+j,y);g.lineJoin="round";
+  if(k==="chaise"){g.scale(1.05,1.05);promChair(g,0,0);g.restore();return}
   if(k==="poubelle"){g.fillStyle="#2f5f3a";g.strokeStyle="#0c0c10";g.lineWidth=2.4;g.beginPath();g.moveTo(-22,0);g.lineTo(-26,-70);g.lineTo(26,-70);g.lineTo(22,0);g.closePath();g.fill();g.stroke();
     g.fillStyle="rgba(255,255,255,.12)";g.fillRect(-20,-66,8,64);g.fillStyle="rgba(0,0,0,.2)";for(let i=-12;i<=12;i+=8)g.fillRect(i,-64,2.4,60);
     g.fillStyle="#3c7449";g.save();g.translate(0,-72);if(dmg)g.rotate(-0.35);g.beginPath();g.moveTo(-29,2);g.lineTo(29,2);g.lineTo(26,-8);g.lineTo(-26,-8);g.closePath();g.fill();g.stroke();g.fillRect(-8,-12,16,4);g.restore();
@@ -10317,9 +10351,20 @@ function coDraw(g){const C=G.co;
   beLit(g,M,L,cx,sx,sy,coBody);
   g.save();g.translate(sx,sy);g.scale(Z,Z);g.translate(-cx,-BE_CY);
   coProjDraw(g,C);coHZFront(g,C);drawRings(g);drawGlowParts(g);
+  for(const e of C.E){if(e.tm!==1||!coLive(e))continue;const A=e.atk?CO_ATK[e.atk]:null;
+    const warn=(e.st==="attack"&&A&&!A.proj&&e.t<A.su&&(A.big||A.stun||A.wide||A.su>=16))||(e.st==="flash"&&e.t<34)||(e.st==="crate"&&e.t<26)||(e.st==="dive"&&e.t<20);
+    if(!warn)continue;const hp=CO_HEAD[e.id];if(!hp)continue;const pu=1+0.12*Math.sin(f*0.6);
+    g.save();g.setTransform(VS*DPR,0,0,VS*DPR,0,0);g.translate(hp.x,hp.y-hp.r-22);g.scale(pu,pu);g.font=`30px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.lineJoin="round";g.lineWidth=6;g.strokeStyle="#0c0c10";g.strokeText("!",0,0);g.fillStyle="#ffcf33";g.fillText("!",0,0);g.restore()}
   for(const e of C.E)if(e.st==="daze"){const hp=CO_HEAD[e.id];if(!hp)continue;g.save();g.setTransform(VS*DPR,0,0,VS*DPR,0,0);g.strokeStyle="#fff6cf";g.lineWidth=3;for(let i=0;i<3;i++){const a=f*0.15+i*2.09;g.beginPath();g.arc(hp.x+Math.cos(a)*20,hp.y-hp.r-10+Math.sin(a)*6,4,0,6.2832);g.stroke()}g.restore()}
   if(M.fg)M.fg(g,cx,f);
   g.restore();
+  for(const h of coHeroes()){if(h.st!=="dead")continue;const hp=CO_HEAD[h.id],mate=coHeroes().some(o=>o!==h&&o.st!=="dead");if(!hp||!mate)continue;
+    const need=h.rsp<=0&&C.lives<=0;if(!h.rvA&&!need)continue;const pr=h.rsp>0?1-h.rsp/150:(h.rv||0)/240,X=hp.x,Y=hp.y-hp.r-34;
+    g.save();g.lineCap="round";g.strokeStyle="rgba(12,12,16,.75)";g.lineWidth=9;g.beginPath();g.arc(X,Y,17,0,6.2832);g.stroke();
+    g.strokeStyle="#5ff2ff";g.lineWidth=5;g.beginPath();g.arc(X,Y,17,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0.02,pr));g.stroke();
+    g.fillStyle="#5ff2ff";g.font=`18px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.fillText("+",X,Y+1);
+    g.font=`800 14px ${FU}`;g.lineJoin="round";g.lineWidth=4;g.strokeStyle="#0c0c10";const tx=h.rvA?"RELÈVE-TOI !":"VIENS ME RELEVER !",ty=Y-28+(h.rvA?0:Math.sin(f*0.12)*3);
+    g.strokeText(tx,X,ty);g.fillStyle="#f2ede4";g.fillText(tx,X,ty);g.restore()}
   if(M.grade){g.save();g.globalCompositeOperation="soft-light";g.fillStyle=M.grade;g.fillRect(0,0,W,H);g.restore()}
   if(M.post)M.post(g,cx,f);
   g.drawImage(vignette(),0,0,W,H);
@@ -10347,8 +10392,14 @@ function coOverlay(g,C){
     g.save();g.font=`800 13px ${FU}`;g.textAlign="center";g.fillStyle="rgba(242,237,228,.6)";g.fillText("POING : RÉPLIQUE SUIVANTE",W/2,H-14);g.restore()}
   else if(C.rd){const l=C.rd.L[C.rd.i];if(l)coRadioBox(g,l,C.rd.t,false)}
   if(!C.room)coHUD(g,C);
+  if(C.ph==="in"&&!C.retry&&!C.room&&C.pt<200)coTitleCard(g,C);
+  if(C.res)coResCard(g,C);
   drawAnnounce(g);
   if(C.go>0&&C.ph==="walk"&&!C.tk)coGoArrow(g,C);
+  // chapitre 1 : deux petits rappels des commandes en bas de l'écran, pendant la marche
+  if(C.lv===0&&!C.retry&&C.ph==="walk"&&C.sec<2&&!C.tk&&C.pt<720){const t=C.pt,k=Math.min(1,t/20)*Math.min(1,(720-t)/30),tx=C.sec===0?"CROIX : TU MARCHES PARTOUT, MÊME VERS LE FOND  ·  SAUT : TU SAUTES":"FONCE SUR UN SANS-ÂME : TU L'ATTRAPES  ·  POING : GENOU  ·  PIED : TU LE LANCES";
+    g.save();g.globalAlpha=k;g.font=`800 13px ${FU}`;const tw=g.measureText(tx).width+28;g.fillStyle="rgba(8,10,14,.75)";g.fillRect(W/2-tw/2,H-66,tw,26);g.fillStyle="#5ff2ff";g.fillRect(W/2-tw/2,H-66,3,26);
+    g.fillStyle="#f2ede4";g.textAlign="center";g.textBaseline="middle";g.fillText(tx,W/2,H-52);g.restore()}
   if(C.card)coCard(g,C.card);
   let fd=C.fade>0?C.fade/18:0;if(C.ph==="next")fd=Math.min(1,C.pt/28);if(C.ph==="over"&&C.pt>=220)fd=Math.min(1,(C.pt-220)/22);
   if(fd>0){g.fillStyle=`rgba(6,6,10,${Math.min(1,fd)})`;g.fillRect(0,0,W,H)}
@@ -10375,6 +10426,7 @@ function coProjDraw(g,C){for(const p of C.P){const y=p.z+p.y;
   if(GQ>=1){const hg=Math.max(0.25,1+p.y/260);softShadow(g,p.x,p.z+3,(p.r||14)*1.2*hg+6,5*hg+1,0.3*hg)}
   if(p.kind==="wave"){g.save();g.globalCompositeOperation="lighter";const k=Math.min(1,p.life/14);g.fillStyle=`rgba(120,200,255,${0.55*k})`;g.beginPath();g.ellipse(p.x,p.z-6,34,22,0,Math.PI,0);g.fill();
     g.strokeStyle=`rgba(230,245,255,${0.8*k})`;g.lineWidth=3;g.beginPath();g.ellipse(p.x,p.z-6,34,22,0,Math.PI,0);g.stroke();g.restore();continue}
+  if(p.kind==="chair"){g.save();g.translate(p.x,p.z+2);g.rotate(Math.max(-0.5,Math.min(0.5,-p.vx*0.03)));g.scale(1.05,1.05);promChair(g,0,0);g.restore();continue}
   if(p.kind==="crate"){g.save();g.translate(p.x,y);g.rotate(p.rot*0.5);g.translate(0,26);beBreak(g,{k:"caisse",hp:2,mh:2,ft:0},0,0);g.restore();continue}
   if(p.kind==="brick"){drawBrick(g,p.x,y,p.r*0.8,p.rot,G.frame);continue}
   const q=Object.assign({},p,{y});
@@ -10422,7 +10474,9 @@ function coHUD(g,C){g.drawImage(hudTop(),0,0,W,104);g.lineJoin="round";
     g.fillStyle="rgba(12,12,16,.8)";para(g,bx,32,bw,15,left?8:-8);g.fill();
     const k=Math.max(0,h.hp/h.mh);g.fillStyle=k<0.3?"#ff3b1f":"#ffcf33";g.save();para(g,bx,32,bw,15,left?8:-8);g.clip();if(left)g.fillRect(bx,32,bw*k+8,15);else g.fillRect(bx+bw*(1-k),32,bw*k+8,15);g.restore();
     g.fillStyle="rgba(12,12,16,.8)";g.fillRect(bx+(left?6:0),52,bw-6,6);g.fillStyle=h.mt>=100?"#5ff2ff":"rgba(95,242,255,.55)";g.fillRect(left?bx+6:bx+bw-6-(bw-6)*h.mt/100,52,(bw-6)*h.mt/100,6);
-    if(dead){g.font=`19px ${FT}`;g.fillStyle="#ff3b1f";g.textAlign="center";g.fillText(h.rsp>0?"RETOUR DANS "+Math.ceil(h.rsp/60):"K.-O.",bx+bw/2,78)}}
+    if(dead){g.font=`19px ${FT}`;g.fillStyle="#ff3b1f";g.textAlign="center";g.fillText(h.rsp>0?"RETOUR DANS "+Math.ceil(h.rsp/60):(coHeroes().some(o=>o!==h&&o.st!=="dead")?"K.-O. : À RELEVER":"K.-O."),bx+bw/2,78)}
+    else if(h.cmb>=3&&h.cmbT>0){g.save();g.globalAlpha=Math.min(1,h.cmbT/18);g.font=`22px ${FT}`;g.textAlign=left?"left":"right";g.lineJoin="round";g.lineWidth=5;g.strokeStyle="#0c0c10";
+      const ct=h.cmb+" COUPS",cxp=left?bx+6:bx+bw-6;g.strokeText(ct,cxp,82);g.fillStyle=h.cmb>=10?"#ff8a3d":"#ffcf33";g.fillText(ct,cxp,82);g.restore()}}
   // centre : le chapitre, la route (combats, boss), les vies
   const L=CO_LV[C.lv];g.textAlign="center";g.textBaseline="alphabetic";g.font=`800 13px ${FU}`;g.fillStyle="rgba(242,237,228,.88)";g.fillText(("CHAPITRE "+(C.lv+1)+" · "+L.n).toUpperCase(),W/2,22);
   const tw=230,tx=W/2-tw/2,ty=36,X=v=>tx+tw*Math.max(0,Math.min(1,v/(L.len-BE_VW*0.5)));
@@ -10435,6 +10489,31 @@ function coHUD(g,C){g.drawImage(hudTop(),0,0,W,104);g.lineJoin="round";
   const b=C.E.find(e=>e.id===C.boss);
   if(b&&b.st!=="freed"&&coLive(b)){const bw=420,bx=W/2-bw/2,by=H-40;g.fillStyle="rgba(12,12,16,.8)";g.fillRect(bx-4,by-22,bw+8,36);g.font=`16px ${FT}`;g.textAlign="left";g.fillStyle="#f2ede4";g.fillText(b.tag,bx,by-6);
     g.fillStyle="#2a2a32";g.fillRect(bx,by,bw,8);g.fillStyle="#ff3b1f";g.fillRect(bx,by,bw*Math.max(0,b.hp/b.mh),8)}}
+
+// le titre du chapitre, au début (bande en bas à gauche, le décor reste visible)
+function coTitleCard(g,C){const L=CO_LV[C.lv],t=C.pt,k=Math.min(1,t/14)*Math.min(1,(196-t)/16);if(k<=0)return;
+  const sl=(1-Math.min(1,t/18))*70,y=H*0.42;g.save();g.globalAlpha=k;
+  g.fillStyle="rgba(8,10,14,.84)";g.beginPath();g.moveTo(-10,y-74);g.lineTo(W*0.7+sl,y-74);g.lineTo(W*0.64+sl,y+46);g.lineTo(-10,y+46);g.closePath();g.fill();
+  g.fillStyle="#5ff2ff";g.fillRect(0,y+42,W*0.64+sl,4);
+  g.textAlign="left";g.textBaseline="alphabetic";g.font=`800 16px ${FU}`;g.fillStyle="#5ff2ff";g.fillText(("CHAPITRE "+(C.lv+1)+" SUR "+CO_LV.length).split("").join(" "),50-sl*0.5,y-46);
+  g.font=`58px ${FT}`;g.lineJoin="round";g.lineWidth=8;g.strokeStyle="#0c0c10";g.strokeText(L.n.toUpperCase(),48-sl*0.5,y+6);g.fillStyle="#f2ede4";g.fillText(L.n.toUpperCase(),48-sl*0.5,y+6);
+  g.font=`800 20px ${FU}`;g.fillStyle="rgba(242,237,228,.82)";g.fillText(L.sub||"",50-sl*0.5,y+34);g.restore()}
+// le bilan d'un chapitre : sans-âmes réveillés et meilleur enchaînement de chacun, temps, vies utilisées
+function coResCard(g,C){const L=CO_LV[C.lv],t=C.pt-110,k=Math.min(1,t/12),H0=coHeroes(),pw=Math.min(W-80,H0.length>1?660:460),ph=236,px=W/2-pw/2,py=H*0.5-ph/2+(1-k)*30;
+  g.save();g.globalAlpha=k;g.fillStyle="rgba(8,10,14,.88)";g.fillRect(px,py,pw,ph);g.fillStyle="#5ff2ff";g.fillRect(px,py,pw,4);g.fillRect(px,py+ph-4,pw,4);
+  g.textAlign="center";g.textBaseline="alphabetic";g.font=`800 14px ${FU}`;g.fillStyle="rgba(242,237,228,.7)";g.fillText(("CHAPITRE "+(C.lv+1)+" TERMINÉ").split("").join(" "),W/2,py+30);
+  g.font=`34px ${FT}`;g.fillStyle="#f2ede4";g.fillText(L.n.toUpperCase(),W/2,py+66);
+  const cw=pw/H0.length;H0.forEach((h,i)=>{const cx=px+cw*(i+0.5),im=img(h.d.face);
+    g.save();g.beginPath();g.arc(cx-70,py+118,30,0,6.2832);g.fillStyle="#0c0c10";g.fill();g.clip();if(im)g.drawImage(im,cx-70-34,py+118-34,68,68);g.restore();
+    g.strokeStyle="#5ff2ff";g.lineWidth=3;g.beginPath();g.arc(cx-70,py+118,30,0,6.2832);g.stroke();
+    g.textAlign="left";g.font=`800 17px ${FU}`;g.fillStyle="#f2ede4";g.fillText((h.name||h.d.name).toUpperCase(),cx-30,py+104);
+    g.font=`26px ${FT}`;g.fillStyle="#5ff2ff";g.fillText(String(h.kills-(h.ck||0)),cx-30,py+134);const w1=g.measureText(String(h.kills-(h.ck||0))).width;
+    g.font=`800 14px ${FU}`;g.fillStyle="rgba(242,237,228,.8)";g.fillText(" RÉVEILLÉS",cx-30+w1,py+134);
+    g.fillText("Combo max : "+(h.bc||0)+" coups",cx-30,py+156)});
+  const s=Math.floor((C.tt||0)/60);g.textAlign="center";g.font=`800 15px ${FU}`;g.fillStyle="rgba(242,237,228,.85)";
+  g.fillText("Temps : "+Math.floor(s/60)+" min "+String(s%60).padStart(2,"0")+" s   ·   Vies utilisées : "+(C.ll||0),W/2,py+196);
+  if(t>40){g.font=`800 12px ${FU}`;g.fillStyle="rgba(95,242,255,.75)";g.fillText("POING : CONTINUER",W/2,py+222)}
+  g.restore()}
 /* ================= COOP : écrans, commandes et réseau (V6.7) =================
    La coop quitte l'onglet Histoire : elle est dans l'onglet En ligne (choix « Combat 1 contre 1 » ou « Coop »).
    Commandes de la coop : croix à 4 directions (on marche aussi vers le fond et vers l'avant), le bouton du bas à droite devient « Saut »,
@@ -10518,6 +10597,64 @@ function beWire(){
   $("opVs").onclick=()=>{audio();SFX.confirm();onlineOpen("vs")};
   $("opCo").onclick=()=>{audio();SFX.confirm();openChapters("coop")};
   $("bOpBack").onclick=()=>{SFX.select();show("sMenu")}}
+/* ================= COOP : la musique des chapitres (V6.7.1) =================
+   Chaque chapitre a son morceau (avant, les chapitres 3 à 6 reprenaient la musique de la Prom), et les boss ont le leur. */
+Object.assign(TRACKS,{
+  /* LE PORT — folk électro au lever du jour, en mi mineur / sol majeur, sifflet et marimba */
+  coport:{gain:1.25,name:"Le port qui se réveille",bpm:116,order:["I","A","B","A","C","B"],loop:1,gull:1,sec:{
+    I:{bars:2,ch:["G","D"],dr:{sh:"x.x.x.x.x.x.x.x."},arp:{k:"mar",p:"0.2.1.2.0.2.1.2.",oct:1,v:0.5},pad:{k:"strings",v:0.6}},
+    A:{bars:8,ch:["Em","C","G","D","Em","C","Am","B7"],dr:{k:"X.....x.X.......",c:"....X.......X...",sh:"xxxxxxxxxxxxxxxx",r:"..x....x..x....x",x:"X"+rep(".",127)},
+      bs:{k:"pluck",p:"0..0..2.0..0..2."},arp:{k:"mar",p:"0.1.2.1.0.1.2.1.",oct:1,v:0.42},pad:{k:"strings",v:0.55},
+      ld:{k:"whistle",m:"e5:3 g5:1 b5:4 a5:2 g5:2 e5:4 | g5:3 e5:1 c5:4 d5:2 e5:2 g5:4 | b5:3 a5:1 g5:4 d5:4 b4:4 | a4:2 d5:2 f#5:4 e5:2 d5:2 a4:4 | e5:3 g5:1 b5:4 a5:2 g5:2 e5:4 | g5:3 e5:1 c6:4 b5:2 a5:2 g5:4 | a5:2 c6:2 e6:4 d6:2 c6:2 a5:4 | b5:4 a5:2 g5:2 f#5:4 d#5:4"}},
+    B:{bars:8,ch:["C","D","Bm","Em","C","D","G","G"],fill:1,dr:{k:"X...X...X...X...",c:"....X.......X...",o:"..x...x...x...x.",sh:"xxxxxxxxxxxxxxxx",x:"X"+rep(".",127)},
+      bs:{k:"pluck",p:"0.0.2.0.0.0.2.8."},pad:{k:"strings"},arp:{k:"mar",p:"0123210301232103",oct:1,v:0.38},
+      ld:{k:"whistle",m:"e6:4 d6:2 c6:2 g5:4 c6:4 | f#6:4 e6:2 d6:2 a5:4 d6:4 | d6:2 c#6:2 b5:4 f#5:4 d6:4 | e6:6 d6:2 b5:4 g5:4 | e6:4 d6:2 c6:2 g5:4 e6:4 | f#6:4 a6:2 f#6:2 e6:4 d6:4 | d6:4 b5:4 g5:4 b5:4 | g5:12 r:4"},
+      ld2:{k:"guitar",m:"c5:8 e5:8 | d5:8 f#5:8 | b4:8 d5:8 | e5:8 g5:8 | c5:8 e5:8 | d5:8 f#5:8 | d5:8 b4:8 | g4:12 r:4",v:0.5}},
+    C:{bars:4,ch:["Em","C","D","B7"],dr:{k:"X.......X.......",sh:"x.x.x.x.x.x.x.x."},pad:{k:"strings",v:0.8},ld:{k:"guitar",m:"e5:8 b4:8 | c5:8 g4:8 | d5:8 a4:8 | b4:8 d#5:8"},rise:3}}},
+  /* LA COLLINE DU CHÂTEAU — pop méditerranéenne en ré majeur, flûte et carillon qui dégringole comme la cascade */
+  cochateau:{gain:1.2,name:"Là-haut, la cascade",bpm:124,order:["I","A","B","A","C","B"],loop:1,sec:{
+    I:{bars:2,ch:["D","A"],dr:{sh:"x.x.x.x.x.x.x.x."},arp:{k:"glock",p:"8765432108765432",v:0.4},pad:{k:"epiano"}},
+    A:{bars:8,ch:["D","A","Bm","G","D","A","G","A"],dr:{k:"X.......X.x.....",s:"....X.......X...",h:"x.x.x.x.x.x.x.x."},
+      bs:{k:"saw",p:"0...0.0.0...0.2."},pad:{k:"epiano",p:"x.......x......."},arp:{k:"glock",p:"0.2.4.2.0.2.4.2.",oct:1,v:0.35},
+      ld:{k:"flute",m:"f#5:2 a5:2 d6:4 c#6:2 b5:2 a5:4 | e5:2 a5:2 c#6:4 b5:2 a5:2 e5:4 | d5:2 f#5:2 b5:4 a5:2 f#5:2 d5:4 | g5:4 b5:4 d6:4 b5:4 | f#5:2 a5:2 d6:4 e6:2 f#6:2 d6:4 | e6:2 c#6:2 a5:4 b5:2 c#6:2 e6:4 | d6:2 b5:2 g5:4 a5:2 b5:2 d6:4 | c#6:8 e6:4 r:4"}},
+    B:{bars:8,ch:["G","A","F#m","Bm","G","A","D","D"],fill:1,dr:{k:"X...X...X...X...",s:"....X.......X...",h:"xxxxxxxxxxxxxxxx",x:"X"+rep(".",127)},
+      bs:{k:"saw",p:"0.0.0.0.0.0.0.2."},pad:{k:"strings"},arp:{k:"glock",p:"8765432187654321",v:0.3},
+      ld:{k:"flute",m:"b5:4 d6:4 g6:6 f#6:2 | e6:4 c#6:4 a5:8 | c#6:4 a5:4 f#5:6 a5:2 | b5:8 d6:4 f#6:4 | g6:4 f#6:2 e6:2 d6:4 b5:4 | c#6:4 e6:4 a6:4 g6:2 e6:2 | f#6:8 e6:4 d6:4 | d6:12 r:4"}},
+    C:{bars:4,ch:["Bm","G","D","A"],dr:{k:"X.......X......."},arp:{k:"glock",p:"0.1.2.4.5.4.2.1.",v:0.4},pad:{k:"warm",v:0.8},ld:{k:"flute",m:"d6:8 b5:8 | b5:8 g5:8 | a5:8 f#5:8 | e5:12 r:4"},rise:3}}},
+  /* L'AVENUE — city funk du soir en fa mineur : basse slappée, piano électrique, saxo, cloche */
+  coavenue:{gain:1.05,name:"Les néons de l'avenue",bpm:118,order:["I","A","B","A","C","B"],loop:1,sec:{
+    I:{bars:2,ch:["Fm7","Bbm7"],dr:{h:"x.x.x.x.x.x.x.x."},pad:{k:"epiano",p:"x.....x...x....."}},
+    A:{bars:8,ch:["Fm7","Bbm7","Eb7","Abmaj7","Fm7","Bbm7","Db","C7"],dr:{k:"X...X...X...X...",c:"....X.......X...",o:"..x...x...x...x.",h:"x.x.x.x.x.x.x.x.",cb:"......x.....x...",x:"X"+rep(".",127)},
+      bs:{k:"slap",p:"0..8.0..0..2.0.8"},pad:{k:"epiano",p:"x.....x...x....."},
+      ld:{k:"sax",m:"c5:2 eb5:2 f5:4 ab5:2 f5:2 c5:4 | db5:2 f5:2 bb5:4 ab5:2 f5:2 db5:4 | eb5:2 g5:2 bb5:4 db6:2 bb5:2 g5:4 | c6:6 bb5:2 ab5:4 g5:4 | f5:2 ab5:2 c6:4 eb6:2 c6:2 ab5:4 | bb5:4 db6:4 f6:4 db6:4 | ab5:2 f5:2 db5:4 eb5:2 f5:2 ab5:4 | g5:4 e5:4 c5:4 bb4:4"}},
+    B:{bars:8,ch:["Dbmaj7","Eb","Cm7","Fm","Dbmaj7","Eb","C7","C7"],fill:1,dr:{k:"X...X...X...X...",c:"....X.......X...",h:"xxxxxxxxxxxxxxxx",o:"..x...x...x...x.",x:"X"+rep(".",127)},
+      bs:{k:"slap",p:"0.0.0.0.0.0.0.8."},pad:{k:"brass",p:"x.......x.....x.",v:0.7},pad2:{k:"epiano"},
+      ld:{k:"sax",m:"f5:4 ab5:4 c6:6 bb5:2 | g5:4 bb5:4 eb6:6 db6:2 | c6:4 bb5:2 g5:2 eb5:4 g5:4 | f5:8 ab5:4 c6:4 | f6:4 eb6:2 db6:2 c6:4 ab5:4 | bb5:4 eb6:4 g6:4 eb6:4 | e6:4 c6:4 g5:4 bb5:4 | c6:12 r:4"}},
+    C:{bars:4,ch:["Fm7","Bbm7","Eb7","C7"],dr:{k:"X.......X.......",h:"..x...x...x...x."},pad:{k:"epiano"},ld:{k:"piano",m:"c5:8 ab4:8 | db5:8 f5:8 | eb5:8 g5:8 | e5:12 r:4"},rise:3}}},
+  /* L'ANTENNE — électro sombre en do mineur sous l'orage : timbales, chœur, basse qui cogne */
+  cofort:{gain:1.0,name:"L'antenne dans l'orage",bpm:140,order:["I","A","B","A","C","B"],loop:1,sec:{
+    I:{bars:4,ch:["Cm","Cm","Ab","G"],dr:{T:"X.......X......."},pad:{k:"choir",v:0.8},ld:{k:"theremin",m:"g5:8 c6:8 | eb6:8 d6:8 | c6:8 ab5:8 | g5:16"},rise:3},
+    A:{bars:8,ch:["Cm","Ab","Eb","Bb","Cm","Ab","Fm","G"],dr:{k:"X..X..X...X..X..",s:"....X.......X...",h:"x.x.x.x.x.x.x.x.",T:"X...............",x:"X"+rep(".",127)},
+      bs:{k:"saw",p:"0.0.0.0.0.0.0.0."},pad:{k:"dist",p:"x-......x-......"},arp:{k:"pluck",p:"0.1.2.1.0.1.2.1.",oct:1,v:0.35},
+      ld:{k:"sq",m:"g5:2 c6:2 eb6:4 d6:2 c6:2 g5:4 | ab5:2 c6:2 eb6:4 f6:2 eb6:2 c6:4 | bb5:2 eb6:2 g6:4 f6:2 eb6:2 bb5:4 | d6:4 f6:4 bb5:8 | g5:2 c6:2 eb6:4 g6:2 f6:2 eb6:4 | c6:2 eb6:2 ab6:4 g6:2 f6:2 eb6:4 | f6:4 eb6:2 c6:2 ab5:4 c6:4 | b5:4 d6:4 g6:8"}},
+    B:{bars:8,ch:["Ab","Bb","Cm","Cm","Ab","Bb","G","G"],fill:1,dr:{k:"X...X...X...X...",s:"....X.......X...",h:"xxxxxxxxxxxxxxxx",T:"X.......X.......",x:"X"+rep(".",63)},
+      bs:{k:"saw",p:"0-0-0-0-0-0-0-0-"},pad:{k:"choir"},pad2:{k:"dist",p:"x-......x-......",v:0.8},
+      ld:{k:"choirl",m:"c6:8 eb6:8 | d6:8 f6:8 | eb6:8 g6:8 | g6:12 f6:2 eb6:2 | ab6:8 eb6:8 | f6:8 d6:8 | d6:8 b5:8 | g5:16"},
+      ld2:{k:"sq",v:0.5,m:"c5:2 eb5:2 ab5:2 eb5:2 c5:2 eb5:2 ab5:2 eb5:2 | d5:2 f5:2 bb5:2 f5:2 d5:2 f5:2 bb5:2 f5:2 | eb5:2 g5:2 c6:2 g5:2 eb5:2 g5:2 c6:2 g5:2 | eb5:2 g5:2 c6:2 g5:2 eb5:2 g5:2 c6:2 g5:2 | c5:2 eb5:2 ab5:2 eb5:2 c5:2 eb5:2 ab5:2 eb5:2 | d5:2 f5:2 bb5:2 f5:2 d5:2 f5:2 bb5:2 f5:2 | d5:2 g5:2 b5:2 g5:2 d5:2 g5:2 b5:2 g5:2 | d5:2 g5:2 b5:2 g5:2 d5:2 g5:2 b5:2 g5:2"}},
+    C:{bars:4,ch:["Fm","Cm","Ab","G"],dr:{T:"X.......X......."},pad:{k:"choir"},ld:{k:"theremin",m:"c6:8 ab5:8 | g5:8 eb5:8 | c5:8 eb5:8 | d5:16"},rise:3}}},
+  /* LES BOSS DE LA COOP — rock électro en mi mineur : « Réveille-toi ! » */
+  coboss:{gain:1.0,name:"Réveille-toi !",bpm:152,order:["I","A","B","A","C","B"],loop:1,sec:{
+    I:{bars:2,ch:["Em","D"],dr:{k:"X.X.X.X.X.X.X.X.",s:"....X.......XXXX"},pad:{k:"dist",p:"x-x-x-x-x-x-x-x-"},rise:1},
+    A:{bars:8,ch:["Em","C","D","B","Em","C","Am","B"],dr:{k:"X..X..X.X..X..X.",s:"....X.......X...",h:"x.x.x.x.x.x.x.x.",x:"X"+rep(".",127)},
+      bs:{k:"saw",p:"0.0.0.0.8.0.0.0."},pad:{k:"dist",p:"x-x-....x-x-...."},
+      ld:{k:"brass",m:"e5:2 g5:2 b5:3 a5:1 g5:2 f#5:2 e5:4 | c5:2 e5:2 g5:3 f#5:1 e5:2 d5:2 c5:4 | d5:2 f#5:2 a5:3 g5:1 f#5:2 e5:2 d5:4 | d#5:4 f#5:4 b5:8 | e6:2 d6:2 b5:3 a5:1 g5:2 a5:2 b5:4 | c6:2 b5:2 g5:3 e5:1 g5:2 a5:2 c6:4 | a5:2 c6:2 e6:3 d6:1 c6:2 b5:2 a5:4 | b5:4 a5:4 g5:4 f#5:4"}},
+    B:{bars:8,ch:["C","D","Em","Em","C","D","B","B"],fill:1,dr:{k:"X...X...X...X...",s:"....X.......X...",h:"xxxxxxxxxxxxxxxx",o:"..x...x...x...x.",x:"X"+rep(".",63)},
+      bs:{k:"saw",p:"0-0-0-0-0-0-0-0-"},pad:{k:"brass",p:"x.....x.....x...",v:0.7},pad2:{k:"dist",p:"x-......x-......"},
+      ld:{k:"square",m:"g5:4 c6:4 e6:6 d6:2 | f#5:4 a5:4 d6:6 c6:2 | b5:4 e6:4 g6:8 | f#6:4 e6:4 b5:8 | c6:4 e6:4 g6:6 f#6:2 | a6:4 f#6:4 d6:6 e6:2 | f#6:4 d#6:4 b5:8 | b5:12 r:4"}},
+    C:{bars:4,ch:["Am","Em","C","B"],dr:{k:"X.......X.......",T:"X...X...X...X..."},pad:{k:"choir",v:0.8},ld:{k:"brass",m:"a5:8 c6:8 | b5:8 g5:8 | e5:8 g5:8 | f#5:16"},rise:3}}}
+});
+{let at=JUKEBOX.indexOf("cafe")+1;for(const id of ["coport","cochateau","coavenue","cofort","coboss"])if(JUKEBOX.indexOf(id)<0)JUKEBOX.splice(at++,0,id)}
+const CO_MUS={prom:"prom",vn:"vn",port:"coport",chateau:"cochateau",avenue:"coavenue",fort:"cofort"};
 function hypeBG(g,t){
   if(t<74){g.fillStyle=lin(g,0,0,0,H,[[0,"#5fa8ec"],[0.55,"#bfe0f7"],[1,"#e9dcc0"]]);g.fillRect(-20,-20,W+40,H+40);
     g.fillStyle="#c9b48f";g.fillRect(-20,H*0.62,W+40,H);
@@ -11949,7 +12086,7 @@ stWire();beWire();img(CHLOE_FACE);gfxApply();resize();show("sTitle");requestAnim
    Transport : MQTT sur WebSocket via des serveurs publics gratuits (aucun compte). Le 1er caractère du code dit quel serveur.
    Combat : « lockstep » avec retard d'entrée — chaque téléphone calcule le combat lui-même avec les touches des deux joueurs,
    au même rythme d'images ; les spectateurs du roi de la colline calculent aussi le combat à partir des mêmes touches. */
-const NET_PV="6.7",NET_FAST=/[?&]fast=1/.test(location.search);
+const NET_PV="6.7.1",NET_FAST=/[?&]fast=1/.test(location.search);
 // serveurs publics essayés dans l'ordre (le dernier passe par le port 443, utile si un wifi bloque les autres ports)
 // plusieurs serveurs publics en même temps : chaque message part sur tous ceux qui répondent (si un réseau en bloque un, les autres prennent le relais)
 const NETB=[["wss://broker.emqx.io:8084/mqtt"],["wss://broker.hivemq.com:8884/mqtt"],["wss://test.mosquitto.org:8081/mqtt"],["wss://mqtt.eclipseprojects.io:443/mqtt"],["wss://public.cloud.shiftr.io",{u:"public",p:"public"}]];
