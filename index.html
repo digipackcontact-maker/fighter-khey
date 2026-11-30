@@ -264,7 +264,7 @@ canvas#c{position:absolute;display:block}
   <div class="logo"><div class="t1">Fighter</div><div class="t2">Khey</div></div>
   <div class="press">APPUIE SUR L'ÉCRAN</div>
   <div class="ver l">9 COMBATTANTS · 11 À VENIR</div>
-  <div class="ver">V6.3</div>
+  <div class="ver">V6.4</div>
 </div>
 
 <div class="screen" id="sMenu">
@@ -278,7 +278,7 @@ canvas#c{position:absolute;display:block}
     <div class="mi" data-mode="options" data-ic="◐" data-t="Options" data-desc="Musique, bruitages, voix de l'annonceur, sang et blessures, et le juke-box pour écouter toutes les musiques du jeu."><i>06</i>Options</div>
   </div>
   <div class="mright"><div class="mcard" id="mcard"><div class="ic" id="mcIc"></div><div class="ct" id="mcT"></div><div class="cd" id="mcD"></div><div class="tag" id="mcTag">BIENTÔT</div></div></div>
-  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V6.3</span></div>
+  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V6.4</span></div>
 </div>
 
 <div class="screen" id="sOptions">
@@ -496,7 +496,7 @@ const ROSTER = [
   col:{skin:"#d6a58a",hair:"#8a8580",top:"#5e3d2a",top2:"#4a2f20",collar:"#4a2f20",pants:"#2f3542",shoes:"#4a2c1c",belt:null},
   stats:{pow:88,def:72,spd:76},style:"Le plus politisé",
   special:{type:"poli",name:"Parle-moi poliment !",color:"#ffd86a"},
-  sup:{name:"Réveil en sursaut",style:"banc",finish:"FAUT LE SAVOIR !",tag:"LE PLUS POLITISÉ DES POTES · IL SE SENT VITE TOUCHÉ"},
+  sup:{name:"Réveil en sursaut",style:"banc",finish:"NE PAS DÉRANGER !",tag:"NE LE RÉVEILLEZ JAMAIS · PARLEZ-LUI POLIMENT"},
   phrase:"Hein, voilà. Faut le savoir, hein !"}
 ];
 const SLOTS=20;
@@ -8256,16 +8256,17 @@ function alOpp(t){const gy=H*0.86;
   if(t<116){const u=(t-100)/16;return [alL(AL.OX+52,AL.KX,alE(u)),gy-Math.sin(u*Math.PI)*150,-u*1.2]}
   return [AL.KX,gy,0]}
 function alStep(C,t,cfg,ta,td){
-  if(t===37)pop(C,AL.OX-10,H*0.3,"Hé… Alain ?",26,"#0c0c10",24,true);
+  // une seule bulle à la fois, chacune juste au-dessus de celui qui parle (la pointe de la bulle part 22 px à gauche de x)
+  if(t===40)pop(C,AL.OX+22,H*0.22,"Debout, feignasse !",26,"#0c0c10",24,true);
   if(t>=36&&t<56&&t%12===0)SFX.snore();
-  if(t===48||t===52)SFX.ballTap();
+  if(t===46||t===50||t===54)SFX.ballTap();
   if(t===58)SFX.wakeUp();
-  if(t===63){pop(C,AL.AX-70,H*0.14,"Commence à me parler…",26,"#0c0c10",24,true);SFX.politeUp()}
-  if(t===70){SFX.slapPaf();pop(C,W*0.57,H*0.36,"POLIMENT !",50,"#ffe9a8",14)}
-  if(t===85)pop(C,W*0.64,H*0.34,"T'AS DIT QUOI ?",44,"#ffe9a8",14);
+  if(t===62){popClear(C,true);pop(C,AL.AX+22,H*0.22,"Commence à me parler poliment !",26,"#0c0c10",24,true);SFX.politeUp()}
+  if(t===70){SFX.slapPaf();pop(C,W*0.62,H*0.52,"PAF !",56,"#ffe9a8",14)}
+  if(t===100)pop(C,W*0.7,H*0.46,"BOUM !",56,"#ffe9a8",14);
   if(t===100)SFX.whooshBig();
   if(t===116)SFX.land();
-  if(t===CINE_FIN+12)pop(C,W*0.2,H*0.44,"Hein, voilà.",26,"#0c0c10",24,true);
+  if(t===CINE_FIN+4)pop(C,AL.BX-114,H*0.56,"Hein, voilà. Faut le savoir.",26,"#0c0c10",24,true);
   // poses : Alain (ta), l'adversaire (td)
   if(t<58)ta=P.benchSleep;else if(t<63)ta=P.shocked;else if(t<68)ta=P.pfStance;else if(t<70)ta=P.pfW;else if(t<78)ta=P.pfSlap;else if(t<83)ta=P.pfStance;
   else if(t<85)ta=P.pushW;else if(t<92)ta=P.push;else if(t<97)ta=P.pfStance;else if(t<100)ta=P.kickW;else if(t<106)ta=P.kick;else if(t<118)ta=P.idle;else ta=P.benchSleep;
@@ -8358,9 +8359,10 @@ function alScene(g,C,t,gy){
   else{g.fillStyle="rgba(0,0,0,.3)";E(ap.x,gy+4,52,8);actor(g,a,C.pa,ap.x,gy-ap.j,1,S,{point:t>=63&&t<68||t>=78&&t<83||t>=92&&t<97,palm:t>=70&&t<78})}
   // « Z z z » quand il dort ; traits de surprise au réveil
   if(t<58||t>=124){g.fillStyle="#e9eefc";g.font=`22px ${FT}`;g.textAlign="center";for(let i=0;i<3;i++){const k=((t*0.9+i*12)%36)/36;g.globalAlpha=Math.sin(k*Math.PI);g.font=`${14+k*16}px ${FT}`;g.fillText("z",AL.BX-108+k*24+i*4,gy-110-k*70)}g.globalAlpha=1}
-  if(t>=58&&t<68){g.strokeStyle="#fff3c4";g.lineWidth=4;g.lineCap="round";g.beginPath();const hx=ap.x+8,hy=gy-ap.j-250;for(const an of [-2.4,-1.57,-0.74]){g.moveTo(hx+Math.cos(an)*60,hy+Math.sin(an)*60);g.lineTo(hx+Math.cos(an)*84,hy+Math.sin(an)*84)}g.stroke()}
-  // il refait le monde en cognant : bulles à icônes
-  for(const [t0,k,dx] of [[72,"usine",-40],[88,"france",10],[103,"colombe",-10]]){if(t>=t0&&t<t0+26){const u=(t-t0)/26;alBubble(g,k,ap.x+dx-30+u*10,gy-310-u*36,u<0.15?u/0.15:(u>0.75?(1-u)/0.25:1))}}
+  // réveil d'un coup : un grand « ! » au-dessus de sa tête (qui suit la tête pendant qu'il se relève), avant qu'il parle
+  if(t>=57&&t<63){const k=Math.min(1,(t-57)/2),hx=ap.x+6-ap.lie*142,hy=alL(gy-300,gy-160,ap.lie)-ap.j;g.save();g.translate(hx,hy);g.scale(k,k);g.rotate(0.12);
+    g.font=`86px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.lineWidth=12;g.strokeStyle="#0c0c10";g.strokeText("!",0,0);g.fillStyle="#ffe14a";g.fillText("!",0,0);g.restore();
+    g.strokeStyle="#fff3c4";g.lineWidth=4;g.lineCap="round";g.beginPath();for(const an of [-2.5,-0.64]){g.moveTo(hx+Math.cos(an)*46,hy+46+Math.sin(an)*46);g.lineTo(hx+Math.cos(an)*70,hy+46+Math.sin(an)*70)}g.stroke()}
   // l'adversaire
   g.fillStyle="rgba(0,0,0,.3)";if(op[1]>=gy-2)E(op[0],gy+4,52,8);
   if(t>=116){actor(g,d,C.pd,op[0]+40,gy,-1,S,{flash:C.imp>0,dmg,googly:end})}
@@ -9788,7 +9790,7 @@ img(CHLOE_FACE);gfxApply();resize();show("sTitle");requestAnimationFrame(loop);
    Transport : MQTT sur WebSocket via des serveurs publics gratuits (aucun compte). Le 1er caractère du code dit quel serveur.
    Combat : « lockstep » avec retard d'entrée — chaque téléphone calcule le combat lui-même avec les touches des deux joueurs,
    au même rythme d'images ; les spectateurs du roi de la colline calculent aussi le combat à partir des mêmes touches. */
-const NET_PV="6.3",NET_FAST=/[?&]fast=1/.test(location.search);
+const NET_PV="6.4",NET_FAST=/[?&]fast=1/.test(location.search);
 // serveurs publics essayés dans l'ordre (le dernier passe par le port 443, utile si un wifi bloque les autres ports)
 // plusieurs serveurs publics en même temps : chaque message part sur tous ceux qui répondent (si un réseau en bloque un, les autres prennent le relais)
 const NETB=[["wss://broker.emqx.io:8084/mqtt"],["wss://broker.hivemq.com:8884/mqtt"],["wss://test.mosquitto.org:8081/mqtt"],["wss://mqtt.eclipseprojects.io:443/mqtt"],["wss://public.cloud.shiftr.io",{u:"public",p:"public"}]];
