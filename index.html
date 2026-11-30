@@ -264,7 +264,7 @@ canvas#c{position:absolute;display:block}
   <div class="logo"><div class="t1">Fighter</div><div class="t2">Khey</div></div>
   <div class="press">APPUIE SUR L'ÉCRAN</div>
   <div class="ver l">9 COMBATTANTS · 11 À VENIR</div>
-  <div class="ver">V5.6</div>
+  <div class="ver">V5.7</div>
 </div>
 
 <div class="screen" id="sMenu">
@@ -278,7 +278,7 @@ canvas#c{position:absolute;display:block}
     <div class="mi" data-mode="options" data-ic="◐" data-t="Options" data-desc="Musique, bruitages, voix de l'annonceur, sang et blessures, et le juke-box pour écouter toutes les musiques du jeu."><i>06</i>Options</div>
   </div>
   <div class="mright"><div class="mcard" id="mcard"><div class="ic" id="mcIc"></div><div class="ct" id="mcT"></div><div class="cd" id="mcD"></div><div class="tag" id="mcTag">BIENTÔT</div></div></div>
-  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V5.6</span></div>
+  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V5.7</span></div>
 </div>
 
 <div class="screen" id="sOptions">
@@ -725,7 +725,7 @@ function say(txt,pitch=0.7,rate=1){if(RB_REPLAY)return;
     const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
 }
 
-/* ================= Audio : musique (moteur + 15 morceaux d'arène originaux) ================= */
+/* ================= Audio : musique (moteur + 16 morceaux d'arène originaux) ================= */
 const NOTE=n=>440*Math.pow(2,(n-69)/12);
 const MUS={id:null,idx:0,qEnd:0,srcs:[],out:null,hot:false,duck:-1,lastLd:0,hotNext:0,duckUntil:0};
 let MBUS=null,MFILT=null,MCH=null,DCURVE=null,NB2=null;
@@ -775,6 +775,7 @@ const DR={
   j:(t,v)=>vNoise(t,0.09,"bandpass",8200,2,vEnv(t,0.002,0.26*v,0.09,MCH.dr)),
   b:(t,v)=>vNoise(t,0.12,"bandpass",5600,5,vEnv(t,0.002,0.34*v,0.12,MCH.dr)),
   e:(t,v)=>{const g=vEnv(t,0.004,0.11*v,0.12,MCH.fx);vOsc("sine",988,t,g._end).connect(g)},
+  cb:(t,v)=>{const g=vEnv(t,0.002,0.16*v,0.2,MCH.dr),bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=820;bp.Q.value=2.2;bp.connect(g);for(const fr of [545,815])vOsc("square",fr,t,g._end).connect(bp)},
   hb:(t,v)=>{for(const [dt,a] of [[0,1],[0.17,0.7]]){const g=vEnv(t+dt,0.004,0.9*v*a,0.2,MCH.dr),o=vOsc("sine",64,t+dt,g._end);o.frequency.exponentialRampToValueAtTime(38,t+dt+0.14);o.connect(g)}}
 };
 /* --- basse --- */
@@ -783,6 +784,7 @@ function bassV(t,f,d,k,v){const O=MCH.bs;
   else if(k==="slap"){const g=vEnv(t,0.002,0.24*v,Math.max(d,0.14),O),fl=vLP(3000,3,g);fl.frequency.setValueAtTime(3200,t);fl.frequency.exponentialRampToValueAtTime(260,t+0.13);vOsc("square",f,t,g._end).connect(fl);const g2=vEnv(t,0.003,0.36*v,d,O);vOsc("sine",f,t,g2._end).connect(g2)}
   else if(k==="acid"){const g=vEnv(t,0.003,0.2*v,d,O),fl=vLP(1800,9,g);fl.frequency.setValueAtTime(MUS.acid||1500,t);fl.frequency.exponentialRampToValueAtTime(220,t+Math.max(0.06,d*0.9));vOsc("sawtooth",f,t,g._end).connect(fl)}
   else if(k==="pluck"){const g=vEnv(t,0.002,0.5*v,Math.max(d,0.25),O);vOsc("triangle",f,t,g._end).connect(g)}
+  else if(k==="tuba"){const g=vSus(t,0.018,0.3*v,d,0.07,O),fl=vLP(700,1.2,g);fl.frequency.setValueAtTime(380,t);fl.frequency.linearRampToValueAtTime(950,t+0.045);fl.frequency.exponentialRampToValueAtTime(520,t+Math.max(0.12,d));vOsc("sawtooth",f,t,g._end).connect(fl);const g2=vSus(t,0.012,0.3*v,d,0.06,O);vOsc("sine",f,t,g2._end).connect(g2)}
   else{const g=vSus(t,0.005,0.24*v,d,0.06,O),fl=vLP(1400,1.5,g);fl.frequency.setValueAtTime(1500,t);fl.frequency.exponentialRampToValueAtTime(260,t+Math.max(0.08,d));vOsc("sawtooth",f,t,g._end).connect(fl);const g2=vSus(t,0.005,0.2*v,d,0.05,O);vOsc("sine",f,t,g2._end).connect(g2)}
 }
 /* --- instruments mélodiques (leads, arpèges) --- */
@@ -1021,6 +1023,24 @@ const TRACKS={
       ld:{k:"square",v:1.15,m:"e5:2 g5:2 b5:2 e6:2 d#6:2 e6:2 b5:2 g5:2 | a5:2 g5:2 f#5:2 e5:2 g5:4 b5:4 | d6:2 b5:2 f#5:2 b5:2 d6:2 f#6:2 e6:2 d6:2 | c#6:2 d6:2 b5:4 f#5:8 | g5:2 b5:2 d6:2 g6:2 f#6:2 d6:2 b5:2 g5:2 | a5:2 c#6:2 e6:2 a6:2 g6:2 e6:2 c#6:2 a5:2 | f#5:2 a#5:2 c#6:2 f#6:2 e6:2 c#6:2 a#5:2 f#5:2 | a#5:4 c#6:4 f#6:8"}},
     C:{bars:4,ch:["Bm","C","Bm","F#"],dr:{hb:"X...............",e:"........x.......",T:rep(".",48)+"X.......X...X.X."},pad:{k:"choir",v:0.8},
       ld:{k:"box",m:"b5:4 d6:4 f#6:8 | g6:4 e6:4 c6:8 | f#6:4 d6:4 b5:4 d6:4 | c#6:8 a#5:8"},rise:3}}},
+  /* LE COMICE AGRICOLE (V5.7) — la map de Jean : la fanfare du village (sol majeur, polka légèrement balancée).
+     Accordéon devant, tuba en « poum » sur les temps 1 et 3, accords d'accordéon en « pa » sur 2 et 4, cloche de vache ; puis les cuivres
+     reprennent le trio en do (B) ; pont au « trombone » (kazoo) avec un roulement de caisse claire. Mélodies originales. */
+  comice:{gain:1.25,name:"Fanfare du comice",bpm:138,sw:0.06,order:["I","A","B","A","C","B"],loop:1,sec:{
+    I:{bars:2,ch:["G","D7"],dr:{k:"X.......X.......",s:"x.x.x.x.xxxxXXXX",cb:"X.......X...X.X."},
+      ld:{k:"brass",m:"d5:2 d5:2 d5:2 g5:4 b5:2 d6:4 | c6:2 b5:2 a5:2 f#5:2 a5:8"}},
+    A:{bars:8,ch:["G","G","D7","D7","D7","D7","G","G"],dr:{k:"x.......x.......",s:"....x.......x...",cb:"....x.......x...",h:"..x...x...x...x.",x:"X"+rep(".",127)},
+      bs:{k:"tuba",p:"0.......2.......",v:0.72},pad:{k:"acc",p:"....x.......x...",v:0.8},
+      ld:{k:"accl",v:1.2,m:"b4:2 d5:2 g5:3 a5:1 b5:2 a5:2 g5:4 | d5:2 g5:2 b5:3 c6:1 d6:4 b5:4 | c6:2 a5:2 f#5:3 g5:1 a5:2 c6:2 b5:2 a5:2 | f#5:4 d5:4 r:4 d5:2 e5:2 | f#5:2 a5:2 d6:3 c6:1 a5:2 f#5:2 a5:4 | c6:2 b5:2 a5:2 g5:2 f#5:4 a5:4 | g5:2 b5:2 d6:4 c6:2 a5:2 f#5:2 a5:2 | g5:8 r:4 d5:2 r:2"},
+      ld2:{k:"brass",v:0.5,m:"r:8 g4:4 b4:4 | d5:8 b4:8 | r:8 a4:4 c5:4 | d5:8 a4:8 | r:8 c5:4 a4:4 | f#4:8 d4:8 | r:8 b4:4 d5:4 | g4:8 r:8"}},
+    B:{bars:8,ch:["C","C","G7","G7","G7","G7","C","C"],fill:1,dr:{k:"x.......x.......",s:"....X.......X...",cb:"....x.......x...",h:"..x...x...x...x.",c:"....x.......x...",x:"X"+rep(".",127)},
+      bs:{k:"tuba",p:"0.......2.......",v:0.72},pad:{k:"acc",p:"....x.......x...",v:0.75},
+      ld:{k:"brass",v:1.1,m:"e5:2 g5:2 c6:4 r:2 c6:2 e6:4 | d6:2 c6:2 g5:4 e5:4 g5:4 | f5:2 a5:2 d6:4 r:2 d6:2 f6:4 | e6:2 d6:2 b5:4 g5:8 | b5:2 d6:2 f6:4 e6:2 d6:2 c6:2 b5:2 | a5:2 b5:2 d6:4 g5:4 b5:4 | c6:2 e6:2 g6:4 f6:2 e6:2 d6:2 b5:2 | c6:8 g5:2 e5:2 c5:4"},
+      ld2:{k:"accl",v:0.6,m:"r:12 g5:4 | e5:4 r:12 | r:12 a5:4 | g5:4 r:12 | r:12 g5:4 | f5:4 r:12 | r:12 g5:4 | e5:4 r:12"}},
+    C:{bars:4,ch:["Em","Am","D7","D7"],dr:{k:"x.......x.......",h:"..x...x...x...x.",cb:"X.......X.......",s:rep(".",48)+"x.x.x.x.xxxxXXXX"},
+      bs:{k:"tuba",p:"0.......2...0...",v:0.66},pad:{k:"acc",p:"....x.......x...",v:0.6},
+      ld:{k:"kazoo",v:1.7,m:"e5:6 d#5:2 e5:8 | a5:6 g#5:2 a5:8 | f#5:4 a5:4 c6:4 d6:4 | d6:2 c6:2 b5:2 a5:2 g5:2 f#5:2 e5:2 d5:2"},
+      ld2:{k:"accl",v:0.55,m:"g4:8 b4:8 | c5:8 e5:8 | d5:8 f#5:8 | c5:8 r:8"}}}},
   vs:{gain:1.1,name:"Face à face",bpm:150,once:1,order:["V"],sec:{
     V:{bars:2,ch:["Em","Em"],rise:0,dr:{s:"x.x.x.x.xxxxxxxx"+rep(".",16),T:"X.......X...X.X.X"+rep(".",15),k:rep(".",16)+"X"+rep(".",15),x:rep(".",16)+"X"+rep(".",15)},pad:{k:"brass",p:rep(".",16)+"x"+rep("-",15)}}}},
   victory:{gain:1.5,name:"Victoire",bpm:132,once:1,then:"results",order:["W"],sec:{
@@ -1029,7 +1049,7 @@ const TRACKS={
   defeat:{gain:3.6,name:"Défaite",bpm:80,once:1,then:"results",order:["D"],sec:{
     D:{bars:3,ch:["Am","F","E"],pad:{k:"strings"},ld:{k:"piano",m:"e5:4 d5:4 c5:4 b4:4 | a4:4 c5:4 f5:4 e5:4 | g#4:12 r:4"}}}}
 };
-const JUKEBOX=["menu","select","prom","vn","rea","neige","creche","z51","cathe","juillet","forum","piaule","brocante","stream","urbex","ermitage","champ","train","results","vs","victory","defeat"];
+const JUKEBOX=["menu","select","prom","vn","rea","neige","creche","z51","cathe","juillet","forum","piaule","brocante","stream","urbex","ermitage","champ","comice","train","results","vs","victory","defeat"];
 /* --- lecteur : la musique est pré-calculée section par section (hors temps réel) puis simplement jouée --- */
 const RBUF={};
 const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
@@ -3952,7 +3972,7 @@ function dynRea2(g,f){
   if(al&&(f>>3)%2){g.save();g.globalCompositeOperation="lighter";glow(g,236,40,90,"rgba(255,60,60,A)",0.35);g.restore()}
 }
 
-const ARENA_MUS=["prom","vn","rea","neige","creche","z51","cathe","juillet","forum","piaule","brocante","stream","urbex","ermitage","champ"];
+const ARENA_MUS=["prom","vn","rea","neige","creche","z51","cathe","juillet","forum","piaule","brocante","stream","urbex","ermitage","champ","comice"];
 /* ---------- 12. Le studio de stream (monde du Streamer Masqué) ---------- */
 function foamPanel(g,x,y,cols,rows,s){ // mousse acoustique en dièdres, un carreau sur deux tourné
   for(let i=0;i<cols;i++)for(let k=0;k<rows;k++){const px=x+i*s,py=y+k*s,v=(i+k)%2;
@@ -5010,6 +5030,436 @@ function dynChamp(g,f){const O=CHP;
   // 11. une goutte tombe dans la flaque
   {const u=(f%170)/60;if(u<1){g.strokeStyle=`rgba(255,255,255,${0.6*(1-u)})`;g.lineWidth=1;g.beginPath();g.ellipse(722,499,6+u*26,(6+u*26)*0.14,0,0,6.2832);g.stroke()}}
 }
+/* ---------- Le tracteur de Jean (V5.7) : forme et couleurs INVENTÉES (aucune marque) ----------
+   Vieux tracteur trapu, bleu-vert délavé, roues crème, un panneau du capot repeint à l'apprêt brique, rouille, pot d'échappement
+   vertical à clapet (il fait « teuf teuf »), bol de préfiltre à air, siège en tôle perforée. Dessiné de profil, tourné vers la droite.
+   (x,y) = sol sous l'essieu arrière ; o = {rot:angle des roues, flap:0..1 clapet levé, rosette:1, shake:secousse moteur, noSeat:1} */
+const TRC={body:"#7ea5a2",bodyD:"#5b7f7d",bodyL:"#a9c6c1",patch:"#a65a45",rust:"#8b5a36",rim:"#e9ddc2",rimD:"#c8b994",dark:"#2c2f31",eng:"#4b5154",tire:"#262422"};
+function trcWheel(g,cx,cy,R,rot,big){const n=big?22:0;
+  // pneu : silhouette crantée (gros tracteur) ou lisse à nervures (roue avant)
+  g.fillStyle=TRC.tire;g.beginPath();
+  if(big){for(let i=0;i<n;i++){const a0=rot+i/n*6.2832,a1=a0+0.5/n*6.2832,a2=a0+1/n*6.2832;
+      g.lineTo(cx+Math.cos(a0)*R,cy+Math.sin(a0)*R);g.lineTo(cx+Math.cos(a0+0.06)*(R+3.6),cy+Math.sin(a0+0.06)*(R+3.6));g.lineTo(cx+Math.cos(a1)*(R+3.6),cy+Math.sin(a1)*(R+3.6));g.lineTo(cx+Math.cos(a1+0.04)*R,cy+Math.sin(a1+0.04)*R);g.lineTo(cx+Math.cos(a2)*R,cy+Math.sin(a2)*R)}g.closePath()}
+  else{g.arc(cx,cy,R,0,6.2832)}
+  g.fill();
+  // flanc : anneau un peu plus clair, reflet en haut à gauche
+  g.strokeStyle="rgba(255,255,255,.08)";g.lineWidth=R*0.2;g.beginPath();g.arc(cx,cy,R*0.82,0,6.2832);g.stroke();
+  g.strokeStyle="rgba(255,255,255,.18)";g.lineWidth=R*0.06;g.beginPath();g.arc(cx,cy,R*0.9,3.5,4.6);g.stroke();
+  if(!big){g.strokeStyle="rgba(0,0,0,.5)";g.lineWidth=1.1;g.beginPath();g.arc(cx,cy,R*0.96,0,6.2832);g.stroke()}
+  // jante crème, voile creux, boulons, moyeu
+  const Rr=R*(big?0.66:0.6);g.fillStyle=TRC.rim;g.beginPath();g.arc(cx,cy,Rr,0,6.2832);g.fill();
+  g.fillStyle=TRC.rimD;g.beginPath();g.arc(cx+Rr*0.05,cy+Rr*0.06,Rr*0.72,0,6.2832);g.fill();
+  g.fillStyle=TRC.rim;g.beginPath();g.arc(cx-Rr*0.03,cy-Rr*0.03,Rr*0.62,0,6.2832);g.fill();
+  g.strokeStyle="rgba(90,70,40,.45)";g.lineWidth=1;g.beginPath();g.arc(cx,cy,Rr,0,6.2832);g.stroke();
+  if(big){g.fillStyle="rgba(139,90,54,.55)";for(const [a,d,r] of [[0.7,0.8,3.2],[2.9,0.84,2.4],[4.6,0.76,2.8]]){const an=a+rot;ermE(g,cx+Math.cos(an)*Rr*d,cy+Math.sin(an)*Rr*d,r,r*0.8)}
+    g.fillStyle="rgba(60,40,20,.5)";for(let i=0;i<8;i++){const an=rot+i/8*6.2832;ermE(g,cx+Math.cos(an)*Rr*0.42,cy+Math.sin(an)*Rr*0.42,1.9,1.9)}}
+  g.fillStyle=TRC.dark;g.beginPath();g.arc(cx,cy,Rr*(big?0.26:0.34),0,6.2832);g.fill();
+  g.fillStyle="#8d9294";g.beginPath();g.arc(cx-0.6,cy-0.6,Rr*(big?0.12:0.15),0,6.2832);g.fill();
+  if(!big){g.strokeStyle="rgba(60,40,20,.45)";g.lineWidth=1.4;g.beginPath();for(let i=0;i<5;i++){const an=rot+i/5*6.2832;g.moveTo(cx+Math.cos(an)*Rr*0.36,cy+Math.sin(an)*Rr*0.36);g.lineTo(cx+Math.cos(an)*Rr*0.6,cy+Math.sin(an)*Rr*0.6)}g.stroke()}}
+// rosette de concours (deux rubans + cocarde plissée)
+function trcRosette(g,x,y,r,c1,c2){g.fillStyle=c2;for(const sd of [-1,1]){g.beginPath();g.moveTo(x+sd*r*0.15,y);g.lineTo(x+sd*r*0.7,y+r*2.3);g.lineTo(x+sd*r*0.38,y+r*2.05);g.lineTo(x+sd*r*0.12,y+r*2.35);g.lineTo(x-sd*r*0.18,y+r*0.2);g.closePath();g.fill()}
+  g.fillStyle=c1;g.beginPath();for(let i=0;i<14;i++){const a=i/14*6.2832,rr=i%2?r:r*0.82;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill();
+  g.fillStyle="#f6efd8";g.beginPath();g.arc(x,y,r*0.52,0,6.2832);g.fill();g.fillStyle=c1;g.beginPath();g.arc(x,y,r*0.3,0,6.2832);g.fill()}
+function drawTracteur(g,x,y,s,o){o=o||{};const rot=o.rot||0,sh=o.shake||0;
+  g.save();g.translate(x,y);g.scale(s,s);g.lineJoin="round";g.lineCap="round";
+  const RR=50,RF=26,XF=150,bob=sh?Math.sin(sh*2.1)*0.8:0;
+  // ombre au sol
+  g.fillStyle="rgba(30,24,14,.28)";ermE(g,72,1.5,150,6);
+  // --- attelage arrière (bras inférieurs, 3e point), barre de traction
+  g.strokeStyle=TRC.dark;g.lineWidth=4;g.beginPath();g.moveTo(-6,-38);g.lineTo(-58,-30);g.moveTo(-2,-86);g.lineTo(-52,-64);g.stroke();
+  g.fillStyle=TRC.dark;ermE(g,-58,-30,4,4);ermE(g,-52,-64,3.4,3.4);g.fillStyle="#6c7174";ermE(g,-58,-30,1.6,1.6);
+  // --- moteur et châssis (dessous du capot), carter, essieu avant
+  g.save();g.translate(0,bob);
+  g.fillStyle=TRC.eng;g.beginPath();ermRR(g,42,-86,128,42,6);g.fill();
+  g.fillStyle="rgba(0,0,0,.25)";g.fillRect(42,-56,128,12);
+  // culasse, pompe, filtre, démarreur : un moteur « qui a vécu »
+  g.fillStyle="#5e6568";g.beginPath();ermRR(g,62,-84,62,12,3);g.fill();g.fillStyle="#3e4447";for(let i=0;i<4;i++)ermE(g,70+i*15,-78,3.2,3.2);
+  g.fillStyle="#6b4a33";g.beginPath();ermRR(g,128,-74,16,22,4);g.fill();g.fillStyle="rgba(255,255,255,.18)";g.fillRect(131,-72,3,18);
+  g.fillStyle="#373c3f";g.beginPath();ermRR(g,88,-66,26,14,5);g.fill();g.strokeStyle="#2a2e30";g.lineWidth=2;g.beginPath();g.moveTo(66,-70);g.quadraticCurveTo(80,-62,92,-62);g.stroke();
+  g.fillStyle="rgba(20,14,8,.45)";ermE(g,112,-46,6,2);ermE(g,92,-45,3,1.4);       // gouttes d'huile
+  // poutre avant + essieu
+  g.fillStyle=TRC.dark;g.fillRect(140,-52,40,10);g.fillRect(XF-4,-46,8,18);
+  g.restore();
+  // --- roue avant
+  trcWheel(g,XF,-RF,RF,rot*RR/RF,false);
+  // --- capot (léger tremblement moteur)
+  g.save();g.translate(0,bob);
+  // réservoir (derrière le capot) et tableau de bord
+  g.fillStyle=TRC.bodyD;g.beginPath();ermRR(g,30,-120,22,44,4);g.fill();
+  g.fillStyle=TRC.body;g.beginPath();g.moveTo(44,-86);g.lineTo(44,-114);g.quadraticCurveTo(46,-120,54,-120);g.lineTo(170,-114);g.quadraticCurveTo(178,-113,179,-106);g.lineTo(180,-84);g.closePath();g.fill();
+  g.fillStyle=TRC.bodyL;g.beginPath();g.moveTo(48,-116);g.quadraticCurveTo(50,-119,56,-119);g.lineTo(170,-113);g.quadraticCurveTo(175,-112,176,-108);g.lineTo(48,-110);g.closePath();g.fill();
+  g.fillStyle=TRC.bodyD;g.fillRect(44,-90,136,6);
+  // panneau repeint à l'apprêt (rivets), coulures de rouille
+  g.fillStyle=TRC.patch;g.beginPath();g.moveTo(62,-108);g.lineTo(98,-110);g.lineTo(100,-92);g.lineTo(64,-91);g.closePath();g.fill();
+  g.fillStyle="rgba(255,235,220,.2)";g.fillRect(64,-107,33,2);g.fillStyle="#5a2e22";for(const [rx,ry] of [[65,-106],[96,-108],[97,-94],[66,-93]])ermE(g,rx,ry,1.1,1.1);
+  g.strokeStyle="rgba(139,90,54,.6)";g.lineWidth=1.3;g.beginPath();for(const rx of [118,124,131,152,160])g.moveTo(rx,-90),g.lineTo(rx+0.6,-84+((rx*7)%5));g.stroke();
+  // ouïes d'aération
+  g.strokeStyle=TRC.bodyD;g.lineWidth=2.4;g.beginPath();for(let i=0;i<6;i++){const lx=118+i*8;g.moveTo(lx,-108);g.lineTo(lx-3,-96)}g.stroke();
+  g.strokeStyle="rgba(255,255,255,.22)";g.lineWidth=0.9;g.beginPath();for(let i=0;i<6;i++){const lx=119.4+i*8;g.moveTo(lx,-108);g.lineTo(lx-3,-96)}g.stroke();
+  // calandre : barreaux, masses avant, phare sur son support
+  g.fillStyle=TRC.bodyD;g.beginPath();ermRR(g,176,-112,12,58,3);g.fill();g.fillStyle="#1d2022";g.fillRect(179,-108,6,50);
+  g.strokeStyle="#8fa9a5";g.lineWidth=1.2;g.beginPath();for(let i=0;i<8;i++){g.moveTo(179,-105+i*6);g.lineTo(185,-105+i*6)}g.stroke();
+  g.fillStyle=TRC.dark;for(let i=0;i<3;i++){g.beginPath();ermRR(g,186,-58+i*6.4,12,5.6,1.5);g.fill()}g.fillStyle="rgba(255,255,255,.12)";for(let i=0;i<3;i++)g.fillRect(187,-57.4+i*6.4,10,1);
+  g.strokeStyle=TRC.dark;g.lineWidth=2.6;g.beginPath();g.moveTo(178,-100);g.lineTo(188,-104);g.stroke();
+  g.fillStyle=TRC.dark;g.beginPath();g.ellipse(190,-104,4.4,6.4,0,0,6.2832);g.fill();g.fillStyle="#f4efd0";g.beginPath();g.ellipse(192.4,-104,2.6,5.2,0,0,6.2832);g.fill();g.fillStyle="rgba(255,255,255,.8)";ermE(g,193,-106,0.9,1.8);
+  // bouchon du radiateur, préfiltre à air (bol), pot d'échappement à clapet
+  g.fillStyle=TRC.dark;g.fillRect(164,-120,8,5);ermE(g,168,-121,5.4,1.8);
+  g.fillStyle=TRC.dark;g.fillRect(137,-130,10,15);g.fillStyle="rgba(60,40,20,.7)";g.beginPath();g.ellipse(142,-134,8,7,0,3.1416,6.2832);g.fill();g.fillRect(134,-134,16,4);
+  g.fillStyle="rgba(255,240,200,.25)";ermE(g,139,-136,2.4,1.4);
+  g.fillStyle="#33373a";g.fillRect(93,-160,7,46);g.fillStyle="#454b4e";g.beginPath();ermRR(g,90,-150,13,24,3);g.fill();
+  g.strokeStyle="rgba(0,0,0,.35)";g.lineWidth=0.9;g.beginPath();for(let i=0;i<5;i++){g.moveTo(91,-146+i*4.6);g.lineTo(102,-146+i*4.6)}g.stroke();
+  {const fl=o.flap||0;g.save();g.translate(93,-160);g.rotate(-fl*1.1);g.fillStyle="#2a2d2f";g.fillRect(0,-2.6,9,2.6);g.restore()}
+  // planche de bord : compteur, clé
+  g.fillStyle=TRC.bodyD;g.beginPath();ermRR(g,34,-126,14,10,2);g.fill();g.fillStyle="#f2ecd6";ermE(g,41,-121,3.4,3.4);g.strokeStyle="#c0392b";g.lineWidth=0.9;g.beginPath();g.moveTo(41,-121);g.lineTo(43,-123);g.stroke();
+  g.restore();
+  // --- volant (colonne inclinée)
+  g.strokeStyle=TRC.dark;g.lineWidth=3.2;g.beginPath();g.moveTo(40,-114);g.lineTo(20,-140);g.stroke();
+  g.save();g.translate(18,-143);g.rotate(-0.55);g.strokeStyle=TRC.dark;g.lineWidth=3.4;g.beginPath();g.ellipse(0,0,15,4.4,0,0,6.2832);g.stroke();g.strokeStyle="#5c6164";g.lineWidth=1;g.beginPath();g.ellipse(0,-0.8,15,4.4,0,3.4,6);g.stroke();
+  g.lineWidth=1.6;g.strokeStyle=TRC.dark;g.beginPath();g.moveTo(-14,0);g.lineTo(14,0);g.stroke();g.fillStyle="#c0392b";ermE(g,11,2.4,1.6,1.6);g.restore();
+  // --- siège en tôle perforée sur sa lame de ressort
+  if(!o.noSeat){g.strokeStyle="#3a3d40";g.lineWidth=3;g.beginPath();g.moveTo(10,-96);g.quadraticCurveTo(0,-110,-10,-114);g.stroke();
+    g.fillStyle="#3a3d40";g.beginPath();g.moveTo(-30,-130);g.quadraticCurveTo(-31,-116,-26,-112);g.lineTo(8,-112);g.quadraticCurveTo(12,-112,12,-116);g.lineTo(-22,-118);g.quadraticCurveTo(-25,-124,-24,-131);g.closePath();g.fill();
+    g.fillStyle="rgba(0,0,0,.45)";for(let i=0;i<4;i++)ermE(g,-14+i*6.4,-115,1,0.7);g.fillStyle="rgba(255,255,255,.18)";g.fillRect(-26,-117.6,36,1.2)}
+  // --- roue arrière, puis le garde-boue par-dessus (repeint d'une autre teinte, cabossé), feu arrière, boîte à outils
+  trcWheel(g,0,-RR,RR,rot,true);
+  g.fillStyle=TRC.bodyD;g.beginPath();g.arc(0,-RR,RR+10,3.39,6.03);g.arc(0,-RR,RR+4,6.03,3.39,true);g.closePath();g.fill();
+  g.fillStyle="#86ab98";g.beginPath();g.arc(0,-RR,RR+10,3.39,6.03);g.lineTo(Math.cos(6.03)*(RR+10),-RR+Math.sin(6.03)*(RR+10)-1);g.arc(0,-RR,RR+7,6.03,3.39,true);g.closePath();g.fill();
+  g.fillStyle="rgba(255,255,255,.2)";g.beginPath();g.arc(0,-RR,RR+9.6,3.8,5.1);g.arc(0,-RR,RR+8.4,5.1,3.8,true);g.closePath();g.fill();
+  g.fillStyle="rgba(60,40,20,.25)";ermE(g,24,-RR-50,5,1.6);
+  g.fillStyle=TRC.dark;g.beginPath();ermRR(g,-50,-92,10,8,2);g.fill();g.fillStyle="#d2562e";g.beginPath();ermRR(g,-49,-91,8,6,1.5);g.fill();
+  g.fillStyle="#6b4a33";g.beginPath();ermRR(g,-36,-110,22,12,2);g.fill();g.strokeStyle="rgba(0,0,0,.35)";g.lineWidth=0.9;g.beginPath();g.moveTo(-36,-106);g.lineTo(-14,-106);g.stroke();g.fillStyle="#2c2f31";g.fillRect(-27,-112,4,2.4);
+  // marchepied
+  g.fillStyle=TRC.dark;g.fillRect(40,-60,30,4);g.fillRect(52,-56,3,14);g.fillRect(46,-44,16,3);
+  if(o.rosette)trcRosette(g,183,-80,9,"#2f6fc4","#2f6fc4");
+  g.restore()}
+// presse à balles rondes (inventée : caisse crème, flancs gris, tôle rouillée). (x,y) = sol sous son essieu ; tournée vers la droite (attelée au tracteur à sa droite)
+// o = {open:0..1 hayon levé, rot, shake}
+function drawPresse(g,x,y,s,o){o=o||{};const op=o.open||0,sh=o.shake||0;
+  g.save();g.translate(x,y+(sh?Math.sin(sh*3.3)*1.6:0));g.scale(s,s);g.lineJoin="round";g.lineCap="round";
+  g.fillStyle="rgba(30,24,14,.26)";ermE(g,10,1.5,96,5);
+  // timon jusqu'à l'attelage du tracteur, cardan protégé
+  g.strokeStyle="#3a3d40";g.lineWidth=5;g.beginPath();g.moveTo(44,-62);g.lineTo(104,-34);g.stroke();g.fillStyle="#3a3d40";ermE(g,104,-34,4.4,4.4);
+  g.strokeStyle="#d8a33a";g.lineWidth=4;g.beginPath();g.moveTo(40,-48);g.lineTo(100,-44);g.stroke();g.strokeStyle="rgba(0,0,0,.4)";g.lineWidth=0.8;g.beginPath();for(let i=0;i<7;i++){g.moveTo(44+i*8,-50);g.lineTo(46+i*8,-46)}g.stroke();
+  // ramasseur (dents à ressort qui tournent)
+  g.fillStyle="#3a3d40";g.beginPath();ermRR(g,26,-30,30,16,6);g.fill();
+  g.strokeStyle="#c9ccce";g.lineWidth=1.3;g.beginPath();for(let i=0;i<8;i++){const a=(o.rot||0)*2+i/8*6.2832;g.moveTo(41+Math.cos(a)*6,-22+Math.sin(a)*6);g.lineTo(41+Math.cos(a)*13,-22+Math.sin(a)*13)}g.stroke();
+  // caisse : avant carré, chambre ronde à l'arrière (le hayon pivote en haut)
+  g.fillStyle="#d9d3bf";g.beginPath();g.moveTo(52,-34);g.lineTo(52,-96);g.quadraticCurveTo(52,-104,44,-104);g.lineTo(-8,-104);g.lineTo(-8,-30);g.closePath();g.fill();
+  g.fillStyle="#b9b29b";g.fillRect(-8,-44,60,10);g.fillStyle="#efe9d6";g.fillRect(-8,-104,56,6);
+  g.fillStyle="#5b6064";g.beginPath();ermRR(g,4,-92,40,40,4);g.fill();g.fillStyle="#4a4f52";g.beginPath();ermRR(g,8,-88,32,32,3);g.fill();
+  g.strokeStyle="rgba(255,255,255,.15)";g.lineWidth=1;g.beginPath();for(let i=0;i<4;i++){g.moveTo(10,-82+i*8);g.lineTo(38,-82+i*8)}g.stroke();
+  g.fillStyle="rgba(139,90,54,.55)";ermE(g,48,-40,3,7);ermE(g,-4,-70,2,6);
+  // hayon (demi-cercle arrière), pivot en haut
+  g.save();g.translate(-8,-104);g.rotate(-op*1.25);
+  g.fillStyle="#d1caae";g.beginPath();g.moveTo(0,0);g.lineTo(0,74);g.arc(0,37,37,1.5708,4.7124);g.closePath();g.fill();
+  g.fillStyle="#b9b29b";g.beginPath();g.arc(0,37,37,1.5708,4.7124);g.lineTo(0,6);g.arc(0,37,31,4.7124,1.5708,true);g.closePath();g.fill();
+  g.fillStyle="#d2562e";ermE(g,-30,52,2.6,2.6);ermE(g,-30,22,2.6,2.6);
+  g.strokeStyle="#3a3d40";g.lineWidth=2.4;g.beginPath();g.moveTo(-6,64);g.lineTo(18,82);g.stroke();
+  g.restore();
+  g.fillStyle="#3a3d40";ermE(g,-8,-104,4,4);
+  // roue
+  trcWheel(g,16,-20,20,o.rot||0,false);
+  g.restore()}
+// balle ronde (vue de face : la spirale du foin enroulé), r = rayon ; (x,y) = sol
+function drawBalle(g,x,y,r,rot){g.save();g.translate(x,y-r);g.rotate(rot||0);
+  g.fillStyle="#b88f3e";g.beginPath();g.arc(0,0,r+1.5,0,6.2832);g.fill();
+  g.fillStyle=rad(g,-r*0.2,-r*0.25,r*0.1,r,[[0,"#efd287"],[0.6,"#dcb55c"],[1,"#c49a45"]]);g.beginPath();g.arc(0,0,r,0,6.2832);g.fill();
+  g.strokeStyle="rgba(150,110,40,.55)";g.lineWidth=Math.max(1,r*0.035);g.beginPath();for(let a=0;a<6.2832*5.2;a+=0.12){const rr=r*(0.06+a/(6.2832*5.6)),px=Math.cos(a)*rr,py=Math.sin(a)*rr;a===0?g.moveTo(px,py):g.lineTo(px,py)}g.stroke();
+  g.strokeStyle="rgba(255,236,170,.55)";g.lineWidth=Math.max(0.8,r*0.02);g.beginPath();for(let i=0;i<26;i++){const a=i*0.731,rr=r*(0.3+((i*37)%60)/100);g.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);g.lineTo(Math.cos(a+0.18)*rr,Math.sin(a+0.18)*rr)}g.stroke();
+  // brins qui dépassent du bord
+  g.strokeStyle="#c9a24c";g.lineWidth=Math.max(0.9,r*0.022);g.beginPath();for(let i=0;i<18;i++){const a=i/18*6.2832+0.13,dx=Math.cos(a),dy=Math.sin(a);g.moveTo(dx*r*0.96,dy*r*0.96);g.lineTo(dx*r*1.08+dy*r*0.05*(i%2?1:-1),dy*r*1.08-dx*r*0.05*(i%2?1:-1))}g.stroke();
+  g.restore()}
+/* ---------- 16. Le comice agricole (V5.7 — la map de Jean) ----------
+   La fête agricole du village, un après-midi de fin d'été (soleil bas à gauche, ombres vers la droite) : bocage et champs en damier au loin,
+   château d'eau et clocher, éoliennes ; sur le pré : le grand chapiteau du repas (tables à nappes à carreaux, guirlande d'ampoules, buvette),
+   l'estrade de la remise des prix (haut-parleurs à pavillon, tableau des rosettes, coupe), le tracteur de Jean exposé avec sa rosette bleue,
+   la vache primée attachée à la lisse, les moutons dans leur parc, le coq sur le piquet. Fanions sur des mâts. Aucun nom écrit sur la map.
+   Mêmes règles que la V5.1 : tout est posé, ce qui pend a un support, rien n'est coupé par le sol, rien ne ressemble à un produit connu. */
+let CMC_CL=null;
+const CMC_FLAGS=["#c8463c","#e8b53a","#3f6fb4","#4f9a5a","#f1ebdc","#d97a2c","#8a5aa8"];
+// fanions : un fil tendu entre deux supports (creux au milieu), triangles qui pendent ; ph = flottement (0 dans le décor fixe)
+function cmcBunting(g,x0,y0,x1,y1,sag,n,sz,seed,f){
+  const P=u=>[x0+(x1-x0)*u,y0+(y1-y0)*u+Math.sin(u*Math.PI)*sag];
+  g.strokeStyle="rgba(70,60,50,.8)";g.lineWidth=0.9;g.beginPath();for(let i=0;i<=24;i++){const [x,y]=P(i/24);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+  for(let i=0;i<n;i++){const u0=(i+0.18)/n,u1=(i+0.82)/n,[ax,ay]=P(u0),[bx,by]=P(u1),mx=(ax+bx)/2,my=(ay+by)/2,sw=f===undefined?0:Math.sin(f*0.09+i*1.7+seed)*sz*0.28+Math.sin(f*0.031+i)*sz*0.12;
+    g.fillStyle=CMC_FLAGS[(i+seed)%CMC_FLAGS.length];g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.lineTo(mx+sw,my+sz);g.closePath();g.fill();
+    g.fillStyle="rgba(0,0,0,.14)";g.beginPath();g.moveTo(mx,my+0.5);g.lineTo(bx,by);g.lineTo(mx+sw,my+sz);g.closePath();g.fill()}}
+// petit chapiteau du fond (barnum) : toit en pointe, lambrequin festonné ; (x,y) = sol au milieu
+function cmcBarnum(g,x,y,w,hh,col,seed){const k=srand(seed);
+  g.fillStyle="rgba(40,50,30,.2)";ermE(g,x+w*0.1,y+1,w*0.62,2.4);
+  g.fillStyle="#eeeadd";g.fillRect(x-w/2,y-hh*0.62,w,hh*0.62);g.fillStyle="rgba(80,90,100,.28)";g.fillRect(x-w/2+2,y-hh*0.62,w-4,hh*0.62);
+  g.fillStyle="rgba(60,55,50,.55)";for(let i=0;i<3;i++){const px=x-w*0.3+i*w*0.3;g.fillRect(px-1.2,y-hh*0.36-k()*4,2.4,hh*0.36)}
+  g.fillStyle="#f6f3ea";g.beginPath();g.moveTo(x-w/2-2,y-hh*0.6);g.lineTo(x,y-hh);g.lineTo(x+w/2+2,y-hh*0.6);g.closePath();g.fill();
+  g.fillStyle="rgba(150,150,140,.35)";g.beginPath();g.moveTo(x,y-hh);g.lineTo(x+w/2+2,y-hh*0.6);g.lineTo(x+2,y-hh*0.6);g.closePath();g.fill();
+  g.fillStyle=col;g.beginPath();g.moveTo(x-w/2-2,y-hh*0.6);for(let i=0;i<=6;i++){const sx=x-w/2-2+(w+4)*i/6;g.lineTo(sx,y-hh*0.6);if(i<6)g.quadraticCurveTo(sx+(w+4)/12,y-hh*0.47,sx+(w+4)/6,y-hh*0.6)}g.closePath();g.fill();
+  g.strokeStyle="#5d5850";g.lineWidth=1;g.beginPath();g.moveTo(x-w/2,y);g.lineTo(x-w/2,y-hh*0.6);g.moveTo(x+w/2,y);g.lineTo(x+w/2,y-hh*0.6);g.moveTo(x,y-hh);g.lineTo(x,y-hh-5);g.stroke()}
+// le fond : ciel d'été (voile clair près de l'horizon), cirrus, bocage en damier, château d'eau, clocher, ferme, éoliennes (pied et nacelle ; les pales tournent dans le dynamique)
+function cmcBack(g){const r=srand(91);
+  g.fillStyle=lin(g,0,0,0,300,[[0,"#7fb0d8"],[0.55,"#b9d4e2"],[0.86,"#ecead6"],[1,"#f6ecd2"]]);g.fillRect(-12,-12,W+24,320);
+  // cirrus en filaments (hauts, fins)
+  g.strokeStyle="rgba(255,255,255,.5)";g.lineCap="round";for(const [x,y,w,a] of [[160,50,210,-0.06],[520,34,260,-0.04],[800,72,190,-0.08],[330,96,150,-0.05],[660,118,170,-0.03]]){
+    for(let j=0;j<5;j++){g.lineWidth=2.6-j*0.35;g.beginPath();const yy=y+j*5,xx=x+j*12;g.moveTo(xx-w/2,yy+w*a*0.5);g.quadraticCurveTo(xx,yy-6,xx+w/2-j*16,yy-w*a*0.5);g.stroke()}}
+  // petits cumulus plats près de l'horizon
+  for(const [x,y,w] of [[110,212,90],[430,200,70],[720,214,110],[905,198,60]]){g.fillStyle="rgba(255,255,255,.85)";for(let i=0;i<5;i++)ermE(g,x+(i-2)*w*0.18,y-Math.sin((i/4)*Math.PI)*w*0.12,w*0.2,w*0.1);g.fillStyle="rgba(190,200,210,.45)";ermE(g,x,y+2,w*0.48,w*0.05)}
+  // collines lointaines (voile bleuté)
+  const hill=(P,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(-12,330);g.lineTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i];g.quadraticCurveTo((a[0]+b[0])/2,Math.min(a[1],b[1])-7,b[0],b[1])}g.lineTo(W+12,330);g.closePath();g.fill()};
+  hill([[-12,244],[150,230],[330,240],[520,226],[700,236],[860,224],[972,232]],"#a9bcb6");
+  // éoliennes (pieds + nacelles) sur la colline de gauche
+  for(const [x,y,hh] of [[86,239,65],[136,242,52]]){g.fillStyle="#eef0ee";g.beginPath();g.moveTo(x-1.6,y);g.lineTo(x-0.8,y-hh);g.lineTo(x+0.8,y-hh);g.lineTo(x+1.6,y);g.closePath();g.fill();g.fillStyle="#dfe3e2";g.beginPath();ermRR(g,x-2.6,y-hh-2.2,6,3.6,1.2);g.fill()}
+  // damier du bocage : champs (chaume doré, prairie, labour) bordés de haies
+  const field=(pts,col,stripe)=>{g.fillStyle=col;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))g.lineTo(p[0],p[1]);g.closePath();g.fill();
+    if(stripe){g.save();g.clip();g.strokeStyle=stripe;g.lineWidth=0.9;g.beginPath();const [ax,ay]=pts[0],[bx,by]=pts[1];for(let i=-6;i<16;i++){const ox=i*7;g.moveTo(ax+ox,ay+18);g.lineTo(bx+ox*0.6,by-18)}g.stroke();g.restore()}};
+  hill([[-12,262],[120,250],[290,258],[470,246],[650,254],[820,244],[972,252]],"#9db79a");
+  const F=[[[-12,262],[120,250],[150,272],[-12,280],"#c9b66c","rgba(150,120,50,.35)"],[[120,250],[290,258],[300,276],[150,272],"#8fb07a",null],[[290,258],[470,246],[470,268],[300,276],"#b98f5f","rgba(110,70,40,.35)"],
+    [[470,246],[650,254],[640,272],[470,268],"#d6c27a","rgba(160,130,60,.35)"],[[650,254],[820,244],[830,266],[640,272],"#86a874",null],[[820,244],[972,252],[972,270],[830,266],"#c2a96a","rgba(150,120,50,.35)"],
+    [[-12,280],[150,272],[160,296],[-12,300],"#93b27c",null],[[150,272],[300,276],[310,298],[160,296],"#d3be72","rgba(160,130,60,.3)"],[[300,276],[470,268],[480,292],[310,298],"#8eb07b",null],
+    [[470,268],[640,272],[650,294],[480,292],"#a88457","rgba(110,70,40,.3)"],[[640,272],[830,266],[840,290],[650,294],"#cdb46c","rgba(150,120,50,.3)"],[[830,266],[972,270],[972,292],[840,290],"#90ad78",null]];
+  for(const [a,b,c,d,col,st] of F)field([a,b,c,d],col,st);
+  // haies : bourrelets sombres le long des limites, arbres ronds de place en place
+  g.fillStyle="#5d7d55";const hedge=(a,b)=>{const n=Math.max(4,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/5));for(let i=0;i<=n;i++){const u=i/n;ermE(g,a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u-1,3.2,2.2)}};
+  for(const [a,b,c,d] of F){hedge(a,b);hedge(b,c)}
+  for(let i=0;i<26;i++){const x=r()*W,y=252+r()*42,s=0.7+(y-250)/60;g.fillStyle="#4e6e48";ermE(g,x,y-5*s,5*s,5.4*s);g.fillStyle="#6a8a5c";ermE(g,x-1.4*s,y-6.4*s,3.2*s,3*s)}
+  // petites balles rondes dans un champ de chaume, une rangée de peupliers
+  for(const [x,y] of [[60,286],[78,289],[98,284],[540,262],[556,264]]){g.fillStyle="rgba(80,60,30,.3)";ermE(g,x+1.5,y+1.4,3.6,1);g.fillStyle="#d8b860";ermE(g,x,y,3.2,2.8);g.fillStyle="rgba(150,110,40,.6)";ermE(g,x+0.8,y+0.3,1.4,1.3)}
+  g.fillStyle="#5b7a52";for(let i=0;i<7;i++)ermE(g,706+i*9,262-(i%2),2.6,10);g.fillStyle="#6e8f62";for(let i=0;i<7;i++)ermE(g,705+i*9,259-(i%2),1.4,6);
+  // le village sur la colline de droite : maisons de pierre à toits de tuiles, clocher d'ardoise ; château d'eau à gauche
+  for(const [x,y,w,hh,rc] of [[858,250,16,9,"#b4593e"],[876,252,13,8,"#a84f36"],[892,249,17,10,"#b86446"],[910,252,12,8,"#a14b33"],[842,253,11,7,"#b05a40"]]){
+    g.fillStyle="#e4d8c2";g.fillRect(x,y-hh,w,hh);g.fillStyle="rgba(120,100,80,.3)";g.fillRect(x+w*0.6,y-hh,w*0.4,hh);g.fillStyle=rc;g.beginPath();g.moveTo(x-1.5,y-hh);g.lineTo(x+w*0.5,y-hh-6);g.lineTo(x+w+1.5,y-hh);g.closePath();g.fill();
+    g.fillStyle="#5b5048";g.fillRect(x+w*0.25,y-hh*0.6,1.8,2.4);g.fillRect(x+w*0.65,y-hh*0.6,1.8,2.4)}
+  g.fillStyle="#ddd0b8";g.fillRect(866,224,9,28);g.fillStyle="rgba(120,100,80,.32)";g.fillRect(871,224,4,28);g.fillStyle="#56606a";g.beginPath();g.moveTo(864,224);g.lineTo(870.5,194);g.lineTo(877,224);g.closePath();g.fill();
+  g.fillStyle="#6e7882";g.beginPath();g.moveTo(870.5,194);g.lineTo(877,224);g.lineTo(871.5,224);g.closePath();g.fill();g.strokeStyle="#4a4038";g.lineWidth=0.8;g.beginPath();g.moveTo(870.5,194);g.lineTo(870.5,188);g.moveTo(868.6,190.4);g.lineTo(872.4,190.4);g.stroke();
+  g.fillStyle="#4a4038";g.fillRect(869.4,232,2.4,3.6);
+  {const x=486;g.fillStyle="#d9d6cc";g.fillRect(x-2.5,212,5,38);g.fillStyle="#cfcbbe";g.beginPath();g.moveTo(x-12.5,212);g.quadraticCurveTo(x,194,x+12.5,212);g.closePath();g.fill();g.fillStyle="#e6e3d9";g.beginPath();ermRR(g,x-13.5,196,27,9,4);g.fill();
+    g.fillStyle="rgba(120,120,110,.3)";g.fillRect(x+0.5,212,2,38);g.fillRect(x+6.5,197,6,8)}
+  // la ferme (grand hangar, maison, silo) dans le creux
+  g.fillStyle="#a7a18f";g.beginPath();g.moveTo(560,290);g.lineTo(560,276);g.lineTo(576,268);g.lineTo(600,276);g.lineTo(600,290);g.closePath();g.fill();g.fillStyle="rgba(60,60,60,.35)";g.fillRect(566,280,20,10);
+  g.fillStyle="#e7dcc4";g.fillRect(602,278,16,12);g.fillStyle="#a85638";g.beginPath();g.moveTo(600,278);g.lineTo(610,271);g.lineTo(620,278);g.closePath();g.fill();
+  g.fillStyle="#c7c9c6";g.fillRect(622,262,7,28);ermE(g,625.5,262,3.5,2.4);
+}
+// le pré de la fête : herbe tondue de plus en plus proche, quelques petits stands au fond, parc à moutons (barrières), mât du fond
+function cmcMeadow(g){const r=srand(23);
+  g.fillStyle=lin(g,0,288,0,440,[[0,"#a7c27a"],[0.45,"#9cba6c"],[1,"#8aab5c"]]);g.fillRect(-12,288,W+24,160);
+  for(let i=0;i<90;i++){const y=292+r()*140,k=0.3+(y-290)/140,x=r()*W;g.fillStyle=r()<0.5?`rgba(214,224,150,${0.12+r()*0.12})`:`rgba(70,100,46,${0.1+r()*0.1})`;ermE(g,x,y,(20+r()*50)*k,(1.6+r()*2.6)*k)}
+  // allée de terre battue qui monte vers le fond (on y a fait passer les tracteurs)
+  g.fillStyle="rgba(170,150,100,.55)";g.beginPath();g.moveTo(640,300);g.lineTo(668,300);g.quadraticCurveTo(700,360,760,432);g.lineTo(560,432);g.quadraticCurveTo(610,360,640,300);g.closePath();g.fill();
+  g.strokeStyle="rgba(120,100,60,.35)";g.lineWidth=1.2;g.beginPath();g.moveTo(648,302);g.quadraticCurveTo(630,370,600,432);g.moveTo(660,302);g.quadraticCurveTo(690,370,722,432);g.stroke();
+  // petits barnums au fond (on devine la fête qui continue)
+  for(const [x,y,w,hh,c,sd] of [[402,334,38,36,"#c8463c",1],[452,330,34,32,"#3f6fb4",2],[524,333,40,36,"#e8b53a",3],[578,329,30,30,"#4f9a5a",4]])cmcBarnum(g,x,y,w,hh,c,sd);
+  // gens qui se promènent au fond (silhouettes)
+  for(const [x,y,c,hh] of [[430,336,"#5d6478",20],[488,334,"#8a5a4a",19],[500,335,"#6a7a5a",17],[560,333,"#4f5a70",20],[612,331,"#7a5a6e",18]]){g.fillStyle=c;g.fillRect(x-2.2,y-hh*0.62,4.4,hh*0.46);ermE(g,x,y-hh*0.8,2.6,2.8);g.fillRect(x-2,y-hh*0.18,1.6,hh*0.18);g.fillRect(x+0.4,y-hh*0.18,1.6,hh*0.18)}
+  // parc à moutons : barrières en bois (les moutons sont dans le dynamique, devant la barrière du fond)
+  g.fillStyle="rgba(40,50,30,.18)";ermE(g,612,322,34,2.6);
+  g.strokeStyle="#8a6a45";g.lineWidth=1.4;g.beginPath();for(const yy of [311,316])g.moveTo(588,yy),g.lineTo(638,yy-2);for(let i=0;i<=5;i++){const x=588+i*10;g.moveTo(x,321-i*0.4);g.lineTo(x,308-i*0.4)}g.stroke();
+  g.fillStyle="#d8c070";ermE(g,612,320,24,2.2);
+  cmcSheep(g,598,318,0.62,0,0);cmcSheep(g,614,320,0.66,0,2.2);cmcSheep(g,630,317,0.58,0,4.1);
+  g.strokeStyle="#7a5c3a";g.lineWidth=1.4;g.beginPath();g.moveTo(588,320);g.lineTo(638,318);g.stroke();
+}
+// le grand chapiteau : toile crème à lés cousus, lambrequin festonné rouge, mâts, haubans jusqu'aux piquets ; dedans à l'ombre : tables à nappes à carreaux, bancs, buvette
+function cmcTent(g){
+  const L=14,R=318,EY=268,RY=196,BY=412;
+  // haubans + piquets (côtés)
+  g.strokeStyle="rgba(230,226,210,.9)";g.lineWidth=1;g.beginPath();g.moveTo(L,EY);g.lineTo(-6,402);g.moveTo(R,EY);g.lineTo(331,404);g.stroke();
+  g.fillStyle="#6b5238";g.fillRect(-8,399,3,6);g.fillRect(330,401,3,6);
+  // fond (l'intérieur à l'ombre), mur du fond en toile
+  g.fillStyle="#cfc8b4";g.fillRect(L,EY,R-L,BY-EY);g.fillStyle="rgba(70,60,50,.42)";g.fillRect(L,EY,R-L,BY-EY);
+  g.strokeStyle="rgba(255,255,255,.12)";g.lineWidth=1;g.beginPath();for(let x=L+22;x<R;x+=24){g.moveTo(x,EY+8);g.lineTo(x,BY-34)}g.stroke();
+  // guirlande d'ampoules sous le faîte (fil + douilles ; elles s'allument dans le dynamique)
+  g.strokeStyle="#3a3430";g.lineWidth=0.9;g.beginPath();g.moveTo(L+4,EY+8);g.quadraticCurveTo(90,EY+22,166,EY+10);g.quadraticCurveTo(242,EY+22,R-4,EY+8);g.stroke();
+  // tables : nappes à carreaux rouges, bancs, gobelets, bouteilles, pain
+  for(const [x0,x1,y] of [[30,150,366],[176,262,368]]){
+    g.fillStyle="#5c4836";g.fillRect(x0+6,y+4,3,BY-y-4);g.fillRect(x1-9,y+4,3,BY-y-4);
+    g.fillStyle="#e9e3d6";g.fillRect(x0,y,x1-x0,10);g.save();g.beginPath();g.rect(x0,y,x1-x0,10);g.clip();g.fillStyle="rgba(190,50,45,.85)";for(let x=x0;x<x1;x+=6)for(let yy=y;yy<y+10;yy+=6){if(((x-x0)/6+(yy-y)/6)%2<1)g.fillRect(x,yy,3,3);g.fillRect(x,yy+3,3,0)}
+    g.fillStyle="rgba(190,50,45,.45)";for(let x=x0;x<x1;x+=6)g.fillRect(x,y,3,10);for(let yy=y;yy<y+10;yy+=6)g.fillRect(x0,yy,x1-x0,3);g.restore();
+    g.fillStyle="rgba(0,0,0,.22)";g.fillRect(x0,y+8,x1-x0,2);
+    g.fillStyle="#6b5440";g.fillRect(x0+2,y+24,x1-x0-4,4);g.fillRect(x0+8,y+28,2.4,BY-y-28);g.fillRect(x1-11,y+28,2.4,BY-y-28)}
+  // buvette au bout du chapiteau : comptoir de planches, fûts, ardoise griffonnée, pompe à bière inventée
+  g.fillStyle="#6b4f35";g.fillRect(270,350,44,BY-350);g.fillStyle="#8a6a48";for(let i=0;i<5;i++)g.fillRect(270,352+i*12,44,10);g.fillStyle="#5b422c";g.fillRect(268,346,48,5);
+  g.fillStyle="#9a9fa2";g.fillRect(286,334,3,12);g.fillStyle="#c0392b";ermE(g,287.5,333,2.6,2.6);g.fillStyle="#f3e7c4";g.fillRect(296,338,4,8);g.fillRect(302,339,4,7);
+  g.fillStyle="#2c2a28";g.fillRect(276,292,30,22);g.strokeStyle="#7a5a3a";g.lineWidth=2;g.strokeRect(276,292,30,22);g.strokeStyle="rgba(255,255,255,.75)";g.lineWidth=0.8;g.beginPath();for(let i=0;i<4;i++){g.moveTo(280,297+i*4.4);g.lineTo(290+((i*5)%9),297+i*4.4)}g.moveTo(296,297);g.lineTo(302,297);g.moveTo(296,306);g.lineTo(301,306);g.stroke();
+  for(const [x,y] of [[248,394],[236,404]]){g.fillStyle="#7a5434";g.beginPath();ermRR(g,x-9,y-16,18,18,5);g.fill();g.fillStyle="#3a3430";g.fillRect(x-9,y-12,18,1.6);g.fillRect(x-9,y-4,18,1.6)}
+  // toit : pans de toile, lés cousus, faîte, mâts
+  g.fillStyle="#f3efe2";g.beginPath();g.moveTo(L-8,EY+2);g.lineTo(60,RY);g.lineTo(272,RY);g.lineTo(R+8,EY+2);g.closePath();g.fill();
+  g.fillStyle="rgba(150,140,120,.22)";g.beginPath();g.moveTo(166,RY);g.lineTo(272,RY);g.lineTo(R+8,EY+2);g.lineTo(166,EY+2);g.closePath();g.fill();
+  g.strokeStyle="rgba(150,140,120,.45)";g.lineWidth=1;g.beginPath();for(let i=1;i<10;i++){const u=i/10;g.moveTo(60+212*u,RY);g.lineTo(L-8+(R+16-L)*u,EY+2)}g.stroke();
+  g.fillStyle="rgba(255,255,255,.6)";g.beginPath();g.moveTo(62,RY+2);g.lineTo(120,RY+2);g.lineTo(80,EY-6);g.lineTo(L,EY-2);g.closePath();g.fill();
+  // lambrequin festonné (rouge et crème, en alternance)
+  for(let i=0;i<14;i++){const x=L-8+(R+16-L)*i/14,w=(R+16-L)/14;g.fillStyle=i%2?"#f3efe2":"#c8463c";g.beginPath();g.moveTo(x,EY+1);g.lineTo(x+w,EY+1);g.lineTo(x+w,EY+9);g.quadraticCurveTo(x+w/2,EY+20,x,EY+9);g.closePath();g.fill()}
+  g.fillStyle="rgba(0,0,0,.12)";g.fillRect(L-8,EY+1,R+16-L,2);
+  // mâts (devant), petit fanion au sommet du mât central
+  g.fillStyle="#7a5a3c";for(const x of [L,166,R]){g.fillRect(x-2,EY+8,4,BY-EY-8);g.fillStyle="rgba(0,0,0,.25)";g.fillRect(x+0.6,EY+8,1.4,BY-EY-8);g.fillStyle="#7a5a3c"}
+  g.fillRect(164.6,RY-20,2.8,22);g.fillStyle="#c8463c";g.beginPath();g.moveTo(167.4,RY-20);g.lineTo(184,RY-15);g.lineTo(167.4,RY-10);g.closePath();g.fill();
+  g.fillStyle="rgba(40,50,30,.25)";ermE(g,174,BY+1,166,3);
+}
+// estrade de la remise des prix : plancher, jupe plissée, marches, tableau des rosettes, table et coupe, pied de micro et petit ampli ; mâts des haut-parleurs (pavillons) avec leurs câbles
+function cmcGrill(g){const x=346,y=412;
+  g.fillStyle="rgba(40,50,30,.25)";ermE(g,x+4,y+1,18,2.4);
+  g.strokeStyle="#2e2e30";g.lineWidth=2;g.beginPath();g.moveTo(x-11,y);g.lineTo(x-7,y-26);g.moveTo(x+11,y);g.lineTo(x+7,y-26);g.moveTo(x-9,y-12);g.lineTo(x+9,y-12);g.stroke();
+  g.fillStyle="#3a3a3c";g.beginPath();g.moveTo(x-16,y-34);g.quadraticCurveTo(x,y-18,x+16,y-34);g.closePath();g.fill();g.fillStyle="#d2562e";ermE(g,x,y-34,15,2.2);
+  g.strokeStyle="#9a9fa2";g.lineWidth=0.8;g.beginPath();for(let i=-3;i<=3;i++){g.moveTo(x+i*4,y-36);g.lineTo(x+i*4+1,y-33)}g.stroke();
+  g.fillStyle="#8a4a2a";for(const sx of [-8,-2,4,10]){g.beginPath();ermRR(g,x+sx-2.4,y-38,5.6,2.6,1.2);g.fill()}
+  g.strokeStyle="#2e2e30";g.lineWidth=1.4;g.beginPath();g.moveTo(x+16,y-34);g.lineTo(x+22,y-38);g.stroke()}
+function cmcStage(g){const X0=380,X1=566,TOP=388,BY=412;
+  // mâts et haut-parleurs à pavillon (de part et d'autre), câbles qui descendent jusqu'à l'ampli
+  for(const [x,dir] of [[364,-1],[582,1]]){g.fillStyle="#8a8f92";g.fillRect(x-1.6,214,3.2,BY-214);g.fillStyle="rgba(0,0,0,.25)";g.fillRect(x+0.4,214,1.2,BY-214);
+    g.fillStyle="#6d7276";g.fillRect(x-4,BY-4,8,4);
+    g.save();g.translate(x,222);g.scale(dir,1);g.fillStyle="#d7dadb";g.beginPath();g.moveTo(0,-3);g.lineTo(20,-10);g.lineTo(20,10);g.lineTo(0,3);g.closePath();g.fill();g.fillStyle="#9ea3a6";g.beginPath();g.ellipse(20,0,3,10,0,0,6.2832);g.fill();
+    g.fillStyle="#5d6266";g.beginPath();g.ellipse(20.6,0,1.6,7,0,0,6.2832);g.fill();g.fillStyle="#6d7276";g.fillRect(-4,-4,6,8);g.restore();
+    g.strokeStyle="#2e2e2e";g.lineWidth=0.9;g.beginPath();g.moveTo(x+dir*-2,228);g.lineTo(x+dir*-2,BY-6);g.quadraticCurveTo(x+dir*-2,BY-2,x+(x<470?16:-16),BY-1);g.stroke()}
+  g.strokeStyle="#2e2e2e";g.lineWidth=0.9;g.beginPath();g.moveTo(380,BY-1);g.lineTo(X0+6,BY-1);g.moveTo(566,BY-1);g.lineTo(X1-6,BY-1);g.stroke();
+  // tableau des prix (cadre en bois sur deux pieds) : rosettes épinglées
+  g.fillStyle="#6d5238";g.fillRect(414,300,4,TOP-300);g.fillRect(528,300,4,TOP-300);
+  g.fillStyle="#7a5c3e";g.fillRect(408,296,130,4);g.fillRect(408,350,130,4);g.fillStyle="#e9e1cc";g.fillRect(412,300,122,50);
+  g.strokeStyle="rgba(120,100,80,.35)";g.lineWidth=0.7;g.beginPath();for(let y=306;y<350;y+=6){g.moveTo(414,y);g.lineTo(532,y)}g.stroke();
+  for(const [x,c,c2] of [[434,"#2f6fc4","#2f6fc4"],[458,"#c8463c","#c8463c"],[482,"#e8c33a","#d6a92a"],[506,"#f1ebdc","#4f9a5a"]])trcRosette(g,x,316,6.4,c,c2);
+  g.fillStyle="#3a3430";for(const x of [434,458,482,506]){g.fillRect(x-5,334,10,1.2);g.fillRect(x-4,338,8,1.2)}
+  // plancher : épaisseur, jupe plissée bleu nuit à franges dorées, marches à droite
+  g.fillStyle="#8a6a48";g.fillRect(X0,TOP-4,X1-X0,6);g.fillStyle="#a2805a";g.fillRect(X0,TOP-4,X1-X0,2);
+  g.fillStyle="#2f3d5c";g.fillRect(X0,TOP+2,X1-X0,BY-TOP-2);g.fillStyle="rgba(255,255,255,.08)";for(let x=X0+4;x<X1;x+=9)g.fillRect(x,TOP+2,3,BY-TOP-2);
+  g.fillStyle="#d9b04a";for(let x=X0;x<X1;x+=4)g.fillRect(x,TOP+2,2.4,4);
+  g.fillStyle="#7a5c3e";g.fillRect(X1,BY-8,14,8);g.fillRect(X1,BY-16,7,8);g.fillStyle="#9a7a56";g.fillRect(X1,BY-8,14,1.6);g.fillRect(X1,BY-16,7,1.6);
+  // table nappée, coupe brillante ; pied de micro (câble au plancher), petit ampli
+  g.fillStyle="#f1ebdc";g.fillRect(492,364,40,20);g.fillStyle="rgba(0,0,0,.12)";g.fillRect(492,378,40,6);g.fillStyle="#2f3d5c";g.fillRect(492,364,40,3);
+  g.fillStyle="#d9b04a";g.beginPath();g.moveTo(504,346);g.quadraticCurveTo(512,362,520,346);g.closePath();g.fill();g.fillRect(510.6,354,2.8,6);g.fillRect(506,359,12,4);
+  g.strokeStyle="#d9b04a";g.lineWidth=1.4;g.beginPath();g.arc(503,350,3.6,1.6,4.6);g.arc(521,350,3.6,-1.4,1.5);g.stroke();g.fillStyle="rgba(255,255,255,.7)";g.fillRect(507,348,2,8);
+  g.strokeStyle="#2b2b2b";g.lineWidth=1.6;g.beginPath();g.moveTo(450,384);g.lineTo(456,346);g.moveTo(444,385);g.lineTo(450,383);g.lineTo(456,385);g.stroke();
+  g.fillStyle="#2b2b2b";ermE(g,456.6,343,2.2,3.4);g.strokeStyle="#2b2b2b";g.lineWidth=0.8;g.beginPath();g.moveTo(452,366);g.quadraticCurveTo(446,380,430,384);g.stroke();
+  g.fillStyle="#3a3a3c";g.beginPath();ermRR(g,418,372,16,12,2);g.fill();g.fillStyle="#6d6d70";ermE(g,426,378,4,4);g.fillStyle="#1d1d1e";ermE(g,426,378,2.2,2.2);
+  g.fillStyle="rgba(40,50,30,.25)";ermE(g,474,BY+1,104,3);
+}
+// le tracteur de Jean exposé (tourné vers la gauche), sur un lit de paille, avec sa rosette bleue ; balles rondes empilées derrière
+function cmcTractor(g){
+  g.fillStyle="#d8c070";ermE(g,704,412,96,4);g.strokeStyle="#c9a24c";g.lineWidth=0.9;g.beginPath();for(let i=0;i<36;i++){const x=622+i*5,y=411+((i*7)%5)-2;g.moveTo(x,y);g.lineTo(x+4,y-1.6)}g.stroke();
+  g.save();g.translate(752,412);g.scale(-1,1);drawTracteur(g,0,0,0.68,{rosette:1});g.restore();
+}
+// le terrain de la fête (premier plan) : herbe piétinée, paille éparpillée, traces de pneus de tracteur (chevrons), galettes discrètes, cailloux
+function cmcFloor(g){const r=srand(57);
+  g.fillStyle=lin(g,0,FL-20,0,H,[[0,"#8aab5c"],[0.3,"#86a356"],[1,"#6f8a46"]]);g.fillRect(-12,FL-20,W+24,H-FL+32);
+  // zones pelées (terre) sous les pas
+  for(let i=0;i<24;i++){const x=120+r()*720,y=FL+12+r()*90,k=0.6+(y-FL)/100;g.fillStyle=`rgba(150,128,82,${0.14+r()*0.14})`;ermE(g,x,y,(30+r()*70)*k,(3+r()*5)*k)}
+  for(let i=0;i<70;i++){const x=r()*W,y=FL+4+r()*100,k=0.6+(y-FL)/100;g.fillStyle=r()<0.5?`rgba(190,210,120,${0.1+r()*0.12})`:`rgba(60,80,36,${0.08+r()*0.1})`;ermE(g,x,y,(14+r()*40)*k,(2+r()*3.6)*k)}
+  // traces de pneus de tracteur : deux bandes en arc, crans en chevrons
+  for(const off of [0,46]){g.save();g.beginPath();g.moveTo(560+off*0.5,FL-2);g.quadraticCurveTo(700+off,470,980,500+off*0.6);g.lineTo(980,522+off*0.6);g.quadraticCurveTo(694+off,492,532+off*0.5,FL-2);g.closePath();
+    g.fillStyle="rgba(120,100,62,.32)";g.fill();g.clip();g.strokeStyle="rgba(80,64,40,.38)";g.lineWidth=2.2;g.beginPath();
+    for(let i=0;i<46;i++){const u=i/45,x=548+off*0.5+u*(440-off*0.5),y=FL+u*u*76+u*14+off*0.3,w=5+u*7;g.moveTo(x-w,y-w*0.9);g.lineTo(x,y);g.lineTo(x-w,y+w*0.9)}g.stroke();g.restore()}
+  // paille éparpillée (brins dorés), touffes, pâquerettes
+  g.lineCap="round";for(let i=0;i<150;i++){const x=r()*W,y=FL+2+r()*104,k=0.6+(y-FL)/100,a=r()*3.1416,l=(4+r()*8)*k;g.strokeStyle=r()<0.5?"rgba(232,206,120,.8)":"rgba(206,170,86,.75)";g.lineWidth=0.9*k;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l*0.35);g.stroke()}
+  for(let x=-10;x<W+12;x+=8){if(x>330&&x<640)continue;chpTuft(g,x,FL+2+r()*4,2,4+r()*6,r()<0.5?"#6f8f42":"#8aa252",x+5000)}
+  for(let i=0;i<26;i++){const x=r()*W,y=FL+8+r()*96;if(x>330&&x<640&&y<FL+60)continue;g.fillStyle="rgba(255,255,255,.85)";ermE(g,x,y,1.8,1.1);g.fillStyle="#f2c94c";ermE(g,x,y,0.7,0.5)}
+  // galette de vache (discrète, sur le côté), cailloux
+  g.fillStyle="rgba(60,48,30,.35)";ermE(g,903,506,15,4.4);g.fillStyle="#6a5636";ermE(g,902,504,13,3.8);g.fillStyle="#7d6844";ermE(g,900,502.6,8,2.2);g.fillStyle="rgba(255,255,255,.18)";ermE(g,898,501.8,4,0.8);
+  for(let i=0;i<14;i++){const x=r()*W,y=FL+10+r()*96,k=0.6+(y-FL)/100,a=(1.8+r()*2.6)*k;g.fillStyle="rgba(40,32,24,.25)";ermE(g,x+1,y+a*0.5,a*1.1,a*0.4);g.fillStyle=r()<0.5?"#a39c8e":"#bdb5a4";ermE(g,x,y,a,a*0.62)}
+}
+// premier plan sur les côtés : bottes de paille, bidon de lait, cagette de pommes (gauche) ; botte ronde, fourche appuyée, seau, chapeau de paille (droite)
+function cmcFront(g){
+  const bale=(x,y,w,hh)=>{g.fillStyle="rgba(40,30,15,.3)";ermE(g,x+w*0.55,y+1,w*0.62,4);g.fillStyle="#d9b45c";g.beginPath();ermRR(g,x,y-hh,w,hh,3);g.fill();
+    g.fillStyle="#c39a44";g.fillRect(x,y-hh*0.36,w,hh*0.36);g.strokeStyle="rgba(150,110,40,.6)";g.lineWidth=0.9;g.beginPath();for(let i=0;i<14;i++){const yy=y-hh+3+i*(hh-6)/13;g.moveTo(x+2,yy);g.lineTo(x+w-2,yy+((i*3)%4)-1.5)}g.stroke();
+    g.strokeStyle="#7a4a2a";g.lineWidth=1.6;g.beginPath();g.moveTo(x+w*0.28,y-hh);g.lineTo(x+w*0.28,y);g.moveTo(x+w*0.72,y-hh);g.lineTo(x+w*0.72,y);g.stroke();
+    g.strokeStyle="#e8cc7a";g.lineWidth=0.9;g.beginPath();for(let i=0;i<10;i++){const bx=x+3+i*(w-6)/9;g.moveTo(bx,y-hh);g.lineTo(bx+((i*5)%7)-3,y-hh-3-(i%3))}g.stroke()};
+  bale(-6,512,92,38);bale(10,474,74,34);
+  // bidon de lait (alu), cagette de pommes
+  {const x=104,y=520;g.fillStyle="rgba(30,25,15,.3)";ermE(g,x+6,y+1,18,3.6);g.fillStyle=lin(g,x-14,0,x+14,0,[[0,"#8d9497"],[0.35,"#e4e8ea"],[0.6,"#b6bcbf"],[1,"#7d8487"]]);g.beginPath();g.moveTo(x-14,y);g.lineTo(x-14,y-32);g.quadraticCurveTo(x-14,y-40,x-7,y-44);g.lineTo(x-7,y-52);g.lineTo(x+7,y-52);g.lineTo(x+7,y-44);g.quadraticCurveTo(x+14,y-40,x+14,y-32);g.lineTo(x+14,y);g.closePath();g.fill();
+    g.fillStyle="#9aa1a4";g.beginPath();ermRR(g,x-9,y-57,18,6,2);g.fill();g.strokeStyle="#6d7376";g.lineWidth=1.6;g.beginPath();g.arc(x,y-34,15,3.6,5.8);g.stroke();g.fillStyle="rgba(0,0,0,.18)";g.fillRect(x-14,y-10,28,2)}
+  {const x=126,y=530;g.fillStyle="rgba(30,25,15,.3)";ermE(g,x+24,y+1,30,3.4);g.fillStyle="#b88a5a";g.fillRect(x,y-20,46,20);g.fillStyle="#9a7046";g.fillRect(x,y-20,46,3);g.fillRect(x,y-9,46,3);
+    for(let i=0;i<6;i++){const ax=x+5+i*7.2,ay=y-22-(i%2)*2;g.fillStyle=i%3===1?"#d9a838":"#c0392b";ermE(g,ax,ay,4,3.8);g.fillStyle="rgba(255,255,255,.35)";ermE(g,ax-1.4,ay-1.2,1.2,0.9);g.strokeStyle="#5a3a1a";g.lineWidth=0.8;g.beginPath();g.moveTo(ax,ay-3.6);g.lineTo(ax+0.6,ay-5.4);g.stroke()}}
+  // à droite : botte ronde couchée, fourche appuyée contre elle, seau, chapeau de paille posé dessus
+  g.fillStyle="rgba(40,30,15,.3)";ermE(g,906,523,64,5);
+  {const x=900,y=522,R=44;g.fillStyle="#c79e48";g.beginPath();g.moveTo(x-R*0.9,y);g.lineTo(x-R*0.9,y-R*1.7);g.quadraticCurveTo(x-R*0.9,y-R*1.96,x-R*0.6,y-R*1.96);g.lineTo(x+R*1.4,y-R*1.96);g.lineTo(x+R*1.4,y);g.closePath();g.fill();
+    g.strokeStyle="rgba(150,110,40,.55)";g.lineWidth=1;g.beginPath();for(let i=0;i<9;i++){const yy=y-R*1.86+i*R*0.2;g.moveTo(x-R*0.8,yy);g.quadraticCurveTo(x+R*0.2,yy+2,x+R*1.4,yy-1)}g.stroke();
+    drawBalle(g,x-R*0.9,y,R,0.6)}
+  {g.strokeStyle="#8a6a42";g.lineWidth=3;g.beginPath();g.moveTo(860,456);g.lineTo(820,522);g.stroke();g.strokeStyle="rgba(255,255,255,.25)";g.lineWidth=0.9;g.beginPath();g.moveTo(859,455);g.lineTo(819,520);g.stroke();
+    g.save();g.translate(862,453);g.rotate(0.55);g.strokeStyle="#5d6266";g.lineWidth=1.8;g.beginPath();g.moveTo(-7,0);g.lineTo(7,0);for(const fx of [-7,0,7]){g.moveTo(fx,0);g.quadraticCurveTo(fx*1.06,-12,fx*1.1,-24)}g.stroke();g.restore();
+    g.fillStyle="rgba(40,30,15,.25)";ermE(g,824,523,6,1.6)}
+  {const x=808,y=528;g.fillStyle="rgba(30,25,15,.3)";ermE(g,x+4,y+1,15,2.8);g.fillStyle="#74808a";g.beginPath();g.moveTo(x-12,y-22);g.lineTo(x+12,y-22);g.lineTo(x+9,y);g.lineTo(x-9,y);g.closePath();g.fill();g.fillStyle="#99a4ad";ermE(g,x,y-22,12,2.6);g.fillStyle="#3d4a52";ermE(g,x,y-22,10,1.8);
+    g.strokeStyle="#4d5860";g.lineWidth=1.2;g.beginPath();g.moveTo(x-12,y-21);g.quadraticCurveTo(x,y-38,x+12,y-21);g.stroke()}
+  {const x=902,y=438;g.fillStyle="#e4c776";g.beginPath();g.ellipse(x,y,26,6,-0.05,0,6.2832);g.fill();g.fillStyle="#d6b65e";g.beginPath();g.ellipse(x,y-6,13,9,0,3.1416,6.2832);g.fill();g.fillRect(x-13,y-6.5,26,5);
+    g.fillStyle="#8a3a2a";g.fillRect(x-13,y-5,26,2.6);g.strokeStyle="rgba(150,110,40,.5)";g.lineWidth=0.7;g.beginPath();g.ellipse(x,y,20,4.4,-0.05,0,6.2832);g.stroke()}
+}
+function buildComice(g){cmcBack(g);cmcMeadow(g);cmcTent(g);cmcGrill(g);cmcStage(g);cmcTractor(g);
+  // fil des fanions fixé aux mâts (le fil est dans le décor ; les fanions qui flottent sont dans le dynamique)
+  cmcFloor(g);cmcFront(g);
+  try{const K=g.getTransform().a;CMC_CL=[[150,5],[118,6]].map(([w,sd])=>{const c=document.createElement("canvas");c.width=Math.round(w*1.1*K);c.height=Math.round(w*0.24*K);const l=c.getContext("2d");l.scale(K,K);
+    l.fillStyle="rgba(255,255,255,.82)";for(let i=0;i<6;i++)ermE(l,w*0.55+(i-2.5)*w*0.13,w*0.15-Math.sin(i/5*Math.PI)*w*0.06,w*0.14,w*0.065);l.fillStyle="rgba(200,208,216,.4)";ermE(l,w*0.55,w*0.19,w*0.42,w*0.03);return [c,w]})}catch(e){CMC_CL=null}
+}
+// la vache primée (type normande : blanche à taches brun bringé, « lunettes » autour des yeux), tournée vers la gauche ; (x,y) = sol sous son ventre
+function cmcCow(g,x,y,f){const chew=Math.sin(f*0.22),tail=Math.sin(f*0.05)*0.5+Math.sin(f*0.13)*0.15,head=Math.sin(f*0.011)*0.06,ear=((f%300)<10)?Math.sin(f*1.4)*0.4:0;
+  g.save();g.translate(x,y);g.lineJoin="round";g.lineCap="round";
+  g.fillStyle="rgba(40,35,20,.3)";ermE(g,8,2,78,5);
+  const legC="#efe9dc",legD="#d8cfbd";
+  // pattes du fond
+  g.fillStyle=legD;g.fillRect(36,-44,9,42);g.fillRect(-42,-44,9,42);g.fillStyle="#3a3028";g.fillRect(35.4,-4,10,4);g.fillRect(-42.6,-4,10,4);
+  // queue (fouette)
+  g.save();g.translate(64,-72);g.rotate(0.25+tail);g.strokeStyle="#e6dfd0";g.lineWidth=3.2;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(6,22,3,46);g.stroke();g.fillStyle="#5a4030";ermE(g,3,50,3.6,7);g.restore();
+  // corps
+  g.fillStyle="#f3eee2";g.beginPath();g.moveTo(-50,-84);g.quadraticCurveTo(0,-92,60,-86);g.quadraticCurveTo(72,-80,70,-60);g.quadraticCurveTo(68,-40,56,-34);g.quadraticCurveTo(0,-26,-46,-34);g.quadraticCurveTo(-58,-46,-56,-68);g.closePath();g.fill();
+  g.save();g.clip();g.fillStyle="#8a5a3a";for(const [px,py,a,b] of [[18,-74,22,13],[50,-60,14,16],[-20,-52,16,11],[-38,-76,12,9],[34,-42,10,6]]){g.beginPath();g.ellipse(px,py,a,b,0.3,0,6.2832);g.fill()}
+  g.fillStyle="rgba(0,0,0,.12)";g.fillRect(-60,-46,140,20);g.fillStyle="rgba(255,255,255,.3)";ermE(g,0,-86,46,4);g.restore();
+  // pis, pattes de devant
+  g.fillStyle="#f0c8b4";ermE(g,38,-34,10,6);g.fillStyle="#e2a894";for(const tx of [32,38,44])g.fillRect(tx-1.2,-30,2.4,5);
+  g.fillStyle=legC;g.fillRect(44,-44,10,42);g.fillRect(-34,-44,10,42);g.fillStyle="#3a3028";g.fillRect(43.4,-4,11,4);g.fillRect(-34.6,-4,11,4);
+  // cou, tête (elle mâchonne), cornes, oreilles, licol + rosette rouge, corde
+  g.save();g.translate(-52,-74);g.rotate(head);
+  g.fillStyle="#f3eee2";g.beginPath();g.moveTo(8,-12);g.quadraticCurveTo(-10,-14,-22,-6);g.lineTo(-18,18);g.quadraticCurveTo(0,20,10,14);g.closePath();g.fill();
+  g.translate(-24,2);
+  // tête allongée (vue de profil) : chignon, front, chanfrein, mufle rose, mâchoire qui mâchonne
+  g.fillStyle="#f3eee2";g.beginPath();g.moveTo(10,-14);g.quadraticCurveTo(-2,-18,-12,-10);g.quadraticCurveTo(-22,4,-28,14);g.quadraticCurveTo(-31,24,-22,27+chew*0.6);g.quadraticCurveTo(-10,29+chew,0,20);g.quadraticCurveTo(10,10,12,0);g.closePath();g.fill();
+  g.fillStyle="rgba(0,0,0,.08)";g.beginPath();g.moveTo(12,0);g.quadraticCurveTo(10,10,0,20);g.quadraticCurveTo(4,8,6,-2);g.closePath();g.fill();
+  g.fillStyle="#e4b8a2";g.beginPath();g.ellipse(-23,20+chew*0.4,8,6.6,-0.3,0,6.2832);g.fill();g.fillStyle="#4a3028";g.beginPath();g.ellipse(-27,17.6,1.8,1.2,-0.6,0,6.2832);g.fill();
+  g.strokeStyle="rgba(90,50,40,.5)";g.lineWidth=0.8;g.beginPath();g.moveTo(-26,24+chew*0.6);g.quadraticCurveTo(-21,25.6+chew*0.6,-16,24.4+chew*0.6);g.stroke();
+  // « lunettes » brunes autour de l'œil, œil
+  g.fillStyle="#7a4a2e";g.beginPath();g.ellipse(-6,-4,7.4,6,-0.3,0,6.2832);g.fill();g.fillStyle="#1e1612";ermE(g,-7,-4.4,2.3,2.1);g.fillStyle="rgba(255,255,255,.85)";ermE(g,-7.8,-5.2,0.8,0.7);
+  // corne (petite, recourbée vers l'avant), oreille à l'horizontale, toupet
+  g.fillStyle="#efe4cc";g.beginPath();g.moveTo(2,-15);g.quadraticCurveTo(-1,-26,-9,-28);g.quadraticCurveTo(-3,-24,-2,-14);g.closePath();g.fill();g.fillStyle="#6b5a48";g.beginPath();g.moveTo(-9,-28);g.quadraticCurveTo(-6,-27,-5.4,-25.6);g.lineTo(-7.6,-26.4);g.closePath();g.fill();
+  g.save();g.translate(8,-9);g.rotate(0.25+ear);g.fillStyle="#e6dccb";g.beginPath();g.ellipse(9,0,10,4,0,0,6.2832);g.fill();g.fillStyle="#d29a86";g.beginPath();g.ellipse(9,0.5,6.4,2,0,0,6.2832);g.fill();g.restore();
+  g.fillStyle="#8a5a3a";ermE(g,3,-15,5,2.4);
+  // licol : muserolle et montant derrière l'oreille
+  g.strokeStyle="#6b3b26";g.lineWidth=2;g.beginPath();g.moveTo(-26,10);g.quadraticCurveTo(-18,14,-12,12);g.moveTo(-14,11);g.quadraticCurveTo(-2,-2,4,-12);g.stroke();
+  trcRosette(g,-6,6,5.2,"#c8463c","#c8463c");
+  g.restore();
+  g.restore();
+  // corde du licol jusqu'à la lisse
+  g.strokeStyle="#c9b27a";g.lineWidth=1.2;g.beginPath();g.moveTo(x-101,y-56);g.quadraticCurveTo(x-84,y-36,x-62,y-50);g.stroke();g.fillStyle="#c9b27a";ermE(g,x-61,y-50,2,2.6)}
+function cmcSheep(g,x,y,s,f,ph){const bob=Math.max(0,Math.sin(f*0.03+ph))*4;g.save();g.translate(x,y);g.scale(s,s);
+  g.fillStyle="#f4efe2";for(const [dx,dy,r] of [[-6,-9,6],[0,-11,6.4],[6,-9,6],[-2,-6,6.4],[4,-6,6]])ermE(g,dx,dy,r,r*0.86);
+  g.fillStyle="#2c2622";g.beginPath();g.ellipse(-11,-9+bob,3.6,4.6,0.4,0,6.2832);g.fill();g.fillStyle="#f4efe2";ermE(g,-9.6,-13+bob,2.6,1.8);g.restore()}
+function cmcRooster(g,x,y,f){const c=f%420,crow=c<40,peck=!crow&&(c%140<12);g.save();g.translate(x,y);g.lineJoin="round";
+  g.fillStyle="#2c3e2a";g.beginPath();g.moveTo(4,-8);g.quadraticCurveTo(18,-26,14,-4);g.quadraticCurveTo(12,-2,4,-2);g.closePath();g.fill();g.fillStyle="#3d6b3a";g.beginPath();g.moveTo(5,-8);g.quadraticCurveTo(14,-20,12,-5);g.closePath();g.fill();
+  g.fillStyle="#b4532c";ermE(g,0,-6,7,5.4);g.fillStyle="#8a3a1e";ermE(g,1.6,-5.4,4,3);
+  g.strokeStyle="#d9a43a";g.lineWidth=1.2;g.beginPath();g.moveTo(-1,-1);g.lineTo(-1,3);g.moveTo(2,-1);g.lineTo(2,3);g.stroke();
+  g.save();g.translate(-5,-10);g.rotate(crow?-0.6:peck?0.9:0);g.fillStyle="#d9783a";g.beginPath();g.moveTo(1,4);g.lineTo(-2,-6);g.lineTo(4,-4);g.closePath();g.fill();
+  g.fillStyle="#c9472a";ermE(g,0,-6,3.4,3);g.fillStyle="#e03c2c";ermE(g,0,-9.6,2.6,1.6);ermE(g,2,-9,1.6,1.6);ermE(g,-1,-2.4,1.2,1.8);
+  g.fillStyle="#e8b23a";g.beginPath();g.moveTo(-3,-6.4);g.lineTo(-6.4+(crow?-0.6:0),-5.6);g.lineTo(-3,-4.6);g.closePath();g.fill();if(crow){g.beginPath();g.moveTo(-3,-5.2);g.lineTo(-6,-3.2);g.lineTo(-3,-4.2);g.closePath();g.fill()}
+  g.fillStyle="#1a1410";ermE(g,-1,-6.8,0.8,0.8);g.restore();g.restore()}
+function dynComice(g,f){
+  // 1. deux petits nuages dérivent au-dessus des collines
+  if(CMC_CL)for(let i=0;i<2;i++){const [c,w]=CMC_CL[i],x=((i*520+260+f*(0.05+i*0.02))%(W+320))-160,y=[150,176][i];g.drawImage(c,x-w*0.55,y-w*0.16,w*1.1,w*0.24)}
+  // 2. hirondelles
+  g.strokeStyle="rgba(28,30,40,.85)";g.lineWidth=1.4;g.lineCap="round";
+  for(let i=0;i<3;i++){const t=(f*0.0022+i*0.37)%1,x=-40+t*(W+80)+Math.sin(f*0.03+i)*40,y=120+i*24+Math.sin(f*0.045+i*2.1)*26,w=Math.sin(f*0.35+i*2)*3.2;
+    g.beginPath();g.moveTo(x-7,y-2-w);g.quadraticCurveTo(x-3,y-1,x,y);g.quadraticCurveTo(x+3,y-1,x+7,y-2-w);g.moveTo(x,y);g.lineTo(x-2,y+3);g.moveTo(x,y);g.lineTo(x+2,y+3);g.stroke()}
+  // 3. pales des éoliennes (lentes)
+  g.strokeStyle="#f2f4f2";g.lineWidth=1;for(const [x,y,L,sp] of [[86.2,173.6,15,0.012],[136.2,189.6,12,0.014]]){g.beginPath();for(let k=0;k<3;k++){const a=f*sp+k*2.0944+x;g.moveTo(x,y);g.lineTo(x+Math.cos(a)*L,y+Math.sin(a)*L)}g.stroke()}
+  // 4. fumée du barbecue (elle sort de la grille, dérive vers la droite)
+  {const gx=346,gy=374;for(let i=0;i<5;i++){const u=((f*0.011+i/5)%1);g.fillStyle=`rgba(236,234,226,${0.34*Math.sin(u*Math.PI)})`;ermE(g,gx+u*u*46+Math.sin(f*0.02+i)*3,gy-6-u*70,5+u*11,4+u*8)}}
+  // 5. guirlande d'ampoules du chapiteau (douce, qui scintille à peine)
+  for(let i=0;i<13;i++){const u=i/12,x=18+u*296,y=268+8+(u<0.5?Math.sin(u*2*Math.PI)*12:Math.sin((u-0.5)*2*Math.PI)*12)*0.9+2,a=0.75+0.25*Math.sin(f*0.05+i*1.3);
+    g.fillStyle="#3a3430";g.fillRect(x-0.8,y-1,1.6,2.4);glow(g,x,y+3,7,"rgba(255,214,140,A)",0.45*a);g.fillStyle=`rgba(255,236,180,${a})`;ermE(g,x,y+3,1.8,2.2)}
+  // 6. sous le chapiteau : les convives (silhouettes à l'ombre) ; l'un lève son verre, un autre tourne la tête ; le patron derrière la buvette
+  for(const [x,y,c,k] of [[44,350,"#4d4a56",0],[70,349,"#6a4a40",1],[100,351,"#4a5a4a",2],[124,349,"#5a5060",3],[192,352,"#5d4c44",4],[214,351,"#44505c",5],[242,352,"#5a5a4a",6],[292,330,"#3e3a40",7]]){
+    const nod=Math.sin(f*0.04+k*1.7)*1.2,turn=k===4?Math.sin(f*0.008)*2:0,bot=k===7?346:(x<160?366:368);g.fillStyle=c;g.beginPath();ermRR(g,x-7,y-14,14,bot-(y-14),5);g.fill();ermE(g,x+turn,y-21+nod*0.4,5,5.6);
+    if(k===1){const lift=Math.max(0,Math.sin(f*0.02))*1;g.strokeStyle=c;g.lineWidth=3;g.beginPath();g.moveTo(x+5,y-10);g.lineTo(x+9,y-16-lift*8);g.stroke();g.fillStyle="rgba(240,220,160,.9)";g.fillRect(x+7.6,y-24-lift*8,3,5)}
+    if(k===7){g.fillStyle="rgba(255,255,255,.7)";g.fillRect(x-7,y-10,14,10)}}
+  for(const [x,y,c] of [[57,366,"#7a3a2a"],[86,366,"#3f5a2a"],[136,366,"#eee"],[203,368,"#7a3a2a"],[256,368,"#eee"]]){g.fillStyle=c;g.fillRect(x-1.8,y-12,3.6,12);g.fillRect(x-0.9,y-16,1.8,4)}
+  g.fillStyle="#d9a85a";ermE(g,112,363,9,3);ermE(g,228,365,8,3);g.fillStyle="rgba(255,255,255,.7)";for(const x of [50,76,96,128,184,206,236])g.fillRect(x-1.4,360,2.8,6);
+  // 8. fanions qui flottent entre le chapiteau, les mâts des haut-parleurs et le grand piquet de la vache
+  cmcBunting(g,318,262,364,216,10,4,12,0,f);cmcBunting(g,364,216,582,216,24,13,13,2,f);cmcBunting(g,582,216,826,238,22,13,13,5,f);
+  // 9. la vache primée attachée à la lisse (lisse et poteaux dessinés ici, derrière elle)
+  {g.fillStyle="#6b4f35";for(const x of [824,950]){g.fillRect(x-3,330,6,86)}g.fillRect(824-2.4,232,4.8,100);g.fillStyle="#7a5c3e";g.fillRect(818,344,140,6);g.fillRect(818,374,140,6);
+    g.fillStyle="rgba(0,0,0,.2)";g.fillRect(818,349,140,1.4);g.fillRect(818,379,140,1.4);g.fillStyle="#d8c070";ermE(g,880,415,74,3.6);
+    cmcCow(g,884,414,f)}
+  g.save();g.translate(932,436);g.scale(1.5,1.5);cmcRooster(g,0,0,f);g.restore();
+  // 10. le pot du tracteur exposé fume de temps en temps (moteur qui tourne au ralenti), le clapet se soulève
+  {const c=f%240;if(c<70){const k=c/70;g.fillStyle=`rgba(90,90,90,${0.3*(1-k)})`;ermE(g,686+k*10,300-k*40,3+k*8,2.4+k*6)}}
+}
 const ARENAS=[
   {id:"prom",name:"La Promenade",build:g=>{buildPromenade(g);xProm(g)},dyn:(g,f)=>{drawBGDynamic(g,f);dProm(g,f)},grade:"rgba(255,140,90,.14)"},
   {id:"vn",name:"Vieux-Nice la nuit",build:g=>{buildVieuxNice(g);xVN(g)},dyn:(g,f)=>{dynVieuxNice(g,f);dVN(g,f)},fg:fgVN,grade:"rgba(70,80,190,.30)"},
@@ -5025,7 +5475,8 @@ const ARENAS=[
   {id:"stream",name:"Le studio de stream",build:buildStream,dyn:dynStream,grade:"rgba(150,80,255,.14)"},
   {id:"urbex",name:"L'hôpital abandonné",build:buildUrbex,dyn:dynUrbex,grade:"rgba(90,150,190,.2)"},
   {id:"ermitage",name:"L'ermitage de la Paume",build:buildErmitage,dyn:dynErmitage,grade:"rgba(255,200,130,.12)"},
-  {id:"champ",name:"Le champ du lore",build:buildChamp,dyn:dynChamp,grade:"rgba(150,180,165,.12)"}
+  {id:"champ",name:"Le champ du lore",build:buildChamp,dyn:dynChamp,grade:"rgba(150,180,165,.12)"},
+  {id:"comice",name:"Le comice agricole",build:buildComice,dyn:dynComice,grade:"rgba(255,214,150,.08)"}
 ];
 /* ================= Décors : compléments V5.1 (dessinés par-dessus le décor de base, dans les zones libres) ================= */
 // La piaule du gamer : néon au-dessus de l'écran, étagère garnie au-dessus du lit, petite affiche, enceintes, multiprise
@@ -6842,7 +7293,7 @@ function updateCam(){
 }
 /* lumière de contour : chaque arène éclaire les combattants depuis sa source de lumière */
 const RIM={prom:["#ffb070",0.75,-0.65,0.55],vn:["#a9b8ff",0.8,-0.6,0.45],rea:["#b4f7ff",0.1,-1,0.42],neige:["#eef8ff",-0.6,-0.8,0.5],creche:["#ffd9a0",-0.7,-0.7,0.42],
-  z51:["#7dffb8",0.25,-0.97,0.55],cathe:["#ffd08a",0,-1,0.5],juillet:["#fff0c8",0.8,-0.6,0.45],forum:["#ff7ae0",-0.8,-0.6,0.6],piaule:["#c49bff",-0.25,-0.97,0.5],shop:["#ff9fe0",0.15,-0.99,0.5],stream:["#ffd6fb",-0.7,-0.72,0.55],urbex:["#cfe2ff",-0.75,-0.66,0.5],ermitage:["#ffe2b0",0.6,-0.78,0.5],champ:["#eef4ff",-0.3,-0.95,0.4]};
+  z51:["#7dffb8",0.25,-0.97,0.55],cathe:["#ffd08a",0,-1,0.5],juillet:["#fff0c8",0.8,-0.6,0.45],forum:["#ff7ae0",-0.8,-0.6,0.6],piaule:["#c49bff",-0.25,-0.97,0.5],shop:["#ff9fe0",0.15,-0.99,0.5],stream:["#ffd6fb",-0.7,-0.72,0.55],urbex:["#cfe2ff",-0.75,-0.66,0.5],ermitage:["#ffe2b0",0.6,-0.78,0.5],champ:["#eef4ff",-0.3,-0.95,0.4],comice:["#ffe7b8",-0.65,-0.76,0.48]};
 const REFL={rea:0.2,cathe:0.24,shop:0.2,forum:0.28,creche:0.1,vn:0.12,piaule:0.08,juillet:0.06,stream:0.12,urbex:0.12,ermitage:0.1,champ:0.05};
 /* Calques des combattants (V4)
    RC  : les corps, dessinés une seule fois
@@ -6860,7 +7311,7 @@ let LIGHT={x:0.55,y:-0.83};
 function setLight(lx,ly){const sx=lx>=0?1:-1,ax=Math.max(Math.abs(lx),0.45),n=Math.hypot(ax,ly)||1;LIGHT.x=sx*ax/n;LIGHT.y=ly/n}
 // ombre portée : [penché, longueur, force] par arène (soleil bas = ombres longues, plafonnier = ombres courtes)
 const SHD={prom:[-0.5,0.46,0.34],vn:[-0.45,0.3,0.3],rea:[-0.08,0.2,0.22],neige:[0.4,0.34,0.26],creche:[0.4,0.26,0.2],z51:[-0.2,0.24,0.34],cathe:[0,0.24,0.3],
-  juillet:[-0.5,0.3,0.3],forum:[0.45,0.26,0.3],piaule:[0.2,0.22,0.3],shop:[-0.1,0.2,0.26],stream:[0.4,0.26,0.32],urbex:[0.5,0.36,0.36],ermitage:[-0.5,0.4,0.3],champ:[0.16,0.2,0.2]};
+  juillet:[-0.5,0.3,0.3],forum:[0.45,0.26,0.3],piaule:[0.2,0.22,0.3],shop:[-0.1,0.2,0.26],stream:[0.4,0.26,0.32],urbex:[0.5,0.36,0.36],ermitage:[-0.5,0.4,0.3],champ:[0.16,0.2,0.2],comice:[0.33,0.3,0.3]};
 const SHCOL="#0d0820",LITK={form:0.2,foot:0.2,top:0.025,off:9.5};
 // dernière silhouette dessinée (sert à tenir les combattants hors du halo lumineux : visages et peaux restent nets)
 const LITR={ok:false,x:0,y:0,w:0,h:0,w4:0,h4:0};
@@ -7044,7 +7495,7 @@ function lightning(g,f){
 const [BL1,b1x]=mkC(),[BT1,t1x]=mkC(),[BL2,b2x]=mkC(),[BL3,b3x]=mkC();
 let POSTN=0;
 // force du halo par arène (les décors déjà très clairs en reçoivent moins)
-const BLOOM={prom:0.5,vn:0.58,rea:0.4,neige:0.3,creche:0.3,z51:0.6,cathe:0.55,juillet:0.36,forum:0.28,piaule:0.55,shop:0.36,stream:0.55,urbex:0.6,ermitage:0.4,champ:0.26};
+const BLOOM={prom:0.5,vn:0.58,rea:0.4,neige:0.3,creche:0.3,z51:0.6,cathe:0.55,juillet:0.36,forum:0.28,piaule:0.55,shop:0.36,stream:0.55,urbex:0.6,ermitage:0.4,champ:0.26,comice:0.3};
 function quarterFrame(){
   const cw=cv.width,ch=cv.height,w1=Math.max(8,cw>>2),h1=Math.max(8,ch>>2);
   if(BL1.width!==w1||BL1.height!==h1){BL1.width=BT1.width=w1;BL1.height=BT1.height=h1;BL2.width=w1>>1;BL2.height=h1>>1;BL3.width=w1>>2;BL3.height=h1>>2;
@@ -7105,7 +7556,7 @@ function ambTick(){
    et une flaque de lumière au sol les suit comme un projecteur de scène. */
 const HAZE={prom:["255,150,95",0.02,0.15],vn:["80,100,215",0.03,0.15],rea:["150,225,235",0.02,0.12],neige:["215,235,255",0.02,0.14],creche:["255,225,170",0.02,0.1],
   z51:["70,220,150",0.03,0.13],cathe:["255,190,120",0.03,0.14],juillet:["255,235,200",0.02,0.1],forum:["190,100,255",0.03,0.14],piaule:["120,95,255",0.03,0.13],
-  shop:["255,130,220",0.02,0.11],stream:["160,95,255",0.03,0.13],urbex:["110,160,200",0.04,0.17],ermitage:["255,214,160",0.02,0.1],champ:["226,234,228",0.02,0.1]};
+  shop:["255,130,220",0.02,0.11],stream:["160,95,255",0.03,0.13],urbex:["110,160,200",0.04,0.17],ermitage:["255,214,160",0.02,0.1],champ:["226,234,228",0.02,0.1],comice:["255,236,200",0.02,0.1]};
 // la brume est peinte une fois pour toutes dans l'image du décor (aucun coût pendant le combat)
 function bakeHaze(g,A){const hz=HAZE[A.id];if(!hz)return;
   const gr=g.createLinearGradient(0,0,0,FL+46);gr.addColorStop(0,`rgba(${hz[0]},${hz[1]})`);gr.addColorStop(0.72,`rgba(${hz[0]},${hz[2]*0.75})`);gr.addColorStop(0.9,`rgba(${hz[0]},${hz[2]})`);gr.addColorStop(1,`rgba(${hz[0]},0)`);
@@ -7605,7 +8056,7 @@ img(CHLOE_FACE);gfxApply();resize();show("sTitle");requestAnimationFrame(loop);
    Transport : MQTT sur WebSocket via des serveurs publics gratuits (aucun compte). Le 1er caractère du code dit quel serveur.
    Combat : « lockstep » avec retard d'entrée — chaque téléphone calcule le combat lui-même avec les touches des deux joueurs,
    au même rythme d'images ; les spectateurs du roi de la colline calculent aussi le combat à partir des mêmes touches. */
-const NET_PV="5.6",NET_FAST=/[?&]fast=1/.test(location.search);
+const NET_PV="5.7",NET_FAST=/[?&]fast=1/.test(location.search);
 // serveurs publics essayés dans l'ordre (le dernier passe par le port 443, utile si un wifi bloque les autres ports)
 // plusieurs serveurs publics en même temps : chaque message part sur tous ceux qui répondent (si un réseau en bloque un, les autres prennent le relais)
 const NETB=[["wss://broker.emqx.io:8084/mqtt"],["wss://broker.hivemq.com:8884/mqtt"],["wss://test.mosquitto.org:8081/mqtt"],["wss://mqtt.eclipseprojects.io:443/mqtt"],["wss://public.cloud.shiftr.io",{u:"public",p:"public"}]];
