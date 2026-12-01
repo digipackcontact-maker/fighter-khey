@@ -331,7 +331,7 @@ canvas#c{position:absolute;display:block}
   <div class="logo"><div class="t1">Fighter</div><div class="t2">Khey</div></div>
   <div class="press">APPUIE SUR L'ÉCRAN</div>
   <div class="ver l">9 COMBATTANTS · 11 À VENIR</div>
-  <div class="ver">V6.9</div>
+  <div class="ver">V6.9.1</div>
 </div>
 
 <div class="screen" id="sMenu">
@@ -345,7 +345,7 @@ canvas#c{position:absolute;display:block}
     <div class="mi" data-mode="options" data-ic="◐" data-t="Options" data-desc="Musique, bruitages, voix de l'annonceur, sang et blessures, et le juke-box pour écouter toutes les musiques du jeu."><i>06</i>Options</div>
   </div>
   <div class="mright"><div class="mcard" id="mcard"><div class="ic" id="mcIc"></div><div class="ct" id="mcT"></div><div class="cd" id="mcD"></div><div class="tag" id="mcTag">BIENTÔT</div></div></div>
-  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V6.9</span></div>
+  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V6.9.1</span></div>
 </div>
 
 <div class="screen" id="sOptions">
@@ -7547,6 +7547,7 @@ function drawProp(g,kind,p,ang,h,opts){
   if(CO_PROPS[kind]){coPropX(g,kind,p,ang,h,opts);return}
   const frame=G?G.frame:TICK;
   if(kind==="belt"){stBelt(g,p[0],p[1]-2*h,0.4*h,0);return}
+  if(kind==="peluche"){stPeluche(g,p[0],p[1]-10*h,0.6*h,0,frame);return}
   if(kind==="choco"||kind==="gold"||kind==="trophy"||kind==="cheese"){stHeld(g,kind,p,h);return}
   if(kind==="grenade"){drawGrenade(g,p[0],p[1]-6*h,0,1.1*h);return}
   if(kind==="cart"){drawCart(g,p[0],p[1]-6*h,-0.3,1.1*h);return}
@@ -8745,7 +8746,7 @@ function alScene(g,C,t,gy){
   g.fillStyle="rgba(0,0,0,.3)";if(op[1]>=gy-2)E(op[0],gy+4,52,8);
   if(t>=116){actor(g,d,C.pd,op[0]+40,gy,-1,S,{flash:C.imp>0,dmg,googly:end})}
   else{g.save();g.translate(op[0],op[1]-100*S*d.d.h);g.rotate(op[2]);actor(g,d,C.pd,0,100*S*d.d.h,-1,S,{flash:C.imp>0,dmg});g.restore()}}
-/* ----- Histoire 1 : « La Ceinture a disparu » (enquête comique, 9 chapitres) — héros : Kirby 54 ; son jumeau Johan l'accompagne…
+/* ----- Histoire 1 : « La Peluche a disparu » (V6.9.1 : c'était la ceinture avant) (enquête comique, 9 chapitres) — héros : Kirby 54 ; son jumeau Johan l'accompagne…
    et accuse tout le monde. Rôles : principaux Kirby, Johan ; gros rôles Jean, Léo, Kev1, Alain ; moyens Oni, Semi, Crouzet, Guss,
    Robtec ; apparitions Flo, Zoulman, Le E, Le 7, Jérémy, Streamer Masqué. Fil des indices : poils gris sur le canapé → « ça sent le
    raton » → la vidéo de Guss (une silhouette de raton) → « le raton dort sur les chaises bleues » → Alain l'a vu : « il avait ta tête ».
@@ -8754,9 +8755,9 @@ const KJ=[["in","kirby",-90,1],["in","johan",-180,1],["walk","kirby",330],["walk
 const KJ_OUT=[["walk","kirby",1100,7],["walk","johan",1040,7],["wait",30]];
 const ST1=[
  {n:"La piaule",map:"piaule",hero:"kirby",opp:"semi",rule:{k:"normal",hud:"Combat en une manche",tag:"Combat en une manche"},
-  tease:"Kirby a dormi chez Semi. Au réveil, sa ceinture de champion n'est plus là.",
+  tease:"Kirby a dormi chez Semi. Au réveil, sa peluche chauve-souris n'est plus là.",
   intro:[["in","semi",650,-1],["card","Chapitre 1","La piaule"],...KJ,
-   ["say","kirby","Semi ! Ma ceinture a disparu !"],["say","semi","J'ai même pas mis pause."],["pose","kirby","talk"],["say","kirby","Elle était sur ton étagère hier soir."],["pose","kirby","stand"],
+   ["say","kirby","Semi ! Ma peluche a disparu !"],["say","semi","J'ai même pas mis pause."],["pose","kirby","talk"],["say","kirby","Ma chauve-souris. Elle dormait là."],["pose","kirby","stand"],
    ["pose","johan","talk"],["say","johan","Semi était seul ici toute la nuit…"],["pose","johan","stand"],
    ["mark","semi","colere"],["say","semi","Tu m'accuses, là ?"],["pose","kirby","point",{point:true}],["say","kirby","Fais voir tes mains."],
    ["pose","semi","cross"],["say","semi","Viens les chercher."],["rule","Combat en une manche"]],
@@ -8767,8 +8768,8 @@ const ST1=[
  {n:"La crèche",map:"creche",hero:"kirby",opp:"oni",rule:{k:"chrono",sec:45,hud:"Gagne avant la fin de la sieste : 45 secondes",tag:"Avant la fin de la sieste"},
   tease:"Des poils de doudou chez Semi, d'après Johan. Les doudous, c'est à la crèche.",
   intro:[["in","oni",650,-1],["card","Chapitre 2","La crèche"],...KJ,
-   ["pose","oni","talk"],["say","oni","Chut ! C'est l'heure de la sieste."],["pose","oni","stand"],["say","kirby","On cherche une ceinture dorée."],
-   ["say","oni","Ici, tout ce qui brille se mange."],["pose","johan","point",{point:true}],["say","johan","Tu vois ! Les petits l'ont mangée !"],["pose","johan","stand"],
+   ["pose","oni","talk"],["say","oni","Chut ! C'est l'heure de la sieste."],["pose","oni","stand"],["say","kirby","On cherche une chauve-souris."],
+   ["say","oni","Ici, les peluches, ça se mâchouille."],["pose","johan","point",{point:true}],["say","johan","Tu vois ! Les petits l'ont mangée !"],["pose","johan","stand"],
    ["mark","oni","colere"],["pose","oni","cross"],["say","oni","Tu accuses mes petits ?"],["say","oni","Dehors. Avant qu'ils se réveillent."],
    ["rule","Gagne avant la fin de la sieste : 45 secondes"]],
   outro:[["in","oni",650,-1],["in","kirby",330,1],["in","johan",220,1],
@@ -8787,15 +8788,15 @@ const ST1=[
  {n:"Le forum",map:"forum",hero:"kirby",opp:"leo",rule:{k:"chrono",sec:50,hud:"Gagne avant que le topic fasse 100 pages : 50 secondes",tag:"Avant les 100 pages"},
   tease:"Ça sent le forum, d'après Jean. Léo a déjà ouvert un topic.",
   intro:[["in","leo",650,-1],["card","Chapitre 4","Le Forum 18-25"],...KJ,
-   ["say","leo","Ayaaa, la ceinture de Kirby !"],["say","leo","Mon topic fait déjà 80 pages."],["pose","kirby","point",{point:true}],["say","kirby","Efface-le. Tout de suite."],["pose","kirby","stand"],
+   ["say","leo","Ayaaa, la peluche de Kirby !"],["say","leo","Mon topic fait déjà 80 pages."],["pose","kirby","point",{point:true}],["say","kirby","Efface-le. Tout de suite."],["pose","kirby","stand"],
    ["pose","leo","cross"],["say","leo","Trop tard, khey. Il est culte."],
    ["pose","johan","talk"],["say","johan","C'est lui ! Pour faire le buzz !"],["pose","johan","stand"],["rule","Gagne avant que le topic fasse 100 pages : 50 secondes"]],
   outro:[["in","leo",650,-1,"hurt"],["in","kirby",330,1],["in","johan",220,1],
    ["say","leo","Ok, ok… j'ai rien pris."],["mark","kirby","colere"],["say","kirby","Et ton topic, alors ?"],["say","leo","Il est culte, je te dis."],
    ["in","zoul",1090,-1],["walk","zoul",810],["pose","zoul","palmUp",{palm:true}],["say","zoul","Chut. La paume a parlé."],["pose","zoul","stand"],
-   ["pose","leo","stand"],["say","leo","Bon… Guss a posté une vidéo."],["say","leo","Un fantôme avec un truc doré."],["mark","johan","…"],["say","kirby","L'hôpital abandonné. On y va."],...KJ_OUT]},
+   ["pose","leo","stand"],["say","leo","Bon… Guss a posté une vidéo."],["say","leo","Un fantôme avec un truc à ailes."],["mark","johan","…"],["say","kirby","L'hôpital abandonné. On y va."],...KJ_OUT]},
  {n:"L'hôpital",map:"urbex",hero:"kirby",opp:"guss",opp2:"rob",rule:{k:"suite",hud:"Deux combats à la suite : ta vie ne remonte pas",tag:"Combat 1 sur 2",tag2:"Combat 2 sur 2 · ta vie ne remonte pas"},
-  tease:"Guss a filmé un « fantôme » qui court avec un truc doré.",
+  tease:"Guss a filmé un « fantôme » qui court avec un truc à ailes.",
   intro:[["in","guss",610,-1,"film",{prop:"camcorder"}],["in","rob",770,-1],["card","Chapitre 5","L'hôpital abandonné"],...KJ,
    ["say","guss","Je l'ai filmé. Ils existent."],["say","kirby","Montre-moi la vidéo, Guss."],["say","guss","Pas avant de l'avoir montée."],
    ["pose","rob","think"],["say","rob","Euuuh… c'est Simpooky, ouais ouais."],["pose","rob","stand"],["pose","johan","point",{point:true}],["say","johan","Voilà ! C'est Simpooky !"],["pose","johan","stand"],
@@ -8810,7 +8811,7 @@ const ST1=[
  {n:"Le complot",map:"z51",hero:"kirby",opp:"kev1",diff:2,rule:{k:"survie",sec:40,hud:"Tiens 40 secondes : Kev1 ne lâche rien",tag:"Tiens 40 secondes"},
   tease:"Kev1 a sa théorie sur le raton. Elle va te plaire.",
   intro:[["in","kev1",650,-1],["card","Chapitre 6","Zone 51"],...KJ,
-   ["say","kev1","Réveille-toi, sans-âme."],["pose","kev1","talk"],["say","kev1","Ce raton, c'est un agent."],["pose","kev1","stand"],["say","kirby","Un agent de qui ?"],["say","kev1","De ceux qui veulent ta ceinture."],
+   ["say","kev1","Réveille-toi, sans-âme."],["pose","kev1","talk"],["say","kev1","Ce raton, c'est un agent."],["pose","kev1","stand"],["say","kirby","Un agent de qui ?"],["say","kev1","De ceux qui veulent ta peluche."],
    ["pose","johan","talk"],["say","johan","Il est fou. On s'en va."],["pose","johan","stand"],["pose","kev1","point",{point:true}],["say","kev1","Toi, t'as l'air bien nerveux."],
    ["mark","johan","!"],["pose","kev1","stand"],["rule","Tiens 40 secondes : Kev1 ne lâche rien"]],
   outro:[["in","kev1",650,-1],["in","kirby",330,1],["in","johan",220,1],
@@ -8835,24 +8836,24 @@ const ST1=[
    ["pose","johan","point",{point:true}],["say","johan","Il ment ! Il dormait !"],["pose","johan","stand"],
    ["mark","alain","colere"],["pose","alain","cross"],["say","alain","Tu me traites de menteur ?"],["rule","Alain est mal réveillé : ses coups font plus mal"]],
   outro:[["in","alain",650,-1],["in","kirby",330,1],["in","johan",220,1],
-   ["pose","alain","talk"],["say","alain","Le raton portait une ceinture dorée."],["say","alain","Il allait vers le salon geek."],["pose","alain","stand"],["say","alain","Et il avait ta tête, Kirby."],
+   ["pose","alain","talk"],["say","alain","Le raton portait une chauve-souris."],["say","alain","Il allait vers le salon geek."],["pose","alain","stand"],["say","alain","Et il avait ta tête, Kirby."],
    ["mark","kirby","?"],["say","kirby","Ma tête ?"],["face","kirby",-1],["wait",26],["say","kirby","…Johan ?"],
    ["mark","johan","!"],["say","johan","Faut que j'y aille. Rangement !"],["walk","johan",-230,10],
    ["say","alain","Hein, voilà. Faut le savoir."],["face","kirby",1],["say","kirby","Au salon geek !"],["walk","kirby",1100,7],["wait",30]]},
  {n:"Le salon geek",map:"salon",hero:"kirby",opp:"johan",secret:true,diff:2,rule:{k:"boss",hud:"Boss : Johan est plus résistant",tag:"Boss · Johan plus résistant"},
   tease:"Le dernier suspect. Tu ne vas pas aimer.",
   intro:[["prop","vitrine",820],["in","johan",640,-1],["card","Chapitre 9","Le salon geek"],["in","kirby",-90,1],["walk","kirby",330],
-   ["say","johan","Frérot ! Quelle surprise."],["say","kirby","Où est ma ceinture, Johan ?"],["say","johan","Quelle ceinture ?"],
-   ["pose","kirby","point",{point:true}],["say","kirby","Celle qui brille dans ta vitrine."],["pose","kirby","stand"],["pose","johan","cross"],["say","johan","Édition unique. Sous blister."],
-   ["say","johan","Une de plus pour ma collection."],["say","kirby","Rends-la. Tout de suite."],["say","johan","Neuf, jamais ouvert. Je la garde."],
+   ["say","johan","Frérot ! Quelle surprise."],["say","kirby","Où est ma peluche, Johan ?"],["say","johan","Quelle peluche ?"],
+   ["pose","kirby","point",{point:true}],["say","kirby","Celle qui est dans ta vitrine !"],["pose","kirby","stand"],["pose","johan","cross"],["say","johan","Édition unique. Sous blister."],
+   ["say","johan","Une de plus pour ma collection."],["say","kirby","Rends-la. Tout de suite."],["say","johan","Elle est mieux sous blister."],
    ["rule","Boss : Johan est plus résistant"]],
   outro:[["prop","vitrine",820],["in","johan",640,-1,"hurt"],["in","kirby",330,1],
-   ["say","johan","D'accord, d'accord…"],["say","johan","Mais je garde le blister."],["unprop","vitrine"],["prop","vitrineVide",820],["pose","kirby","present",{win:true,prop:"belt"}],["mark","kirby","!"],["sfx","cheer"],["say","kirby","Ma ceinture est de retour !"],
-   ["pose","kirby","present",{prop:"belt"}],["say","kirby","Pourquoi, Johan ?"],["mark","johan","…"],["say","johan","T'es parti à Lyon, frérot."],["say","johan","Elle, au moins, elle restait."],["wait",50],
+   ["say","johan","D'accord, d'accord…"],["say","johan","Mais je garde le blister."],["unprop","vitrine"],["prop","vitrineVide",820],["pose","kirby","present",{win:true,prop:"peluche"}],["mark","kirby","!"],["sfx","cheer"],["say","kirby","Ma peluche est de retour !"],
+   ["pose","kirby","present",{prop:"peluche"}],["say","kirby","Pourquoi, Johan ?"],["mark","johan","…"],["say","johan","T'es parti à Lyon, frérot."],["say","johan","Elle, au moins, elle restait."],["wait",50],
    ["pose","kirby","think"],["say","kirby","Je descends tous les mois."],["say","kirby","Et on s'appelle tous les jours."],["say","johan","Je sais. C'est pas pareil."],
-   ["pose","kirby","talk"],["say","kirby","Garde-la quand je suis à Lyon."],["pose","kirby","present",{prop:"belt"}],["mark","johan","!"],["say","johan","…Sous blister ?"],["say","kirby","Sans blister."],["say","johan","Marché conclu, frérot."],
-   ["in","stm",1090,-1],["walk","stm",830],["say","stm","GG. Pense à t'abonner."],["pose","kirby","present",{prop:"belt"}],["mark","kirby","?"],["say","kirby","Tu filmais, toi ?"],
-   ["say","stm","Depuis le chapitre 1, khey."],["card","Fin","La Ceinture a disparu"]]}
+   ["pose","kirby","talk"],["say","kirby","Garde-la quand je suis à Lyon."],["pose","kirby","present",{prop:"peluche"}],["mark","johan","!"],["say","johan","…Sous blister ?"],["say","kirby","Sans blister."],["say","johan","Marché conclu, frérot."],
+   ["in","stm",1090,-1],["walk","stm",830],["say","stm","GG. Pense à t'abonner."],["pose","kirby","present",{prop:"peluche"}],["mark","kirby","?"],["say","kirby","Tu filmais, toi ?"],
+   ["say","stm","Depuis le chapitre 1, khey."],["card","Fin","La Peluche a disparu"]]}
 ];
 /* ================= MODE HISTOIRE (V6.9) : de quoi mettre en scène les histoires 2 à 5 =================
    Étapes en plus : « tel » (une voix au téléphone, hors de l'image : Simpooky), « set » (un réglage du décor : la lumière du chalet),
@@ -9566,8 +9567,8 @@ const ST5=[
    ["say","kirby","De Lyon. Le chasse-neige m'a pris."],["card","Fin","Bloqués au chalet"]]}
 ];
 const STORIES=[
- {id:1,t:"La Ceinture a disparu",g:"Enquête",hero:["kirby","johan"],c:"#e8b53a",c2:"#21160b",ready:true,ch:ST1,stamp:"INTERROGÉ",
-  pitch:"La ceinture de champion de Kirby disparaît. Il mène l'enquête, son jumeau Johan l'aide… à sa façon."},
+ {id:1,t:"La Peluche a disparu",g:"Enquête",hero:["kirby","johan"],c:"#e8b53a",c2:"#21160b",ready:true,ch:ST1,stamp:"INTERROGÉ",
+  pitch:"La peluche chauve-souris de Kirby disparaît. Il mène l'enquête, son jumeau Johan l'aide… à sa façon."},
  {id:2,t:"La nuit des Kheys",g:"Virée de nuit",hero:["flo","crouzet"],c:"#4f7fc4",c2:"#0b1326",ready:true,ch:ST2,stamp:"CROISÉ",pitch:"Kirby descend de Lyon pour une seule nuit. Flo fait le taxi, Crouzet disparaît à chaque arrêt."},
  {id:3,t:"Le lore est réel",g:"Horreur",hero:["rob","guss"],c:"#b8333f",c2:"#12070a",ready:true,ch:ST3,stamp:"REDÉMARRÉ",pitch:"À 3 h 33, Robtec dit le nom. Son lore devient réel, et la bande se met à bugger."},
  {id:4,t:"Les Olympiades des Kheys",g:"Compétition",hero:["el7","semi"],c:"#3f9a6a",c2:"#0a1a12",ready:true,ch:ST4,stamp:"ÉLIMINÉ",pitch:"Le 7 organise des épreuves absurdes. Semi veut gagner une fois dans sa vie."},
@@ -9717,7 +9718,32 @@ function scRule(g,r){const u=Math.max(0,Math.min(1,Math.min(r.t/10,(150-r.t)/12)
   g.fillStyle="#ffcf33";g.beginPath();g.moveTo(x-tw/2+14,y-26);g.lineTo(x+tw/2+14,y-26);g.lineTo(x+tw/2-14,y+26);g.lineTo(x-tw/2-14,y+26);g.closePath();g.fill();
   g.fillStyle="#0c0c10";g.fillRect(x-tw/2-6,y-46,128,20);g.fillStyle="#ffcf33";g.font=`800 13px ${FU}`;g.textAlign="left";g.textBaseline="middle";g.fillText("RÈGLE DU COMBAT",x-tw/2+4,y-36);
   g.fillStyle="#0c0c10";g.font=`800 26px ${FU}`;g.textAlign="center";g.fillText(r.txt,x,y+1);g.restore()}
-/* --- accessoires des scènes : la ceinture de champion, la vitrine du collectionneur --- */
+/* --- V6.9.1 : la peluche chauve-souris de Kirby (dessin inventé : feutrine caramel, ventre crème, ailes chocolat festonnées et
+   cousues, oreilles rondes au cœur rose poudré, yeux-boutons, une petite canine, l'étiquette cousue sur le côté) --- */
+function stPeluche(g,x,y,s,rot,f){g.save();g.translate(x,y);if(g.getTransform().a<0)g.scale(-1,1);g.rotate(rot||0);g.scale(s,s);g.lineJoin="round";g.lineCap="round";
+  const O="#2a1810",C="#b9824e",C2="#9a6638",CR="#f2e0bf",WG="#5a3420",WL="#6e4228",flap=f!=null?Math.sin(f*0.12)*0.06:0;
+  for(const sd of [-1,1]){g.save();g.scale(sd,1);g.rotate(-flap);
+    g.beginPath();g.moveTo(10,-6);g.quadraticCurveTo(34,-30,56,-20);g.quadraticCurveTo(52,-8,58,2);g.quadraticCurveTo(46,-2,42,10);g.quadraticCurveTo(32,4,26,16);g.quadraticCurveTo(18,8,10,10);g.closePath();
+    g.fillStyle=WG;g.fill();g.strokeStyle=O;g.lineWidth=2.6;g.stroke();
+    g.strokeStyle=WL;g.lineWidth=1.6;g.beginPath();g.moveTo(14,-4);g.lineTo(54,-18);g.moveTo(14,-2);g.lineTo(40,8);g.moveTo(14,0);g.lineTo(26,14);g.stroke();
+    g.strokeStyle="rgba(242,224,191,.5)";g.lineWidth=0.9;g.setLineDash([2,2.4]);g.beginPath();g.moveTo(14,-8);g.quadraticCurveTo(34,-26,52,-18);g.stroke();g.setLineDash([]);g.restore()}
+  for(const sd of [-1,1]){g.fillStyle=CR;g.beginPath();g.ellipse(sd*9,28,7,4.6,0,0,6.2832);g.fill();g.strokeStyle=O;g.lineWidth=2;g.stroke()}
+  g.fillStyle=C;g.beginPath();g.ellipse(0,10,19,20,0,0,6.2832);g.fill();g.strokeStyle=O;g.lineWidth=2.6;g.stroke();
+  g.fillStyle=CR;g.beginPath();g.ellipse(0,14,11,13,0,0,6.2832);g.fill();
+  g.strokeStyle="rgba(120,80,40,.55)";g.lineWidth=0.9;g.setLineDash([2,2]);g.beginPath();g.ellipse(0,14,11,13,0,0,6.2832);g.stroke();g.setLineDash([]);
+  for(const sd of [-1,1]){g.beginPath();g.moveTo(sd*6,-26);g.quadraticCurveTo(sd*10,-50,sd*22,-46);g.quadraticCurveTo(sd*24,-32,sd*17,-20);g.closePath();g.fillStyle=C2;g.fill();g.strokeStyle=O;g.lineWidth=2.4;g.stroke();
+    g.beginPath();g.moveTo(sd*9,-27);g.quadraticCurveTo(sd*12,-43,sd*19,-41);g.quadraticCurveTo(sd*20,-32,sd*15,-24);g.closePath();g.fillStyle="#e7a79c";g.fill()}
+  g.fillStyle=C;g.beginPath();g.ellipse(0,-17,20,17,0,0,6.2832);g.fill();g.strokeStyle=O;g.lineWidth=2.6;g.stroke();
+  g.strokeStyle=C2;g.lineWidth=3;g.beginPath();g.moveTo(-2,-33);g.quadraticCurveTo(2,-40,7,-35);g.stroke();
+  g.fillStyle=CR;g.beginPath();g.ellipse(0,-11,9,6.4,0,0,6.2832);g.fill();
+  g.fillStyle="#d9737a";g.beginPath();g.ellipse(0,-14,2.6,1.8,0,0,6.2832);g.fill();
+  g.strokeStyle=O;g.lineWidth=1.4;g.beginPath();g.moveTo(-4,-9.5);g.quadraticCurveTo(0,-6.4,4,-9.5);g.stroke();
+  g.fillStyle="#fbf7ee";g.beginPath();g.moveTo(1.6,-8.6);g.lineTo(3.4,-8.9);g.lineTo(2.6,-6);g.closePath();g.fill();
+  for(const sd of [-1,1]){g.fillStyle="#141016";g.beginPath();g.arc(sd*8,-20,3.6,0,6.2832);g.fill();g.fillStyle="#fff";g.beginPath();g.arc(sd*8-1.2,-21.4,1.2,0,6.2832);g.fill();
+    g.fillStyle="rgba(232,130,130,.45)";g.beginPath();g.ellipse(sd*13,-12,3.4,2.2,0,0,6.2832);g.fill()}
+  g.fillStyle="#f6f3ec";g.beginPath();g.moveTo(17,16);g.lineTo(25,18);g.lineTo(24,26);g.lineTo(16,24);g.closePath();g.fill();g.strokeStyle="rgba(0,0,0,.3)";g.lineWidth=0.8;g.stroke();
+  g.restore()}
+/* --- accessoires des scènes : la ceinture de champion (plus utilisée), la vitrine du collectionneur --- */
 function stBelt(g,x,y,s,rot){g.save();g.translate(x,y);if(g.getTransform().a<0)g.scale(-1,1);g.rotate(rot||0);g.scale(s,s);g.lineJoin="round";
   const gold=lin(g,0,-34,0,34,[[0,"#fff1b0"],[0.35,"#f2c440"],[0.7,"#b9821c"],[1,"#7a5210"]]);
   g.fillStyle="#24150d";g.strokeStyle="#0c0c10";g.lineWidth=3;
@@ -9736,8 +9762,8 @@ function stVitrine(g,x,f,empty){const gy=GROUND,top=gy-206;
   g.fillStyle="rgba(0,0,0,.3)";g.beginPath();g.ellipse(x,gy+3,62,8,0,0,6.2832);g.fill();
   g.fillStyle=lin(g,0,gy-120,0,gy,[[0,"#2c2b33"],[1,"#18171d"]]);g.fillRect(x-48,gy-118,96,118);g.fillStyle="#3a3942";g.fillRect(x-54,gy-126,108,10);g.fillStyle="rgba(255,255,255,.12)";g.fillRect(x-54,gy-126,108,2);
   g.fillStyle="#ffcf33";g.fillRect(x-40,gy-100,80,18);g.fillStyle="#0c0c10";g.font=`800 11px ${FU}`;g.textAlign="center";g.textBaseline="middle";g.fillText("ÉDITION UNIQUE",x,gy-91);
-  // la ceinture sous blister, sur son support
-  g.fillStyle="#1e1d24";g.fillRect(x-6,gy-150,12,24);if(!empty)stBelt(g,x,gy-160,0.36,0);
+  // la peluche sous blister, sur son support
+  g.fillStyle="#1e1d24";g.fillRect(x-6,gy-150,12,24);if(!empty)stPeluche(g,x,gy-158,0.56,0,f);
   g.fillStyle="rgba(210,235,255,.16)";g.beginPath();if(g.roundRect)g.roundRect(x-44,gy-184,88,52,10);else g.rect(x-44,gy-184,88,52);g.fill();g.strokeStyle="rgba(230,245,255,.55)";g.lineWidth=1.5;g.stroke();
   // vitre
   g.fillStyle="rgba(170,210,240,.1)";g.fillRect(x-52,top,104,80);g.strokeStyle="rgba(220,240,255,.7)";g.lineWidth=2;g.strokeRect(x-52,top,104,80);
@@ -9764,7 +9790,9 @@ function scVideo(g,v){if(v.k!=="rat"){scVideo2(g,v);return}const t=v.t,u=Math.ma
     fq.save();fq.translate(rx,ry);fq.scale(0.25,0.25);drawFighterAt(fq,racD(J),racCol(J.col),RP,0,0,-1,{noShadow:true});fq.restore();
     fq.globalCompositeOperation="source-in";fq.fillStyle="#010302";fq.fillRect(0,0,224,126);fq.globalCompositeOperation="source-over";
     q.globalAlpha=0.55;q.drawImage(fc,1,0);q.globalAlpha=1;q.drawImage(fc,0,0);
-    const bx=rx-15,by=ry-30+Math.sin(ph)*3,gl=0.6+0.4*Math.sin(t*0.5);q.fillStyle=`rgba(236,255,200,${gl})`;q.beginPath();q.ellipse(bx,by,5,3.2,0,0,6.2832);q.fill();q.fillStyle="rgba(236,255,200,.35)";q.beginPath();q.ellipse(bx,by,10,6,0,0,6.2832);q.fill()}
+    const bx=rx-15,by=ry-30+Math.sin(ph)*3,fl=Math.sin(t*0.6)*2;q.fillStyle="rgba(236,255,200,.9)";q.beginPath();q.ellipse(bx,by,3.2,4.2,0,0,6.2832);q.fill();
+    for(const sd of [-1,1]){q.beginPath();q.moveTo(bx+sd*2,by-2);q.quadraticCurveTo(bx+sd*8,by-7-fl,bx+sd*12,by-3-fl);q.lineTo(bx+sd*10,by+1);q.lineTo(bx+sd*7,by-1);q.lineTo(bx+sd*5,by+2);q.closePath();q.fill()}
+    q.beginPath();q.moveTo(bx-2.4,by-3.4);q.lineTo(bx-1.6,by-6.6);q.lineTo(bx-0.4,by-3.8);q.moveTo(bx+2.4,by-3.4);q.lineTo(bx+1.6,by-6.6);q.lineTo(bx+0.4,by-3.8);q.fill()}
   // grain
   q.fillStyle="rgba(170,255,180,.16)";for(let i=0;i<120;i++){q.fillRect(Math.random()*224,Math.random()*126,1,1)}
   q.globalCompositeOperation="color";q.fillStyle="#3cff6a";q.fillRect(0,0,224,126);q.globalCompositeOperation="source-over";
@@ -9832,8 +9860,8 @@ function stCover(c,S,done,total){const g=c.getContext("2d"),w=c.width,h=c.height
     g.fillStyle="#0c0c10";g.font=`24px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.fillText("BIENTÔT",0,2);g.restore()}
   g.restore()}
 function stMotif(g,S){const E=(x,y,a,b)=>{g.beginPath();g.ellipse(x,y,a,b,0,0,6.2832);g.fill()};
-  if(S.id===1){ // la ceinture de champion et une loupe
-    g.fillStyle="rgba(232,181,58,.16)";E(128,78,96,60);stBelt(g,126,84,0.78,-0.08);
+  if(S.id===1){ // la peluche chauve-souris et une loupe
+    g.fillStyle="rgba(232,181,58,.16)";E(128,78,96,60);stPeluche(g,118,92,1.18,-0.08,0);
     g.strokeStyle="#0c0c10";g.lineWidth=11;g.beginPath();g.arc(196,52,22,0,6.2832);g.stroke();g.beginPath();g.moveTo(180,68);g.lineTo(158,92);g.stroke();
     g.strokeStyle="#f2ede4";g.lineWidth=6;g.beginPath();g.arc(196,52,22,0,6.2832);g.stroke();g.lineWidth=8;g.beginPath();g.moveTo(180,68);g.lineTo(160,90);g.stroke();
     g.fillStyle="rgba(200,230,255,.18)";E(196,52,19,19)}
