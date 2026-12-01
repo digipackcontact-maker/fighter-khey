@@ -365,7 +365,7 @@ canvas#c{position:absolute;display:block}
   <div class="logo"><div class="t1">Fighter</div><div class="t2">Khey</div></div>
   <div class="press">APPUIE SUR L'ÉCRAN</div>
   <div class="ver l">9 COMBATTANTS · 11 À VENIR</div>
-  <div class="ver">V7.4</div>
+  <div class="ver">V7.5</div>
 </div>
 
 <div class="screen" id="sMenu">
@@ -379,7 +379,7 @@ canvas#c{position:absolute;display:block}
     <div class="mi" data-mode="options" data-ic="◐" data-t="Options" data-desc="Musique, bruitages, voix de l'annonceur, sang et blessures, et le juke-box pour écouter toutes les musiques du jeu."><i>06</i>Options</div>
   </div>
   <div class="mright"><div class="mcard" id="mcard"><div class="ic" id="mcIc"></div><div class="ct" id="mcT"></div><div class="cd" id="mcD"></div><div class="tag" id="mcTag">BIENTÔT</div></div></div>
-  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V7.4</span></div>
+  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V7.5</span></div>
 </div>
 
 <div class="screen" id="sOptions">
@@ -10883,14 +10883,14 @@ function coPhase(C){const L=CO_LV[C.lv],H=coHeroes();
 }
 function coClear(C){C.ph="clear";C.pt=0;if(RB_REPLAY)return;try{const p=stLoad();p.coop=Math.max(p.coop||0,C.lv+1);const k=coCkKey();if(p[k]&&p[k].lv===C.lv)delete p[k];stSave(p)}catch(e){}try{unlEvent("c_"+CO_LV[C.lv].map)}catch(e){}}
 // une section de combat : la caméra se bloque, les vagues arrivent par les deux côtés (et on sauvegarde : on reprendra ici)
-function coSection(C){C.ph="fight";C.pt=0;C.wv=null;coSaveCk(C);coWave(C,0)}
+function coSection(C){C.ph="fight";C.pt=0;C.wv=null;coSaveCk(C);coSpecBack(C);coWave(C,0)}
 function coWave(C,i){const L=CO_LV[C.lv],s=L.secs[C.sec],W0=s[1+i];
   if(!W0){coSectionDone(C);return}
   const q=[];for(const [k,n] of W0){const m=C.nH>1||CO_MOB[k].mini?n:Math.max(1,Math.ceil(n*0.8));for(let j=0;j<m;j++)q.push(k)}
   for(let j=q.length-1;j>0;j--){const r=(coR(C)*(j+1))|0;const t=q[j];q[j]=q[r];q[r]=t}
   C.wv={i,q,t:20,side:coR(C)<0.5?-1:1};
   if(i===0&&C.sec>0)announce("COMBAT !",50)}
-function coSectionDone(C){const L=CO_LV[C.lv];C.wv=null;
+function coSectionDone(C){const L=CO_LV[C.lv];C.wv=null;coSpecBack(C);
   if(C.sec===L.secs.length-1){const b=coSpawnBoss(C);C.boss=b.id;C.ph="bossIn";C.pt=0;announce("BOSS",80,true);try{musicPlay(L.boss==="grandmaitre"?"cofinal":"coboss")}catch(e){}return}
   C.sec++;C.lock=null;C.ph="walk";C.pt=0;C.go=240;announce("GO →",60)}
 function coSpawner(C){const w=C.wv;if(!w)return;
@@ -11034,6 +11034,21 @@ function coHitCheck(e,A){const C=G.co,h=e.H;let x1=e.x+e.dir*A.hb[0]*h,x2=e.x+e.
     if(x1<r[1]&&x2>r[0]&&y1<r[3]&&y2>r[2]){e.ah[o.id]=1;coHit(e,o,A)}}
   // les héros chassent les faux fantômes à coups de poing
   if(e.tm===0)for(const p of C.P){if(p.kind!=="spook"||p.life<=0||Math.abs(p.z-e.z)>BE_LANE*1.6)continue;const py=p.y;if(p.x+p.r>x1&&p.x-p.r<x2&&py+p.r>y1&&py-p.r<y2){p.life=0;coPoof(p.x,p.z+p.y);floatTxt(p.x,p.z+p.y-40,"POUF !","#f2ede4",24)}}}
+// spectateur : K.-O., plus de vie en commun, et le pote est encore debout
+function coSpec(h){const C=G.co;return h.tm===0&&h.st==="dead"&&h.rsp<=0&&C.lives<=0&&C.ph!=="over"&&coHeroes().some(o=>o!==h&&o.st!=="dead")}
+// au début du combat suivant (ou quand le boss arrive) : le spectateur retombe du ciel à côté de son pote, à mi-vie, sans coûter de vie
+function coSpecBack(C){for(const h of coHeroes()){if(!coSpec(h))continue;const mate=coHeroes().find(o=>o!==h&&o.st!=="dead");
+  h.hp=Math.round(h.mh*0.5);h.st="drop";h.t=0;h.air=1;h.y=-520;h.vy=0;h.vx=0;h.vz=0;h.inv=150;h.lost=null;h.rev=0;h.rv=0;h.rvA=0;h.sta=100;h.cb=null;
+  h.x=Math.max(C.cx+80,Math.min(C.cx+BE_VW-80,mate.x-60*mate.dir));h.z=mate.z;announce("DE RETOUR !",60)}}
+// sur le téléphone du spectateur : ce qui se passe et comment revenir (le pote voit « VIENS ME RELEVER ! » au-dessus du corps) ;
+// dessiné en dernier dans coOverlay (jamais caché par l'émission de Kev1), en bas au centre, au-dessus de la barre du boss (H-62)
+let SPEC_SEEN=null;
+function coSpecBanner(g,C){if(!G.online||C.room)return;const me=coHeroes().find(h=>h.side===G.mySide);if(!me||!coSpec(me)){SPEC_SEEN=null;return}
+  if(!SPEC_SEEN||SPEC_SEEN.id!==me.id)SPEC_SEEN={id:me.id,f:G.frame};const age=G.frame-SPEC_SEEN.f;if(age>330)return; // 5 s, puis la barre « SPECTATEUR » suffit
+  const y=H-104,w=430,x=W/2-w/2;g.save();g.globalAlpha=Math.max(0,Math.min(1,(330-age)/30,age/10));g.fillStyle="rgba(12,12,16,.78)";g.beginPath();g.moveTo(x+14,y-30);g.lineTo(x+w,y-30);g.lineTo(x+w-14,y+26);g.lineTo(x,y+26);g.closePath();g.fill();
+  g.fillStyle="#5ff2ff";g.fillRect(x+16,y-30,4,56);
+  g.textAlign="center";g.textBaseline="alphabetic";g.font=`22px ${FT}`;g.fillStyle="#f2ede4";g.fillText("TU REGARDES TON POTE",W/2,y-4);
+  g.font=`800 13px ${FU}`;g.fillStyle="#5ff2ff";g.fillText(C.ph==="fight"||C.ph==="boss"||C.ph==="bossIn"?"Il peut te relever · sinon tu reviens à la fin du combat":"Il peut te relever · sinon tu reviens au prochain combat",W/2,y+16);g.restore()}
 function coPoof(x,y){for(let i=0;i<12;i++)fx.parts.push({x:x+rnd(-16,16),y:y+rnd(-16,16),vx:rnd(-2.6,2.6),vy:rnd(-2.6,1),life:26,max:26,col:i%3?"#e6e2da":"#b9b4ac",r:rnd(4,8),dust:true})}
 // un coup qui porte : garde, dégâts, jauge, étincelles, sang, réaction
 function coHit(a,d,A,dmgX,dirX){const C=G.co;
@@ -11289,7 +11304,7 @@ function coMob(e){const C=G.co;
     case "hit":e.t++;e.vx*=0.8;e.vz=0;if(e.t>=e.stun){e.st="idle";e.cd=Math.max(e.cd,22)}break;
     case "held":e.t++;if(e.t>90)e.st="idle";break;
     case "down":case "getup":coDownish(e);break;
-    case "awake":{e.t++;if(e.t>26){const T=coTarget(e);const away=T?(e.x<T.x?-1:1):-1;e.dir=away;e.vx=away*3.4*lg;e.vz=0;e.wp+=0.3*lg}
+    case "awake":{e.t++;if(e.t>26){if(e.away==null){const T=coTarget(e);e.away=T?(e.x<T.x?-1:1):-1}e.dir=e.away;e.vx=e.away*3.4*lg;e.vz=0;e.wp+=0.3*lg}
       if(e.x<C.cx-90||e.x>C.cx+BE_VW+90||e.t>900)e.st="gone";break}
   }
   coPhys(e)}
@@ -13002,6 +13017,7 @@ function coOverlay(g,C){
     g.save();g.globalAlpha=k;g.font=`800 13px ${FU}`;const tw=g.measureText(tx).width+28;g.fillStyle="rgba(8,10,14,.75)";g.fillRect(W/2-tw/2,H-66,tw,26);g.fillStyle="#ffd23d";g.fillRect(W/2-tw/2,H-66,3,26);
     g.fillStyle="#f2ede4";g.textAlign="center";g.textBaseline="middle";g.fillText(tx,W/2,H-52);g.restore()}
   if(C.card)coCard(g,C.card);
+  if(!C.card&&!C.res)coSpecBanner(g,C);
   let fd=C.fade>0?C.fade/18:0;if(C.ph==="next")fd=Math.min(1,C.pt/28);if(C.ph==="over"&&C.pt>=220)fd=Math.min(1,(C.pt-220)/22);
   if(fd>0){g.fillStyle=`rgba(6,6,10,${Math.min(1,fd)})`;g.fillRect(0,0,W,H)}
   if(G.online)netDrawStall(g);
@@ -13151,7 +13167,7 @@ function coHUD(g,C){g.drawImage(hudTop(),0,0,W,104);g.lineJoin="round";
       g.fillStyle=bl?"#ff3b1f":(ok?"#9be15d":"#e8743b");const v=ew*h.sta/100;if(left)g.fillRect(ex,ey,v,5);else g.fillRect(ex+ew-v,ey,v,5);
       g.fillStyle="rgba(12,12,16,.9)";for(const q of [CO_DASH,CO_DASH*2]){const xx=left?ex+ew*q/100:ex+ew-ew*q/100;g.fillRect(xx-1,ey,2,5)}
       g.font=`800 10px ${FU}`;g.textAlign=left?"left":"right";g.fillStyle=bl?"#ff3b1f":"rgba(242,237,228,.7)";g.fillText(bl?"ESSOUFFLÉ":"ENDURANCE",left?ex+ew+8:ex-8,ey+6)}
-    if(dead){g.font=`19px ${FT}`;g.fillStyle="#ff3b1f";g.textAlign="center";g.fillText(h.rsp>0?"RETOUR DANS "+Math.ceil(h.rsp/60):(coHeroes().some(o=>o!==h&&o.st!=="dead")?"K.-O. : À RELEVER":"K.-O."),bx+bw/2,90)}
+    if(dead){g.font=`19px ${FT}`;g.fillStyle="#ff3b1f";g.textAlign="center";g.fillText(h.rsp>0?"RETOUR DANS "+Math.ceil(h.rsp/60):(coHeroes().some(o=>o!==h&&o.st!=="dead")?"SPECTATEUR":"K.-O."),bx+bw/2,90)}
     else if(h.cmb>=3&&h.cmbT>0){g.save();g.globalAlpha=Math.min(1,h.cmbT/18);g.font=`22px ${FT}`;g.textAlign=left?"left":"right";g.lineJoin="round";g.lineWidth=5;g.strokeStyle="#0c0c10";
       const ct=h.cmb+" COUPS",cxp=left?bx+6:bx+bw-6;g.strokeText(ct,cxp,94);g.fillStyle=h.cmb>=10?"#ff8a3d":"#ffcf33";g.fillText(ct,cxp,94);g.restore()}}
   // centre : le chapitre, la route (combats, boss), les vies
@@ -16462,7 +16478,7 @@ stWire();beWire();img(CHLOE_FACE);gfxApply();resize();show("sTitle");requestAnim
    Transport : MQTT sur WebSocket via des serveurs publics gratuits (aucun compte). Le 1er caractère du code dit quel serveur.
    Combat : « lockstep » avec retard d'entrée — chaque téléphone calcule le combat lui-même avec les touches des deux joueurs,
    au même rythme d'images ; les spectateurs du roi de la colline calculent aussi le combat à partir des mêmes touches. */
-const NET_PV="7.4",NET_FAST=/[?&]fast=1/.test(location.search);
+const NET_PV="7.5",NET_FAST=/[?&]fast=1/.test(location.search);
 // serveurs publics essayés dans l'ordre (le dernier passe par le port 443, utile si un wifi bloque les autres ports)
 // plusieurs serveurs publics en même temps : chaque message part sur tous ceux qui répondent (si un réseau en bloque un, les autres prennent le relais)
 const NETB=[["wss://broker.emqx.io:8084/mqtt"],["wss://broker.hivemq.com:8884/mqtt"],["wss://test.mosquitto.org:8081/mqtt"],["wss://mqtt.eclipseprojects.io:443/mqtt"],["wss://public.cloud.shiftr.io",{u:"public",p:"public"}]];
