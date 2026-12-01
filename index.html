@@ -331,7 +331,7 @@ canvas#c{position:absolute;display:block}
   <div class="logo"><div class="t1">Fighter</div><div class="t2">Khey</div></div>
   <div class="press">APPUIE SUR L'ÉCRAN</div>
   <div class="ver l">9 COMBATTANTS · 11 À VENIR</div>
-  <div class="ver">V6.8</div>
+  <div class="ver">V6.9</div>
 </div>
 
 <div class="screen" id="sMenu">
@@ -341,11 +341,11 @@ canvas#c{position:absolute;display:block}
     <div class="mi" data-mode="train" data-ic="∞" data-t="Entraînement" data-desc="Ton adversaire ne riposte pas, sauf quand tu restes en garde : il attaque alors pour que tu t'entraînes à la parade. Vie infinie et super rechargée toutes les 10 secondes."><i>02</i>Entraînement</div>
     <div class="mi" data-mode="online" data-ic="1V1" data-t="En ligne" data-desc="Combat 1 contre 1, ou la coop « L'Ordre de l'Œil » à deux : crée un salon et donne le code à un pote, ou rejoins le sien."><i>03</i>En ligne</div>
     <div class="mi" data-mode="koth" data-ic="♛" data-t="Roi de la colline" data-desc="Jusqu'à 8 potes dans le même salon. Le gagnant reste sur le ring, le perdant passe à la fin de la file, les autres regardent le combat en direct."><i>04</i>Roi de la colline</div>
-    <div class="mi" data-mode="story" data-ic="I" data-t="Histoire" data-desc="Des histoires en chapitres avec toute la bande : une scène, un combat avec sa règle, puis la suite. La première, « La Ceinture a disparu », est prête."><i>05</i>Histoire</div>
+    <div class="mi" data-mode="story" data-ic="I" data-t="Histoire" data-desc="Cinq histoires en chapitres avec toute la bande : une scène, un combat avec sa règle, puis la suite. Chacune a ses héros, et les rôles changent d'une histoire à l'autre."><i>05</i>Histoire</div>
     <div class="mi" data-mode="options" data-ic="◐" data-t="Options" data-desc="Musique, bruitages, voix de l'annonceur, sang et blessures, et le juke-box pour écouter toutes les musiques du jeu."><i>06</i>Options</div>
   </div>
   <div class="mright"><div class="mcard" id="mcard"><div class="ic" id="mcIc"></div><div class="ct" id="mcT"></div><div class="cd" id="mcD"></div><div class="tag" id="mcTag">BIENTÔT</div></div></div>
-  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V6.8</span></div>
+  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V6.9</span></div>
 </div>
 
 <div class="screen" id="sOptions">
@@ -871,7 +871,7 @@ function say(txt,pitch=0.7,rate=1){if(RB_REPLAY)return;
     const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
 }
 
-/* ================= Audio : musique (moteur + 19 morceaux d'arène originaux) ================= */
+/* ================= Audio : musique (moteur + 19 morceaux d'arène originaux, + le chalet en V6.9) ================= */
 const NOTE=n=>440*Math.pow(2,(n-69)/12);
 const MUS={id:null,idx:0,qEnd:0,srcs:[],out:null,hot:false,duck:-1,lastLd:0,hotNext:0,duckUntil:0};
 let MBUS=null,MFILT=null,MCH=null,DCURVE=null,NB2=null;
@@ -1239,6 +1239,19 @@ const TRACKS={
       ld2:{k:"sax",oct:-12,v:0.7,m:"r:6 a5:1 c6:1 | e6:2 r:6 | r:6 b5:1 d6:1 | e6:2 r:6 | r:6 c6:1 eb6:1 | d6:2 r:6 | r:6 c6:1 e6:1 | b5:2 r:6"}},
     C:{bars:4,ch:["Am6","Am6","E7","E7"],fill:1,dr:{k:"X.......",r:"X......."},bs:{k:"pluck",p:"0.......",v:1},pad:{k:"stab",p:"x.......",v:0.6},
       ld:{k:"piano",v:1.25,m:"a5:1 c6:1 e6:1 a6:1 g#6:1 a6:1 e6:1 c6:1 | d6:1 c6:1 b5:1 a5:1 f#5:2 a5:2 | g#5:1 b5:1 e6:1 g#6:1 f6:1 e6:1 d6:1 b5:1 | g#5:2 e5:2 r:2 e5:1 g#5:1"}}}},
+  /* LE CHALET (V6.9) — la map de « Bloqués au chalet » : une valse lente en ré mineur, à trois temps (96 bpm, 12 pas par mesure).
+     Boîte à musique au thème (douce, un peu inquiétante), basse pincée sur le premier temps, accords de piano électrique sur 2 et 3,
+     flûte au refrain avec la boîte à musique qui répond, grelots tous les quatre temps ; le feu qui crépite (« cr ») tout du long ;
+     un pont de huis clos (cœur qui bat, cordes, la boîte à musique seule). Mélodies originales ; aucun autre morceau du jeu à 3 temps. */
+  chalet:{gain:1.6,name:"Une seule raclette",bpm:96,spb:12,order:["I","A","B","A","C","B"],loop:1,sec:{
+    I:{bars:2,ch:["Dm","A7"],dr:{cr:"x.....o....."},pad2:{k:"strings",v:0.5},ld:{k:"box",v:1.9,m:"d5:2 f5:2 a5:2 d6:2 a5:2 f5:2 | e5:2 g5:2 a5:2 c#6:2 a5:2 g5:2"}},
+    A:{bars:8,ch:["Dm","Gm","A7","Dm","Bb","Gm","A7","Dm"],dr:{k:"x...........",sh:"....o...o...",cr:"x.....o..x..o.....x....."},bs:{k:"pluck",p:"0...........",v:1},pad:{k:"epiano",p:"....x...x...",v:0.95},pad2:{k:"strings",v:0.32},
+      ld:{k:"box",v:2.1,m:"a4:4 d5:4 f5:4 | g5:6 f5:2 e5:4 | e5:4 c#5:4 a4:4 | d5:8 r:4 | d5:4 f5:4 bb5:4 | a5:6 g5:2 f5:4 | e5:4 g5:4 c#5:4 | d5:12"}},
+    B:{bars:8,ch:["F","C","Dm","A7","Bb","F","Gm","A7"],fill:1,dr:{k:"x...........",sh:"....x...x...",b:"X"+rep(".",47),cr:"x.....o....."},bs:{k:"pluck",p:"0.......2...",v:1},pad:{k:"epiano",p:"....x...x...",v:0.85},pad2:{k:"strings",v:0.45},
+      ld:{k:"flute",v:1.2,m:"c5:4 f5:4 a5:4 | g5:6 e5:2 c5:4 | d5:4 f5:4 a5:4 | g5:8 e5:4 | f5:4 bb5:4 d6:4 | c6:6 a5:2 f5:4 | bb5:4 g5:4 e5:4 | a5:8 c#5:4"},
+      ld2:{k:"box",v:1.3,m:"r:8 a5:2 c6:2 | r:12 | r:8 f5:2 a5:2 | r:12 | r:8 d6:2 f6:2 | r:12 | r:8 g5:2 bb5:2 | r:12"}},
+    C:{bars:4,ch:["Dm","Dm","Bb","A7"],dr:{hb:"X...........",cr:"..o......o.."},bs:{k:"sub",p:"0...........",v:0.5},pad2:{k:"strings",v:0.5},
+      ld:{k:"box",v:2.1,m:"a5:3 r:3 a5:3 r:3 | bb5:3 r:3 a5:6 | f5:3 r:3 d5:6 | c#5:6 e5:3 a4:3"}}}},
   vs:{gain:1.1,name:"Face à face",bpm:150,once:1,order:["V"],sec:{
     V:{bars:2,ch:["Em","Em"],rise:0,dr:{s:"x.x.x.x.xxxxxxxx"+rep(".",16),T:"X.......X...X.X.X"+rep(".",15),k:rep(".",16)+"X"+rep(".",15),x:rep(".",16)+"X"+rep(".",15)},pad:{k:"brass",p:rep(".",16)+"x"+rep("-",15)}}}},
   victory:{gain:1.5,name:"Victoire",bpm:132,once:1,then:"results",order:["W"],sec:{
@@ -1247,7 +1260,7 @@ const TRACKS={
   defeat:{gain:3.6,name:"Défaite",bpm:80,once:1,then:"results",order:["D"],sec:{
     D:{bars:3,ch:["Am","F","E"],pad:{k:"strings"},ld:{k:"piano",m:"e5:4 d5:4 c5:4 b4:4 | a4:4 c5:4 f5:4 e5:4 | g#4:12 r:4"}}}}
 };
-const JUKEBOX=["menu","select","prom","vn","rea","neige","creche","z51","cathe","juillet","forum","piaule","brocante","stream","urbex","ermitage","champ","comice","salon","city","cafe","train","results","vs","victory","defeat"];
+const JUKEBOX=["menu","select","prom","vn","rea","neige","creche","z51","cathe","juillet","forum","piaule","brocante","stream","urbex","ermitage","champ","comice","salon","city","cafe","chalet","train","results","vs","victory","defeat"];
 /* --- lecteur : la musique est pré-calculée section par section (hors temps réel) puis simplement jouée --- */
 const RBUF={};
 const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
@@ -4237,7 +4250,7 @@ function dynRea2(g,f){
   if(al&&(f>>3)%2){g.save();g.globalCompositeOperation="lighter";glow(g,236,40,90,"rgba(255,60,60,A)",0.35);g.restore()}
 }
 
-const ARENA_MUS=["prom","vn","rea","neige","creche","z51","cathe","juillet","forum","piaule","brocante","stream","urbex","ermitage","champ","comice","salon","city","cafe"];
+const ARENA_MUS=["prom","vn","rea","neige","creche","z51","cathe","juillet","forum","piaule","brocante","stream","urbex","ermitage","champ","comice","salon","city","cafe","chalet"];
 /* ---------- 12. Le studio de stream (monde du Streamer Masqué) ---------- */
 function foamPanel(g,x,y,cols,rows,s){ // mousse acoustique en dièdres, un carreau sur deux tourné
   for(let i=0;i<cols;i++)for(let k=0;k<rows;k++){const px=x+i*s,py=y+k*s,v=(i+k)%2;
@@ -6413,6 +6426,253 @@ function dynCafe(g,f){
     g.fillStyle="#1c1a20";for(const [x,y] of sc?[[880,62],[918,62]]:[[898,60]]){cfE(g,x,y-14,6,7);cfRR(g,x-10,y-8,20,22,5);g.fill()}
     g.fillStyle="#d8c6a0";g.fillRect(854,70,88,10);g.fillStyle="#7a2a22";g.fillRect(854,70,14,10);g.fillStyle="rgba(40,30,30,.55)";for(let i=0;i<6;i++){const x=870+((i*28-f*0.6)%100+100)%100;g.fillRect(x,73,18,3)}
     g.fillStyle=`rgba(255,255,255,${0.04+0.03*Math.sin(f*0.5)})`;g.fillRect(854,26,88,54);g.restore()}}
+/* ---------- 20. Le chalet (V6.9 — la map de « Bloqués au chalet ») ----------
+   Un chalet de montagne en rondins, la nuit, pendant la tempête… et pendant la coupure : la pièce n'est éclairée que par la cheminée,
+   les bougies et la lanterne. À gauche, la grande fenêtre à croisillons (rideaux de laine rouges, givre dans les coins) sur le blizzard :
+   le versant, les sapins chargés de neige, la lumière d'un autre chalet au loin. Entre la fenêtre et la cheminée : de vieux skis en bois
+   et leurs bâtons, des raquettes, le baromètre (l'aiguille sur « TEMPÊTE »). Au milieu, la cheminée en pierre : poutre en guise de
+   manteau, bougies, petite vache en bois, horloge à coucou sculptée (forme inventée), bûches empilées à côté. À droite, la table à la
+   nappe à carreaux avec l'appareil à raclette (forme inventée, aucune marque), ses poêlons, les pommes de terre, les cornichons, deux
+   chandeliers ; la porte d'entrée, la neige qui passe dessous, les bottes, les vestes accrochées. Au plafond, le lustre en fer forgé
+   (éteint pendant la coupure). Ce qui bouge : la neige qui fouette la vitre (avec des rafales), le feu et ses braises, la lumière qui
+   danse sur les murs, les flammes des bougies, le balancier de l'horloge (et le coucou qui sort de temps en temps), le gros chien
+   endormi devant le feu, la neige qui passe sous la porte ; le lustre s'allume quand le courant revient (CHL_ON).
+   La fenêtre est un calque (CH_WIN) redessiné par-dessus la tempête. Tout est posé, ce qui pend a son crochet, rien n'est coupé
+   par le sol, rien ne ressemble à un produit connu. */
+let CH_WIN=null;
+const CHT={WX0:50,WX1:262,WY0:108,WY1:316,FX:488,TX0:652,TX1:858,TY:362,DX0:886,FL:404};
+function chE(g,x,y,a,b){g.beginPath();g.ellipse(x,y,a,b,0,0,6.2832);g.fill()}
+function chRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath()}
+// --- plafond et murs en rondins (bois miel, joints clairs, nœuds, veines), le tout réchauffé par le feu
+function chWalls(g){const r=srand(7301);
+  g.fillStyle="#24160e";g.fillRect(-20,-20,W+40,56);g.strokeStyle="rgba(0,0,0,.4)";g.lineWidth=1.2;g.beginPath();for(let x=-20;x<W+20;x+=46){g.moveTo(x,-20);g.lineTo(x+6,34)}g.stroke();
+  for(const x of [150,700]){g.fillStyle="#3a2416";g.fillRect(x-20,-20,40,58);g.fillStyle="rgba(255,190,120,.08)";g.fillRect(x-20,32,40,4);g.fillStyle="rgba(0,0,0,.3)";g.fillRect(x+14,-20,6,58)}
+  g.fillStyle="#4a2e1a";g.fillRect(-20,30,W+40,12);g.fillStyle="rgba(255,200,140,.1)";g.fillRect(-20,40,W+40,2);
+  const LH=21;for(let i=0,y=42;y<CHT.FL;i++,y+=LH){
+    g.fillStyle=lin(g,0,y,0,y+LH,[[0,"#a06a3c"],[0.22,"#8a5630"],[0.75,"#6e4224"],[1,"#4a2a16"]]);g.fillRect(-20,y,W+40,LH-2);
+    g.fillStyle="#d6c4a0";g.fillRect(-20,y+LH-2.4,W+40,2.4);g.fillStyle="rgba(60,36,20,.55)";g.fillRect(-20,y+LH-3.2,W+40,1);
+    g.strokeStyle="rgba(60,30,14,.32)";g.lineWidth=0.9;g.beginPath();for(let k=0;k<5;k++){const yy=y+4+r()*(LH-9),x0=r()*W,len=60+r()*200;g.moveTo(x0,yy);g.bezierCurveTo(x0+len*0.3,yy+(r()-0.5)*3,x0+len*0.7,yy+(r()-0.5)*3,x0+len,yy+(r()-0.5)*2)}g.stroke();
+    for(let k=0;k<2;k++){const x=r()*W,yy=y+6+r()*(LH-12);g.fillStyle="rgba(58,30,14,.55)";chE(g,x,yy,3+r()*3,2+r()*1.4);g.strokeStyle="rgba(58,30,14,.35)";g.lineWidth=0.8;g.beginPath();g.ellipse(x,yy,7,3.6,0,0,6.2832);g.stroke()}
+    // bouts des rondins au coin gauche (croisés)
+    g.fillStyle="#8a5630";chE(g,8,y+LH/2-1,13,LH/2-1);g.strokeStyle="rgba(60,30,14,.5)";g.lineWidth=1;for(let k=1;k<4;k++){g.beginPath();g.ellipse(8,y+LH/2-1,13*k/4,(LH/2-1)*k/4,0,0,6.2832);g.stroke()}}
+  // plinthe
+  g.fillStyle="#2e1a0e";g.fillRect(-20,CHT.FL-10,W+40,10);g.fillStyle="rgba(255,190,120,.12)";g.fillRect(-20,CHT.FL-10,W+40,2)}
+// --- dehors, derrière la vitre : la nuit de tempête (le calque de la fenêtre se pose dessus)
+function chOutside(g){const X0=CHT.WX0,X1=CHT.WX1,Y0=CHT.WY0,Y1=CHT.WY1;g.save();g.beginPath();g.rect(X0,Y0,X1-X0,Y1-Y0);g.clip();
+  g.fillStyle=lin(g,0,Y0,0,Y1,[[0,"#060b18"],[0.55,"#121e38"],[1,"#22344f"]]);g.fillRect(X0,Y0,X1-X0,Y1-Y0);
+  g.fillStyle="#121c34";g.beginPath();g.moveTo(X0,Y0+120);g.lineTo(X0+60,Y0+84);g.lineTo(X0+104,Y0+110);g.lineTo(X0+160,Y0+70);g.lineTo(X1,Y0+102);g.lineTo(X1,Y1);g.lineTo(X0,Y1);g.closePath();g.fill();
+  g.fillStyle="#3c4e72";g.beginPath();g.moveTo(X0,Y0+160);g.quadraticCurveTo(X0+90,Y0+128,X1,Y0+150);g.lineTo(X1,Y1);g.lineTo(X0,Y1);g.closePath();g.fill();
+  // un autre chalet au loin, une fenêtre allumée
+  g.fillStyle="#22304c";g.fillRect(X0+130,Y0+132,30,18);g.beginPath();g.moveTo(X0+124,Y0+134);g.lineTo(X0+145,Y0+120);g.lineTo(X0+166,Y0+134);g.closePath();g.fill();
+  g.fillStyle="#9fb0cc";g.beginPath();g.moveTo(X0+122,Y0+134);g.lineTo(X0+145,Y0+118);g.lineTo(X0+168,Y0+134);g.lineTo(X0+160,Y0+134);g.lineTo(X0+145,Y0+124);g.lineTo(X0+130,Y0+134);g.closePath();g.fill();
+  g.fillStyle="#ffc874";g.fillRect(X0+138,Y0+138,7,6);g.fillStyle=rad(g,X0+141,Y0+141,1,22,[[0,"rgba(255,200,116,.45)"],[1,"rgba(255,200,116,0)"]]);g.fillRect(X0+118,Y0+118,46,46);
+  // sapins chargés de neige
+  for(const [x,y,s] of [[X0+26,Y0+176,1],[X0+62,Y0+168,0.8],[X0+190,Y0+172,0.9],[X0+98,Y0+182,1.15]]){g.fillStyle="#0f1a2c";g.fillRect(x-2*s,y,4*s,14*s);
+    for(let k=0;k<4;k++){const w=(20-k*4)*s,yy=y-k*12*s;g.fillStyle="#0f1a2c";g.beginPath();g.moveTo(x-w,yy);g.lineTo(x,yy-18*s);g.lineTo(x+w,yy);g.closePath();g.fill();
+      g.fillStyle="#8a9cbe";g.beginPath();g.moveTo(x-w,yy);g.quadraticCurveTo(x-w*0.4,yy-6*s,x,yy-16*s);g.quadraticCurveTo(x+w*0.3,yy-5*s,x+w,yy);g.quadraticCurveTo(x,yy-4*s,x-w,yy);g.fill()}}
+  g.fillStyle="#62769c";g.fillRect(X0,Y1-28,X1-X0,28);g.restore()}
+// --- le calque de la fenêtre : neige collée en bas des carreaux, givre, croisillons, cadre, rideaux, tringle, appui
+function chWinFrame(g){const X0=CHT.WX0,X1=CHT.WX1,Y0=CHT.WY0,Y1=CHT.WY1,MX=(X0+X1)/2,MY=Y0+92;
+  g.fillStyle="rgba(170,200,255,.06)";g.beginPath();g.moveTo(X0,Y0);g.lineTo(X0+60,Y0);g.lineTo(X0+14,Y1);g.lineTo(X0,Y1);g.closePath();g.fill();
+  for(const [x0,x1,yb] of [[X0,MX,MY],[MX,X1,MY],[X0,MX,Y1],[MX,X1,Y1]]){g.fillStyle="#e8efff";g.beginPath();g.moveTo(x0,yb);g.quadraticCurveTo(x0+(x1-x0)*0.3,yb-14,(x0+x1)/2,yb-9);g.quadraticCurveTo(x0+(x1-x0)*0.78,yb-4,x1,yb-12);g.lineTo(x1,yb);g.closePath();g.fill();
+    g.fillStyle="rgba(150,180,230,.5)";g.fillRect(x0,yb-2,x1-x0,2)}
+  // le givre dans les coins des carreaux
+  const r=srand(7302);for(const [cx,cy,sx,sy] of [[X0,Y0,1,1],[X1,Y0,-1,1],[MX,MY,-1,-1],[MX,MY,1,-1],[X0,Y1,1,-1],[X1,Y1,-1,-1]]){
+    g.fillStyle=rad(g,cx,cy,2,34,[[0,"rgba(225,236,255,.3)"],[1,"rgba(225,236,255,0)"]]);g.fillRect(cx-34,cy-34,68,68);
+    g.strokeStyle="rgba(240,248,255,.32)";g.lineWidth=0.8;g.beginPath();for(let k=0;k<8;k++){const a=r()*1.5,L=8+r()*18,x=cx+sx*Math.cos(a)*L,y=cy+sy*Math.sin(a)*L;g.moveTo(cx+sx*2,cy+sy*2);g.lineTo(x,y);g.moveTo(x-sx*4,y-sy*1);g.lineTo(x,y)}g.stroke()}
+  const F="#5a3820",FL="#7a5030";g.fillStyle=F;g.fillRect(X0-13,Y0-13,X1-X0+26,13);g.fillRect(X0-13,Y0-13,13,Y1-Y0+26);g.fillRect(X1,Y0-13,13,Y1-Y0+26);
+  g.fillRect(MX-4,Y0,8,Y1-Y0);g.fillRect(X0,MY-4,X1-X0,8);g.fillStyle=FL;g.fillRect(X0-13,Y0-13,X1-X0+26,3);g.fillRect(MX-4,Y0,2,Y1-Y0);g.fillRect(X0,MY-4,X1-X0,2);
+  // l'appui de fenêtre, la neige tassée de l'extérieur, une petite congère contre la vitre
+  g.fillStyle="#3e2614";g.fillRect(X0-22,Y1,X1-X0+44,12);g.fillStyle="#6a4428";g.fillRect(X0-22,Y1,X1-X0+44,3);g.fillStyle="rgba(0,0,0,.35)";g.fillRect(X0-18,Y1+12,X1-X0+36,5);
+  // la tringle et ses supports, les rideaux de laine rouge tenus par une embrasse
+  g.fillStyle="#1e1612";g.fillRect(X0-40,Y0-32,X1-X0+80,6);for(const x of [X0-30,X1+30]){g.fillRect(x-3,Y0-36,6,14);chE(g,x,Y0-29,6,6)}
+  for(const s of [-1,1]){const xa=s<0?X0-38:X1+38,xb=s<0?X0+16:X1-16,xt=s<0?X0-6:X1+6;g.fillStyle="#7a2026";g.beginPath();g.moveTo(xa,Y0-28);g.lineTo(xb,Y0-28);
+    g.quadraticCurveTo(xt+s*2,Y0+90,xt+s*16,Y0+150);g.quadraticCurveTo(xa+s*8,Y1+20,xa-s*4,Y1+44);g.lineTo(xa,Y1+44);g.closePath();g.fill();
+    g.strokeStyle="rgba(30,6,8,.45)";g.lineWidth=2;g.beginPath();for(let k=1;k<5;k++){const xx=xa+(xb-xa)*k/5;g.moveTo(xx,Y0-26);g.quadraticCurveTo(xx+s*(4+k*2),Y0+80,xt+s*(18+k*3)-s*k*6,Y0+148)}g.stroke();
+    g.strokeStyle="rgba(232,216,184,.75)";g.lineWidth=2.4;g.beginPath();g.moveTo(xb-s*6,Y0-26);g.quadraticCurveTo(xt-s*2,Y0+90,xt+s*12,Y0+148);g.stroke();
+    g.strokeStyle="rgba(232,216,184,.4)";g.lineWidth=1;g.beginPath();g.moveTo(xb-s*10,Y0-26);g.quadraticCurveTo(xt-s*6,Y0+90,xt+s*8,Y0+148);g.stroke();
+    g.fillStyle="#c9a24a";chE(g,xt+s*16,Y0+152,9,5);g.strokeStyle="#c9a24a";g.lineWidth=2;g.beginPath();g.moveTo(xt+s*16,Y0+156);g.lineTo(xt+s*20,Y0+176);g.stroke()}}
+// --- le banc-coffre sous la fenêtre : couverture pliée, lanterne (allumée)
+function chBench(g){const y=CHT.FL;g.fillStyle="#4a2e1a";g.fillRect(56,y-58,200,58);g.fillStyle="#6a4426";g.fillRect(50,y-64,212,9);g.fillStyle="rgba(255,200,140,.1)";g.fillRect(50,y-64,212,2);
+  g.strokeStyle="rgba(0,0,0,.35)";g.lineWidth=1.5;g.strokeRect(68,y-50,82,40);g.strokeRect(162,y-50,82,40);g.fillStyle="#2a1a10";g.fillRect(104,y-34,10,4);g.fillRect(198,y-34,10,4);
+  g.fillStyle="#2f5a6a";chRR(g,84,y-84,92,20,5);g.fill();g.fillStyle="#3f7080";chRR(g,86,y-92,88,12,5);g.fill();g.strokeStyle="#e8d8b8";g.lineWidth=1.5;g.beginPath();g.moveTo(90,y-80);g.lineTo(170,y-80);g.stroke();
+  // la lanterne tempête
+  const lx=284,ly=y;g.fillStyle="#2a2a2e";g.fillRect(lx-12,ly-6,24,6);g.fillRect(lx-8,ly-44,16,5);g.strokeStyle="#2a2a2e";g.lineWidth=2;g.beginPath();g.arc(lx,ly-48,8,Math.PI,6.2832);g.stroke();
+  g.fillStyle="rgba(255,226,170,.35)";chRR(g,lx-10,ly-40,20,34,6);g.fill();g.strokeStyle="#2a2a2e";g.lineWidth=1.6;g.beginPath();g.moveTo(lx-10,ly-38);g.lineTo(lx-10,ly-6);g.moveTo(lx+10,ly-38);g.lineTo(lx+10,ly-6);g.stroke()}
+// --- entre la fenêtre et la cheminée : skis en bois croisés et bâtons, raquettes, baromètre
+function chSkis(g){
+  for(const [x0,y0,x1,y1] of [[304,92,372,330],[372,92,304,330]]){g.save();const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);g.translate(x0,y0);g.rotate(a);
+    g.fillStyle="#8a4a22";g.fillRect(0,-6,L,12);g.fillStyle="#a8602e";g.fillRect(0,-6,L,3);g.fillStyle="#3a2010";g.fillRect(L*0.45,-7,26,14);g.fillStyle="#b8b8b8";g.fillRect(L*0.45+4,-7,4,14);
+    g.fillStyle="#8a4a22";g.beginPath();g.moveTo(0,-6);g.quadraticCurveTo(-14,-8,-16,-16);g.lineTo(-10,-14);g.quadraticCurveTo(-6,-2,0,6);g.closePath();g.fill();g.restore()}
+  g.strokeStyle="#3a2a1e";g.lineWidth=3;g.beginPath();g.moveTo(318,110);g.lineTo(332,318);g.moveTo(358,110);g.lineTo(344,318);g.stroke();
+  for(const x of [332,344]){g.strokeStyle="#5a3a22";g.lineWidth=1.6;g.beginPath();g.ellipse(x,300,9,3,0,0,6.2832);g.stroke()}
+  g.fillStyle="#1e1612";chE(g,338,90,4,4);   // le crochet
+  // raquettes en bois et cordage, accrochées par une ficelle
+  for(const [x,y,r] of [[322,346,-0.2],[358,348,0.2]]){g.save();g.translate(x,y);g.rotate(r);g.strokeStyle="#6a4426";g.lineWidth=4;g.beginPath();g.ellipse(0,0,13,26,0,0,6.2832);g.stroke();
+    g.strokeStyle="rgba(232,216,184,.7)";g.lineWidth=1;g.beginPath();for(let k=-2;k<=2;k++){g.moveTo(k*5,-22);g.lineTo(k*5,22);g.moveTo(-12,k*8);g.lineTo(12,k*8)}g.stroke();g.restore()}
+  g.strokeStyle="#c9b48a";g.lineWidth=1;g.beginPath();g.moveTo(340,318);g.lineTo(326,322);g.moveTo(340,318);g.lineTo(354,324);g.stroke();
+  // le baromètre en bois : l'aiguille est sur TEMPÊTE
+  g.fillStyle="#5a3418";chE(g,616,190,28,28);g.fillStyle="#efe6d2";chE(g,616,190,21,21);g.strokeStyle="#3a2010";g.lineWidth=2;g.beginPath();g.arc(616,190,21,0,6.2832);g.stroke();
+  g.fillStyle="#3a2a20";g.font=`800 5px ${FU}`;g.textAlign="center";g.textBaseline="middle";
+  for(const [t,a] of [["TEMPÊTE",-2.4],["PLUIE",-1.9],["VARIABLE",-1.57],["BEAU",-1.2],["SEC",-0.75]]){g.save();g.translate(616+Math.cos(a)*14,190+Math.sin(a)*14);g.rotate(a+Math.PI/2);g.fillText(t,0,0);g.restore()}
+  g.strokeStyle="#8a1a12";g.lineWidth=1.6;g.beginPath();g.moveTo(616,190);g.lineTo(616+Math.cos(-2.35)*17,190+Math.sin(-2.35)*17);g.stroke();g.fillStyle="#c9a24a";chE(g,616,190,2.4,2.4)}
+// --- la cheminée en pierre, le manteau en poutre, l'âtre, les chenets et les bûches, le bois empilé
+function chFireplace(g){const r=srand(7303),x0=394,x1=582,y1=CHT.FL;
+  g.fillStyle="#4a4642";g.fillRect(x0,34,x1-x0,y1-34);
+  for(let y=34;y<y1;y+=22){let x=x0+((y/22|0)%2?-18:0);while(x<x1){let w=26+r()*30;const c=[ "#6d6a66","#7c7873","#5f5c58","#87827c","#686460"][(r()*5)|0];if(x1-(x+w)<14)w=x1-x;const xa=Math.max(x0,x),ww=Math.min(x+w,x1)-xa;
+      if(ww>8){g.fillStyle=c;chRR(g,xa+1.5,y+1.5,ww-3,19,5);g.fill();g.fillStyle="rgba(255,255,255,.07)";g.fillRect(xa+3,y+2.5,ww-8,2);g.fillStyle="rgba(0,0,0,.14)";g.fillRect(xa+3,y+16,ww-8,2)}x+=w}}
+  g.fillStyle="rgba(0,0,0,.25)";g.fillRect(x0,34,8,y1-34);g.fillRect(x1-8,34,8,y1-34);
+  // le foyer : arche noire de suie
+  const fx0=432,fx1=544,fy=300;g.fillStyle="#120a06";g.beginPath();g.moveTo(fx0,y1);g.lineTo(fx0,fy+20);g.quadraticCurveTo(CHT.FX,fy-12,fx1,fy+20);g.lineTo(fx1,y1);g.closePath();g.fill();
+  g.fillStyle=rad(g,CHT.FX,fy+10,4,70,[[0,"rgba(0,0,0,.6)"],[1,"rgba(0,0,0,0)"]]);g.fillRect(fx0-30,fy-60,fx1-fx0+60,90);
+  g.fillStyle="#2a201a";g.fillRect(fx0+8,y1-56,fx1-fx0-16,8);for(let i=0;i<4;i++){g.fillStyle="rgba(255,255,255,.03)";g.fillRect(fx0+10,fy+30+i*14,fx1-fx0-20,1)}
+  // la pierre de l'âtre, devant
+  g.fillStyle="#5c5955";g.fillRect(x0-16,y1-6,x1-x0+32,16);g.fillStyle="#76726c";g.fillRect(x0-16,y1-6,x1-x0+32,3);
+  // chenets et bûches
+  for(const x of [fx0+22,fx1-22]){g.fillStyle="#1a1614";g.fillRect(x-3,y1-34,6,30);chE(g,x,y1-36,6,6);g.fillRect(x-12,y1-6,24,4)}
+  g.fillStyle="#3a2010";g.save();g.translate(CHT.FX,y1-22);g.rotate(-0.08);chRR(g,-46,-7,92,14,7);g.fill();g.restore();g.save();g.translate(CHT.FX+4,y1-34);g.rotate(0.1);chRR(g,-40,-6,80,12,6);g.fill();g.restore();
+  g.fillStyle="#8a5a30";chE(g,CHT.FX-46,y1-24,6,7);chE(g,CHT.FX+44,y1-38,5,6);
+  // le manteau : une grosse poutre, avec ce qui est posé dessus
+  g.fillStyle="#3a2414";g.fillRect(x0-18,244,x1-x0+36,18);g.fillStyle="#5a3a22";g.fillRect(x0-18,244,x1-x0+36,4);g.fillStyle="rgba(0,0,0,.35)";g.fillRect(x0-14,262,x1-x0+28,5);
+  for(const x of [x0-6,x1+6]){g.fillStyle="#2a1a10";g.fillRect(x-6,262,12,16)}
+  // deux bougeoirs, une petite vache en bois, la boîte d'allumettes, une photo de montagne encadrée
+  for(const x of [412,566]){g.fillStyle="#b08a3a";g.fillRect(x-7,240,14,4);g.fillRect(x-2,222,4,18);chE(g,x,222,6,2);g.fillStyle="#efe6d2";g.fillRect(x-3,196,6,26);g.fillStyle="rgba(200,180,140,.6)";g.fillRect(x+1,198,2,12)}
+  g.fillStyle="#7a4a24";chRR(g,522,226,26,14,5);g.fill();g.fillRect(524,238,3,6);g.fillRect(543,238,3,6);chE(g,548,228,6,5);g.fillStyle="#f2ede4";chE(g,532,231,4,3);chE(g,541,233,3,2);g.fillStyle="#c9a24a";g.fillRect(553,224,2,4);
+  g.fillStyle="#d8442f";g.fillRect(440,236,16,8);g.fillStyle="#f2e2b8";g.fillRect(442,238,12,4);
+  g.fillStyle="#3a2414";g.fillRect(462,214,34,30);g.fillStyle="#5a7a9a";g.fillRect(466,218,26,22);g.fillStyle="#e8efff";g.beginPath();g.moveTo(466,240);g.lineTo(476,224);g.lineTo(484,232);g.lineTo(492,222);g.lineTo(492,240);g.closePath();g.fill();
+  // le bois empilé à côté, et un panier de pommes de pin
+  for(let row=0;row<5;row++)for(let k=0;k<3-(row>3?1:0);k++){const x=600+k*15+(row%2)*7,y=y1-10-row*14;g.fillStyle="#6a4426";chE(g,x,y,8,7);g.fillStyle="#b8864e";chE(g,x,y,6,5);g.strokeStyle="rgba(90,50,20,.6)";g.lineWidth=0.8;g.beginPath();g.ellipse(x,y,3,2.4,0,0,6.2832);g.stroke()}
+}
+// --- l'horloge à coucou (sculptée, forme inventée), sur les pierres au-dessus du manteau
+function chClock(g){const x=CHT.FX,y=118;g.fillStyle="#3a2010";g.beginPath();g.moveTo(x-34,y-12);g.lineTo(x,y-42);g.lineTo(x+34,y-12);g.closePath();g.fill();
+  g.fillStyle="#5a3418";chRR(g,x-28,y-14,56,64,4);g.fill();g.fillStyle="#2a1608";g.beginPath();g.moveTo(x-38,y-10);g.lineTo(x,y-46);g.lineTo(x+38,y-10);g.lineTo(x+32,y-10);g.lineTo(x,y-38);g.lineTo(x-32,y-10);g.closePath();g.fill();
+  for(const s of [-1,1]){g.fillStyle="#2f5a2a";for(let k=0;k<3;k++){g.beginPath();g.ellipse(x+s*(22-k*6),y+56-k*4,8,4,s*0.6,0,6.2832);g.fill()}}
+  g.fillStyle="#2a1608";g.fillRect(x-7,y-10,14,12);g.fillStyle="#efe6d2";chE(g,x,y+22,16,16);g.strokeStyle="#2a1608";g.lineWidth=1.5;g.beginPath();g.arc(x,y+22,16,0,6.2832);g.stroke();
+  g.fillStyle="#2a1608";for(let k=0;k<12;k++){const a=k*Math.PI/6;g.fillRect(x+Math.cos(a)*13-0.8,y+22+Math.sin(a)*13-0.8,1.6,1.6)}
+  for(const dx of [-10,10]){g.strokeStyle="#c9a24a";g.lineWidth=1;g.beginPath();g.moveTo(x+dx,y+50);g.lineTo(x+dx,y+84+(dx>0?10:0));g.stroke();g.fillStyle="#6a4426";chRR(g,x+dx-4,y+84+(dx>0?10:0),8,16,3);g.fill()}}
+// --- la table : nappe à carreaux, appareil à raclette (forme inventée), poêlons, pommes de terre, cornichons, chandeliers ; les chaises
+function chTable(g){const x0=CHT.TX0,x1=CHT.TX1,ty=CHT.TY,y1=CHT.FL;
+  // la prise au mur et le fil de l'appareil
+  g.fillStyle="#e8e2d0";chRR(g,700,322,18,22,3);g.fill();g.fillStyle="#3a3630";chE(g,706,333,1.6,1.6);chE(g,712,333,1.6,1.6);
+  g.strokeStyle="#1e1c1a";g.lineWidth=2.2;g.beginPath();g.moveTo(709,338);g.quadraticCurveTo(716,356,730,ty-14);g.stroke();
+  // pieds et plateau
+  g.fillStyle="#3e2614";for(const x of [x0+14,x1-24])g.fillRect(x,ty+8,10,y1-ty-8);g.fillStyle="#2a180c";g.fillRect(x0+18,ty+40,x1-x0-36,6);
+  g.fillStyle="#5a3a22";g.fillRect(x0-6,ty,x1-x0+12,10);
+  // la nappe à carreaux rouges et blancs (elle retombe devant)
+  g.save();g.beginPath();g.rect(x0-10,ty-4,x1-x0+20,38);g.clip();g.fillStyle="#efe6d6";g.fillRect(x0-10,ty-4,x1-x0+20,38);g.fillStyle="rgba(178,34,40,.75)";
+  for(let x=x0-10;x<x1+10;x+=12)g.fillRect(x,ty-4,6,38);for(let y=ty-4;y<ty+34;y+=12)g.fillRect(x0-10,y,x1-x0+20,6);g.restore();
+  g.fillStyle="rgba(0,0,0,.18)";g.fillRect(x0-10,ty+28,x1-x0+20,6);g.beginPath();for(let x=x0-10;x<x1+10;x+=14){g.moveTo(x,ty+34);g.lineTo(x+7,ty+38);g.lineTo(x+14,ty+34)}g.fillStyle="#efe6d6";g.fill();
+  // l'appareil à raclette : socle sombre, plaque à griller, poêlons rangés devant, bouton
+  const ax=760;g.fillStyle="#1e1c1a";chRR(g,ax-50,ty-26,100,22,6);g.fill();g.fillStyle="#2e2b28";g.fillRect(ax-46,ty-22,92,6);
+  g.fillStyle="#3a3632";chRR(g,ax-56,ty-36,112,10,4);g.fill();g.strokeStyle="#55504a";g.lineWidth=1;g.beginPath();for(let k=0;k<9;k++){g.moveTo(ax-50+k*12,ty-34);g.lineTo(ax-50+k*12,ty-28)}g.stroke();
+  g.fillStyle="#c8a060";chE(g,ax-26,ty-39,9,5);chE(g,ax+20,ty-39,8,4.6);g.fillStyle="rgba(120,80,40,.5)";chE(g,ax-24,ty-40,3,1.6);
+  for(let k=0;k<4;k++){const px=ax-40+k*26;g.fillStyle="#141210";g.beginPath();g.moveTo(px,ty-12);g.lineTo(px+16,ty-12);g.lineTo(px+14,ty-6);g.lineTo(px+2,ty-6);g.closePath();g.fill();g.fillRect(px+6,ty-6,4,8)}
+  g.fillStyle="#c9a24a";chE(g,ax+40,ty-15,3,3);
+  // le panier de pommes de terre sous un torchon, le bocal de cornichons, assiettes et fourchettes, le poivre
+  g.fillStyle="#8a6a3a";g.beginPath();g.moveTo(x0+12,ty);g.lineTo(x0+60,ty);g.lineTo(x0+54,ty-22);g.lineTo(x0+18,ty-22);g.closePath();g.fill();g.strokeStyle="rgba(60,40,20,.5)";g.lineWidth=1;g.beginPath();for(let k=1;k<4;k++){g.moveTo(x0+14+k*1.5,ty-k*6);g.lineTo(x0+58-k*1.5,ty-k*6)}g.stroke();
+  g.fillStyle="#d8c8a8";g.beginPath();g.moveTo(x0+16,ty-22);g.quadraticCurveTo(x0+36,ty-34,x0+58,ty-20);g.lineTo(x0+40,ty-14);g.closePath();g.fill();g.fillStyle="#c8a060";chE(g,x0+26,ty-24,7,5);
+  g.fillStyle="rgba(200,230,210,.45)";chRR(g,x0+70,ty-30,18,30,4);g.fill();g.fillStyle="#6a8a3a";for(const [a,b] of [[75,-8],[82,-12],[77,-18],[83,-22],[78,-26]])chE(g,x0+a,ty+b,2.4,5);g.fillStyle="#b02a20";g.fillRect(x0+68,ty-34,22,5);
+  for(const px of [x0+108,x1-28]){g.fillStyle="#f4f1ea";chE(g,px,ty-2,17,3.6);g.fillStyle="#e2ddd2";chE(g,px,ty-2.5,11,2);g.fillStyle="#b8b8b8";g.fillRect(px+18,ty-3,14,1.6)}
+  g.fillStyle="#3a2a1e";chRR(g,x1-52,ty-22,8,22,3);g.fill();
+  // deux chandeliers
+  for(const x of [x0+92,x1-60]){g.fillStyle="#b08a3a";chE(g,x,ty-2,8,2.4);g.fillRect(x-2,ty-22,4,20);chE(g,x,ty-22,5,1.6);g.fillStyle="#efe6d2";g.fillRect(x-3,ty-44,6,22)}
+  // les chaises savoyardes (dossier découpé d'un cœur)
+  for(const [x,s] of [[x0-6,-1],[x1+8,1]]){g.fillStyle="#6a4022";g.fillRect(x-2,ty-58,10,y1-ty+58);g.save();g.translate(x+3,ty-30);g.fillStyle="#7a4a26";chRR(g,-14,-30,28,40,6);g.fill();
+    g.fillStyle="#2a180c";g.beginPath();g.moveTo(0,-2);g.bezierCurveTo(-10,-10,-6,-20,0,-14);g.bezierCurveTo(6,-20,10,-10,0,-2);g.fill();g.restore();
+    g.fillStyle="#5a3418";g.fillRect(x-s*26-14,ty+14,36,7);g.fillRect(x-s*26-12,ty+21,5,y1-ty-21);g.fillRect(x-s*26+14,ty+21,5,y1-ty-21)}}
+// --- la porte d'entrée (planches, pentures), sa petite fenêtre enneigée, la neige qui passe dessous, bottes, vestes et bonnets aux crochets
+function chDoor(g){const x0=CHT.DX0,y1=CHT.FL;
+  g.fillStyle="#2a180c";g.fillRect(x0-10,70,90,y1-70);g.fillStyle="#5a3a20";g.fillRect(x0,82,80,y1-82);
+  for(let k=0;k<5;k++){g.fillStyle=k%2?"#62402a":"#583822";g.fillRect(x0+k*16,82,15,y1-82);g.fillStyle="rgba(0,0,0,.3)";g.fillRect(x0+k*16+15,82,1,y1-82)}
+  g.fillStyle="#1a1612";for(const y of [124,330]){g.fillRect(x0,y,62,7);chE(g,x0+62,y+3.5,5,5)}g.fillRect(x0+60,232,8,18);
+  g.fillStyle="#10182a";g.fillRect(x0+20,110,40,40);g.fillStyle="#e8efff";g.beginPath();g.moveTo(x0+20,150);g.quadraticCurveTo(x0+34,138,x0+60,146);g.lineTo(x0+60,150);g.closePath();g.fill();
+  g.fillStyle="rgba(232,240,255,.5)";g.fillRect(x0+20,110,40,4);g.strokeStyle="#2a180c";g.lineWidth=3;g.strokeRect(x0+20,110,40,40);
+  g.fillStyle="#e8efff";g.beginPath();g.moveTo(x0-20,y1+14);g.quadraticCurveTo(x0+10,y1-4,x0+40,y1+2);g.quadraticCurveTo(x0+64,y1+6,x0+96,y1+2);g.lineTo(x0+96,y1+16);g.closePath();g.fill();
+  g.fillStyle="#3a3046";chRR(g,x0-60,y1+4,56,12,3);g.fill();
+  for(const [x,c] of [[x0-48,"#2a2a32"],[x0-26,"#5a2a22"]]){g.fillStyle=c;chRR(g,x,y1-24,14,30,4);g.fill();chRR(g,x-4,y1,22,8,3);g.fill();g.fillStyle="#e8efff";chE(g,x+7,y1-24,8,3)}
+  // crochets : la veste rouge, un bonnet à pompon
+  g.fillStyle="#1a1612";for(const x of [854,874])chE(g,x,150,3,3);
+  g.fillStyle="#b8322a";g.beginPath();g.moveTo(846,150);g.lineTo(862,150);g.lineTo(870,236);g.lineTo(838,236);g.closePath();g.fill();g.fillStyle="#8a2620";g.fillRect(852,150,4,86);g.fillStyle="#e8e0d0";g.fillRect(838,226,32,6);
+  g.fillStyle="#2f6fb0";g.beginPath();g.arc(874,166,11,Math.PI,6.2832);g.fill();g.fillRect(863,164,22,8);g.fillStyle="#f2ede4";chE(g,874,152,5,5);g.fillStyle="rgba(255,255,255,.3)";for(let k=0;k<3;k++)g.fillRect(865+k*7,166,3,6)}
+// --- le sol : larges planches de sapin, tapis de laine à motifs, reflets du feu
+function chFloor(g){const y0=CHT.FL,r=srand(7304);
+  g.fillStyle=lin(g,0,y0,0,H+20,[[0,"#5a3820"],[0.4,"#6e4626"],[1,"#4a2e18"]]);g.fillRect(-20,y0,W+40,H-y0+20);
+  let y=y0,hgt=9;while(y<H+20){g.fillStyle="rgba(30,16,8,.55)";g.fillRect(-20,y,W+40,1.4);g.fillStyle="rgba(255,200,140,.06)";g.fillRect(-20,y+1.4,W+40,1.2);
+    let x=-20+r()*120;while(x<W+20){g.fillStyle="rgba(30,16,8,.45)";g.fillRect(x,y,1.4,hgt);x+=160+r()*180}
+    g.strokeStyle="rgba(60,30,14,.18)";g.lineWidth=0.8;g.beginPath();for(let k=0;k<3;k++){const yy=y+2+r()*(hgt-4),xx=r()*W;g.moveTo(xx,yy);g.lineTo(xx+80+r()*140,yy+(r()-0.5)*1.5)}g.stroke();
+    y+=hgt;hgt*=1.16}
+  // le tapis (en perspective) : laine rouge sombre, bordure crème à losanges
+  const TL=[250,424],TR=[714,424],BR=[790,560],BL=[170,560];g.fillStyle="#6a1c20";g.beginPath();g.moveTo(...TL);g.lineTo(...TR);g.lineTo(...BR);g.lineTo(...BL);g.closePath();g.fill();
+  g.strokeStyle="#e8d8b8";g.lineWidth=3;g.beginPath();g.moveTo(262,430);g.lineTo(702,430);g.lineTo(770,552);g.lineTo(190,552);g.closePath();g.stroke();
+  g.fillStyle="#e8d8b8";for(let k=0;k<22;k++){const x=274+k*20,yy=437;g.beginPath();g.moveTo(x,yy-4);g.lineTo(x+5,yy);g.lineTo(x,yy+4);g.lineTo(x-5,yy);g.closePath();g.fill()}
+  g.strokeStyle="rgba(232,216,184,.4)";g.lineWidth=2;for(const [a,b] of [[[300,446],[664,446]],[[230,520],[734,520]]]){g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke()}
+  g.fillStyle="rgba(232,216,184,.28)";for(let k=0;k<7;k++){const x=300+k*62,yy=482;g.beginPath();g.moveTo(x,yy-14);g.lineTo(x+16,yy);g.lineTo(x,yy+14);g.lineTo(x-16,yy);g.closePath();g.fill()}
+  g.fillStyle="rgba(0,0,0,.25)";g.beginPath();g.moveTo(...BL);g.lineTo(...BR);g.lineTo(BR[0]+8,BR[1]+4);g.lineTo(BL[0]-8,BL[1]+4);g.closePath();g.fill();
+  // une flaque de neige fondue près de la porte
+  g.fillStyle="rgba(170,190,220,.25)";chE(g,860,430,46,6);g.fillStyle="rgba(255,255,255,.18)";chE(g,850,428,18,2)}
+// --- les lumières posées : le feu réchauffe la pièce, la fenêtre la refroidit, les bougies font des petites taches chaudes
+function chLights(g){
+  g.save();g.globalCompositeOperation="lighter";
+  g.fillStyle=rad(g,CHT.FX,370,10,460,[[0,"rgba(255,150,70,.34)"],[0.45,"rgba(220,110,50,.12)"],[1,"rgba(180,80,40,0)"]]);g.fillRect(-20,-20,W+40,H+40);
+  g.fillStyle=rad(g,CHT.FX,CHT.FL+40,10,260,[[0,"rgba(255,170,90,.32)"],[1,"rgba(255,170,90,0)"]]);g.fillRect(CHT.FX-300,CHT.FL-20,600,200);
+  for(const [x,y,rr] of [[412,194,60],[566,194,60],[CHT.TX0+92,CHT.TY-46,70],[CHT.TX1-60,CHT.TY-46,70],[284,CHT.FL-30,70]]){g.fillStyle=rad(g,x,y,2,rr,[[0,"rgba(255,200,120,.26)"],[1,"rgba(255,200,120,0)"]]);g.fillRect(x-rr,y-rr,rr*2,rr*2)}
+  g.fillStyle=rad(g,(CHT.WX0+CHT.WX1)/2,CHT.FL+30,10,220,[[0,"rgba(110,150,230,.16)"],[1,"rgba(110,150,230,0)"]]);g.fillRect(-20,CHT.FL-40,420,220);
+  g.restore();
+  // les coins s'assombrissent (pas d'électricité)
+  g.fillStyle=rad(g,W/2,300,260,720,[[0,"rgba(10,6,4,0)"],[1,"rgba(10,6,4,.5)"]]);g.fillRect(-20,-20,W+40,H+40)}
+// --- le lustre en fer forgé (sa chaîne part de la poutre)
+function chLamp(g){const x=700,y=104;g.strokeStyle="#1a1410";g.lineWidth=2;g.beginPath();for(let k=0;k<8;k++){const yy=38+k*8;g.moveTo(x-2,yy);g.lineTo(x+2,yy+6)}g.stroke();
+  g.strokeStyle="#1a1410";g.lineWidth=3.5;g.beginPath();g.ellipse(x,y,56,9,0,0,6.2832);g.stroke();g.lineWidth=2;g.beginPath();for(const dx of [-50,-17,17,50]){g.moveTo(x,y-26);g.lineTo(x+dx,y)}g.stroke();
+  for(const dx of [-50,-17,17,50]){g.fillStyle="#d8c8a8";g.beginPath();g.moveTo(x+dx-9,y-2);g.lineTo(x+dx+9,y-2);g.lineTo(x+dx+12,y+14);g.lineTo(x+dx-12,y+14);g.closePath();g.fill();g.fillStyle="rgba(0,0,0,.25)";g.fillRect(x+dx-12,y+12,24,2)}}
+function buildChalet(g){chWalls(g);chFloor(g);chOutside(g);chSkis(g);chFireplace(g);chClock(g);chBench(g);chTable(g);chDoor(g);chLamp(g);chLights(g);
+  try{const K=g.getTransform().a,c=document.createElement("canvas");c.width=Math.round(W*K);c.height=Math.round(320*K);const l=c.getContext("2d");l.scale(K,K);l.translate(0,-60);chWinFrame(l);CH_WIN=c}catch(e){CH_WIN=null;chWinFrame(g)}}
+// --- une flamme (bougie, lanterne) qui vacille
+function chFlame(g,x,y,s,f,ph){const w=Math.sin(f*0.31+ph)*0.8+Math.sin(f*0.73+ph*2)*0.5,hh=(9+Math.sin(f*0.47+ph)*1.4)*s;
+  g.fillStyle=`rgba(255,190,90,${0.18+0.05*Math.sin(f*0.4+ph)})`;chE(g,x,y-hh*0.4,11*s,13*s);
+  g.fillStyle="#ffcf6a";g.beginPath();g.moveTo(x-3.4*s,y);g.quadraticCurveTo(x-3.8*s,y-hh*0.55,x+w,y-hh);g.quadraticCurveTo(x+3.8*s,y-hh*0.55,x+3.4*s,y);g.closePath();g.fill();
+  g.fillStyle="#fff6d8";g.beginPath();g.moveTo(x-1.4*s,y);g.quadraticCurveTo(x-1.6*s,y-hh*0.4,x+w*0.5,y-hh*0.6);g.quadraticCurveTo(x+1.6*s,y-hh*0.4,x+1.4*s,y);g.closePath();g.fill()}
+function dynChalet(g,f){
+  // 1. la tempête derrière la vitre (rafales), puis le calque de la fenêtre
+  const X0=CHT.WX0,X1=CHT.WX1,Y0=CHT.WY0,Y1=CHT.WY1,gust=0.55+0.45*Math.sin(f*0.013)*Math.sin(f*0.0071+1);
+  g.save();g.beginPath();g.rect(X0,Y0,X1-X0,Y1-Y0);g.clip();
+  g.fillStyle=`rgba(200,216,245,${0.02+0.05*gust})`;g.fillRect(X0,Y0,X1-X0,Y1-Y0);
+  g.strokeStyle=`rgba(226,236,255,${0.32+0.28*gust})`;g.lineWidth=1.3;g.beginPath();
+  const n=40+(gust*40|0);for(let i=0;i<n;i++){const sp=3.2+(i%5)*0.7,x=X0+((i*71+f*sp*2.2)%(X1-X0+80))-40,y=Y0+((i*53+f*sp)%(Y1-Y0+20))-10,L=6+gust*10;g.moveTo(x,y);g.lineTo(x+L,y+L*0.42)}g.stroke();
+  g.fillStyle="rgba(240,246,255,.85)";for(let i=0;i<26;i++){const x=X0+((i*97+f*(2.6+(i%3)))%(X1-X0+40))-20,y=Y0+((i*61+f*(1.3+(i%4)*0.3))%(Y1-Y0));chE(g,x,y,1.4,1.4)}
+  // la lumière de l'autre chalet clignote dans les rafales
+  if(gust>0.75){g.fillStyle=`rgba(20,30,50,${(gust-0.75)*1.6})`;g.fillRect(X0+130,Y0+128,40,30)}
+  g.restore();
+  if(CH_WIN)g.drawImage(CH_WIN,0,60,W,320);
+  // 2. le feu : les flammes, les braises, la lueur qui danse sur toute la pièce
+  const fx=CHT.FX,fy=CHT.FL-30;
+  for(let i=0;i<7;i++){const ph=i*1.7,bx=fx-42+i*14,h=34+18*Math.sin(f*0.21+ph)+10*Math.sin(f*0.53+ph*1.3),w=10+3*Math.sin(f*0.3+ph);
+    g.fillStyle=i%2?"rgba(255,120,40,.85)":"rgba(255,160,60,.9)";g.beginPath();g.moveTo(bx-w,fy);g.quadraticCurveTo(bx-w*0.6,fy-h*0.6,bx+Math.sin(f*0.4+ph)*4,fy-h);g.quadraticCurveTo(bx+w*0.7,fy-h*0.55,bx+w,fy);g.closePath();g.fill()}
+  for(let i=0;i<5;i++){const ph=i*2.3,bx=fx-28+i*14,h=20+9*Math.sin(f*0.27+ph);g.fillStyle="rgba(255,226,120,.95)";g.beginPath();g.moveTo(bx-6,fy);g.quadraticCurveTo(bx-4,fy-h*0.6,bx+Math.sin(f*0.5+ph)*2,fy-h);g.quadraticCurveTo(bx+5,fy-h*0.5,bx+6,fy);g.closePath();g.fill()}
+  g.fillStyle="#ff8a2a";g.fillRect(fx-44,fy+4,88,5);g.fillStyle=`rgba(255,200,90,${0.6+0.3*Math.sin(f*0.2)})`;for(let k=0;k<6;k++)chE(g,fx-38+k*15,fy+9,3,1.6);
+  for(let i=0;i<8;i++){const u=((f*0.9+i*37)%120)/120,x=fx-30+((i*23)%60)+Math.sin(u*8+i)*6,y=fy-10-u*120;if(y>270){g.fillStyle=`rgba(255,${170+((i*13)%60)},80,${1-u})`;g.fillRect(x,y,2,2)}}
+  {const fl=0.06+0.035*Math.sin(f*0.23)+0.02*Math.sin(f*0.61);g.save();g.globalCompositeOperation="lighter";g.fillStyle=rad(g,fx,360,10,380,[[0,`rgba(255,140,60,${fl})`],[1,"rgba(255,140,60,0)"]]);g.fillRect(fx-400,0,800,H);g.restore()}
+  // 3. les bougies (manteau, table) et la lanterne
+  chFlame(g,412,196,1,f,0);chFlame(g,566,196,1,f,1.3);chFlame(g,CHT.TX0+92,CHT.TY-44,1,f,2.1);chFlame(g,CHT.TX1-60,CHT.TY-44,1,f,0.7);chFlame(g,284,CHT.FL-16,0.9,f,1.9);
+  // 4. le balancier de l'horloge ; le coucou sort de temps en temps
+  {const x=CHT.FX,y=168,a=Math.sin(f*0.105)*0.32;g.save();g.translate(x,y);g.rotate(a);g.strokeStyle="#c9a24a";g.lineWidth=1.6;g.beginPath();g.moveTo(0,0);g.lineTo(0,34);g.stroke();g.fillStyle="#c9a24a";chE(g,0,38,6,6);g.fillStyle="#8a6a20";chE(g,0,38,3,3);g.restore();
+    const c=f%1500;if(c<70){const k=Math.min(1,c/8,(70-c)/8);g.fillStyle="#2a1608";g.fillRect(x-7,108,14,12);g.save();g.translate(x,114);g.scale(k,k);g.fillStyle="#e8d8b8";chE(g,0,0,7,5);g.fillStyle="#d8442f";g.beginPath();g.moveTo(5,-1);g.lineTo(11,1);g.lineTo(5,2);g.closePath();g.fill();g.fillStyle="#1a1410";chE(g,2,-2,1.2,1.2);g.restore()}}
+  // 5. le gros chien endormi devant le feu (il respire, l'oreille bouge, la queue aussi)
+  {const x=626,y=CHT.FL+8,br=Math.sin(f*0.05),ear=(f%600<14)?Math.sin(f*0.9)*0.3:0,tl=Math.sin(f*0.03)*0.25;g.save();
+    g.fillStyle="rgba(0,0,0,.3)";chE(g,x,y+4,60,7);
+    g.fillStyle="#f2ede4";g.beginPath();g.ellipse(x,y-14-br,48,17+br*1.2,0,0,6.2832);g.fill();
+    g.fillStyle="#a8582a";g.beginPath();g.ellipse(x+10,y-20-br,34,12+br,0.05,Math.PI*1.05,Math.PI*2.02);g.fill();chE(g,x+30,y-14-br,14,11);
+    g.strokeStyle="#a8582a";g.lineWidth=9;g.lineCap="round";g.beginPath();g.moveTo(x+46,y-8);g.quadraticCurveTo(x+66,y-4+tl*10,x+62,y+4+tl*8);g.stroke();
+    g.fillStyle="#f2ede4";chE(g,x-36,y-4,16,6);chE(g,x-20,y-2,14,5);
+    g.fillStyle="#a8582a";chE(g,x-44,y-16,17,14);g.fillStyle="#f2ede4";chE(g,x-52,y-10,10,7);chE(g,x-44,y-26,6,4);g.fillStyle="#2a1a12";chE(g,x-60,y-12,3.4,2.6);
+    g.save();g.translate(x-36,y-20);g.rotate(0.3+ear);g.fillStyle="#7a3a1a";chE(g,0,8,7,12);g.restore();
+    g.strokeStyle="rgba(40,20,10,.7)";g.lineWidth=1.2;g.beginPath();g.moveTo(x-50,y-18);g.quadraticCurveTo(x-47,y-16,x-44,y-18);g.stroke();
+    g.restore()}
+  // 6. la neige qui passe sous la porte, par bouffées
+  {const c=f%260;if(c<80){for(let i=0;i<10;i++){const u=(c+i*6)/80;if(u>1)continue;g.fillStyle=`rgba(236,244,255,${0.7*(1-u)})`;chE(g,CHT.DX0-u*90-i*4,CHT.FL+6-Math.sin(u*3+i)*4,1.6,1.6)}}}
+  // 7. le courant est revenu : le lustre s'allume et la pièce se réchauffe
+  if(CHL_ON){g.save();g.globalCompositeOperation="lighter";g.fillStyle="rgba(255,210,150,.05)";g.fillRect(-20,-20,W+40,H+40);
+    g.fillStyle=rad(g,700,150,10,380,[[0,"rgba(255,220,160,.24)"],[1,"rgba(255,220,160,0)"]]);g.fillRect(340,-20,720,520);
+    for(const dx of [-50,-17,17,50]){g.fillStyle="rgba(255,240,200,.9)";chE(g,700+dx,110,10,6)}g.restore()}}
 const ARENAS=[
   {id:"prom",name:"La Promenade",build:g=>{buildPromenade(g);xProm(g)},dyn:(g,f)=>{drawBGDynamic(g,f);dProm(g,f)},grade:"rgba(255,140,90,.14)"},
   {id:"vn",name:"Vieux-Nice la nuit",build:g=>{buildVieuxNice(g);xVN(g)},dyn:(g,f)=>{dynVieuxNice(g,f);dVN(g,f)},fg:fgVN,grade:"rgba(70,80,190,.30)"},
@@ -6432,7 +6692,8 @@ const ARENAS=[
   {id:"comice",name:"Le comice agricole",build:buildComice,dyn:dynComice,grade:"rgba(255,214,150,.08)"},
   {id:"salon",name:"Le salon geek",build:buildSalon,dyn:dynSalon,grade:"rgba(255,226,200,.06)"},
   {id:"city",name:"Le city stade",build:buildCity,dyn:dynCity,grade:"rgba(200,220,255,.06)"},
-  {id:"cafe",name:"Le café du Commerce",build:buildCafe,dyn:dynCafe,grade:"rgba(255,224,180,.06)"}
+  {id:"cafe",name:"Le café du Commerce",build:buildCafe,dyn:dynCafe,grade:"rgba(255,224,180,.06)"},
+  {id:"chalet",name:"Le chalet",build:buildChalet,dyn:dynChalet,grade:"rgba(255,170,100,.1)"}
 ];
 /* ================= Décors : compléments V5.1 (dessinés par-dessus le décor de base, dans les zones libres) ================= */
 // La piaule du gamer : néon au-dessus de l'écran, étagère garnie au-dessus du lit, petite affiche, enceintes, multiprise
@@ -7286,6 +7547,7 @@ function drawProp(g,kind,p,ang,h,opts){
   if(CO_PROPS[kind]){coPropX(g,kind,p,ang,h,opts);return}
   const frame=G?G.frame:TICK;
   if(kind==="belt"){stBelt(g,p[0],p[1]-2*h,0.4*h,0);return}
+  if(kind==="choco"||kind==="gold"||kind==="trophy"||kind==="cheese"){stHeld(g,kind,p,h);return}
   if(kind==="grenade"){drawGrenade(g,p[0],p[1]-6*h,0,1.1*h);return}
   if(kind==="cart"){drawCart(g,p[0],p[1]-6*h,-0.3,1.1*h);return}
   if(kind==="jbox"){drawJBox(g,p[0],p[1]-8*h,-0.25,0.95*h,0);return}
@@ -8506,7 +8768,7 @@ const ST1=[
   tease:"Des poils de doudou chez Semi, d'après Johan. Les doudous, c'est à la crèche.",
   intro:[["in","oni",650,-1],["card","Chapitre 2","La crèche"],...KJ,
    ["pose","oni","talk"],["say","oni","Chut ! C'est l'heure de la sieste."],["pose","oni","stand"],["say","kirby","On cherche une ceinture dorée."],
-   ["say","oni","Ici, tout ce qui brille finit à la bouche."],["pose","johan","point",{point:true}],["say","johan","Tu vois ! Les petits l'ont mangée !"],["pose","johan","stand"],
+   ["say","oni","Ici, tout ce qui brille se mange."],["pose","johan","point",{point:true}],["say","johan","Tu vois ! Les petits l'ont mangée !"],["pose","johan","stand"],
    ["mark","oni","colere"],["pose","oni","cross"],["say","oni","Tu accuses mes petits ?"],["say","oni","Dehors. Avant qu'ils se réveillent."],
    ["rule","Gagne avant la fin de la sieste : 45 secondes"]],
   outro:[["in","oni",650,-1],["in","kirby",330,1],["in","johan",220,1],
@@ -8531,7 +8793,7 @@ const ST1=[
   outro:[["in","leo",650,-1,"hurt"],["in","kirby",330,1],["in","johan",220,1],
    ["say","leo","Ok, ok… j'ai rien pris."],["mark","kirby","colere"],["say","kirby","Et ton topic, alors ?"],["say","leo","Il est culte, je te dis."],
    ["in","zoul",1090,-1],["walk","zoul",810],["pose","zoul","palmUp",{palm:true}],["say","zoul","Chut. La paume a parlé."],["pose","zoul","stand"],
-   ["pose","leo","stand"],["say","leo","Bon… Guss a posté une vidéo."],["say","leo","Un fantôme qui court avec un truc doré."],["mark","johan","…"],["say","kirby","L'hôpital abandonné. On y va."],...KJ_OUT]},
+   ["pose","leo","stand"],["say","leo","Bon… Guss a posté une vidéo."],["say","leo","Un fantôme avec un truc doré."],["mark","johan","…"],["say","kirby","L'hôpital abandonné. On y va."],...KJ_OUT]},
  {n:"L'hôpital",map:"urbex",hero:"kirby",opp:"guss",opp2:"rob",rule:{k:"suite",hud:"Deux combats à la suite : ta vie ne remonte pas",tag:"Combat 1 sur 2",tag2:"Combat 2 sur 2 · ta vie ne remonte pas"},
   tease:"Guss a filmé un « fantôme » qui court avec un truc doré.",
   intro:[["in","guss",610,-1,"film",{prop:"camcorder"}],["in","rob",770,-1],["card","Chapitre 5","L'hôpital abandonné"],...KJ,
@@ -8552,7 +8814,7 @@ const ST1=[
    ["pose","johan","talk"],["say","johan","Il est fou. On s'en va."],["pose","johan","stand"],["pose","kev1","point",{point:true}],["say","kev1","Toi, t'as l'air bien nerveux."],
    ["mark","johan","!"],["pose","kev1","stand"],["rule","Tiens 40 secondes : Kev1 ne lâche rien"]],
   outro:[["in","kev1",650,-1],["in","kirby",330,1],["in","johan",220,1],
-   ["say","kev1","Mon savoir a ses limites."],["pose","kev1","talk"],["say","kev1","Mais le raton dort sur les chaises bleues."],["pose","kev1","stand"],["pose","kirby","think"],["say","kirby","Les chaises bleues… La Promenade !"],
+   ["say","kev1","Mon savoir a ses limites."],["pose","kev1","talk"],["say","kev1","Le raton dort sur les chaises bleues."],["pose","kev1","stand"],["pose","kirby","think"],["say","kirby","Les chaises bleues… La Promenade !"],
    ["pose","kirby","stand"],["say","kev1","Je dis ça, je dis rien."],...KJ_OUT]},
  {n:"La Promenade",map:"prom",hero:"kirby",opp:"crouzet",diff:2,rule:{k:"normal",hud:"Crouzet est en mode zinzin : il attaque sans arrêt",tag:"Crouzet en mode zinzin"},
   tease:"Le raton dort sur les chaises bleues, d'après Kev1. Direction la Prom.",
@@ -8586,16 +8848,730 @@ const ST1=[
    ["rule","Boss : Johan est plus résistant"]],
   outro:[["prop","vitrine",820],["in","johan",640,-1,"hurt"],["in","kirby",330,1],
    ["say","johan","D'accord, d'accord…"],["say","johan","Mais je garde le blister."],["unprop","vitrine"],["prop","vitrineVide",820],["pose","kirby","present",{win:true,prop:"belt"}],["mark","kirby","!"],["sfx","cheer"],["say","kirby","Ma ceinture est de retour !"],
+   ["pose","kirby","present",{prop:"belt"}],["say","kirby","Pourquoi, Johan ?"],["mark","johan","…"],["say","johan","T'es parti à Lyon, frérot."],["say","johan","Elle, au moins, elle restait."],["wait",50],
+   ["pose","kirby","think"],["say","kirby","Je descends tous les mois."],["say","kirby","Et on s'appelle tous les jours."],["say","johan","Je sais. C'est pas pareil."],
+   ["pose","kirby","talk"],["say","kirby","Garde-la quand je suis à Lyon."],["pose","kirby","present",{prop:"belt"}],["mark","johan","!"],["say","johan","…Sous blister ?"],["say","kirby","Sans blister."],["say","johan","Marché conclu, frérot."],
    ["in","stm",1090,-1],["walk","stm",830],["say","stm","GG. Pense à t'abonner."],["pose","kirby","present",{prop:"belt"}],["mark","kirby","?"],["say","kirby","Tu filmais, toi ?"],
    ["say","stm","Depuis le chapitre 1, khey."],["card","Fin","La Ceinture a disparu"]]}
+];
+/* ================= MODE HISTOIRE (V6.9) : de quoi mettre en scène les histoires 2 à 5 =================
+   Étapes en plus : « tel » (une voix au téléphone, hors de l'image : Simpooky), « set » (un réglage du décor : la lumière du chalet),
+   « flick » (l'image se coupe deux ou trois fois, très vite : jamais de flash blanc).
+   Accessoires posés dans le décor : la Mégane grise de Flo (et son PV sous l'essuie-glace), le banc public, Baudruche et Erreur.exe
+   (les deux monstres inventés du lore de Robtec), le podium, le groupe électrogène, le bunker de couvertures et d'alu de Kev1, la tomme.
+   Marques : « bug » (une petite fenêtre d'erreur qui clignote au-dessus de la tête), « coeur ». Vidéos de Guss : « lore » (3 h 33,
+   Erreur.exe apparaît derrière eux) et « fant » (le « fantôme » du chalet, une couverture qui porte une tomme… et un chapeau qui brille).
+   Objets tenus : médaille en chocolat, médaille d'or, trophée des Olympiades, fromage. Un perso peut être couché (sur le banc) ou
+   surélevé (sur le podium). Tout est dessiné à la main ; aucune marque, aucun logo. */
+let CHL_ON=0;
+function stSet(k,v){if(k==="chl")CHL_ON=v?1:0}
+function stRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.lineTo(x+w-r,y);g.quadraticCurveTo(x+w,y,x+w,y+r);g.lineTo(x+w,y+h-r);g.quadraticCurveTo(x+w,y+h,x+w-r,y+h);g.lineTo(x+r,y+h);g.quadraticCurveTo(x,y+h,x,y+h-r);g.lineTo(x,y+r);g.quadraticCurveTo(x,y,x+r,y);g.closePath()}
+function stE(g,x,y,a,b){g.beginPath();g.ellipse(x,y,a,b,0,0,6.2832);g.fill()}
+/* --- la voix au téléphone : une bulle en haut à droite, avec le combiné et le nom de celui qui appelle --- */
+function scTel(g,b){const fs=26;g.save();g.font=`800 ${fs}px ${FU}`;
+  let lines=[b.txt];if(g.measureText(b.txt).width>520){const w=b.txt.split(" ");let best=1,bd=1e9;for(let i=1;i<w.length;i++){const d=Math.abs(g.measureText(w.slice(0,i).join(" ")).width-g.measureText(w.slice(i).join(" ")).width);if(d<bd){bd=d;best=i}}lines=[w.slice(0,best).join(" "),w.slice(best).join(" ")]}
+  const tw=Math.max(...lines.map(l=>g.measureText(l).width))+96,bh=fs*lines.length+24+(lines.length-1)*4,bx=W-24-tw,by=46,k=Math.min(1,b.t/6);
+  g.globalAlpha=k;g.translate(bx+tw/2,by+bh/2);g.scale(0.94+0.06*k,0.94+0.06*k);g.translate(-bx-tw/2,-by-bh/2);
+  g.fillStyle="rgba(0,0,0,.35)";stRR(g,bx+4,by+5,tw,bh,16);g.fill();
+  g.fillStyle="#fbfbf6";g.strokeStyle="#0c0c10";g.lineWidth=3;stRR(g,bx,by,tw,bh,16);g.fill();g.stroke();
+  // le combiné dans une pastille, avec les petites ondes qui battent
+  const cx=bx+34,cy=by+bh/2;g.fillStyle="#2f8f5b";stE(g,cx,cy,20,20);g.strokeStyle="#0c0c10";g.lineWidth=2.5;g.beginPath();g.arc(cx,cy,20,0,6.2832);g.stroke();
+  g.save();g.translate(cx,cy);g.rotate(-0.6);g.fillStyle="#fbfbf6";stRR(g,-4,-11,8,22,3);g.fill();stRR(g,-7,-13,14,7,3);g.fill();stRR(g,-7,6,14,7,3);g.fill();g.restore();
+  const pu=(b.t%40)/40;g.strokeStyle=`rgba(47,143,91,${1-pu})`;g.lineWidth=2;g.beginPath();g.arc(cx,cy,22+pu*10,-0.9,0.9);g.stroke();
+  g.fillStyle="#0c0c10";g.textAlign="left";g.textBaseline="middle";lines.forEach((l,i)=>g.fillText(l,bx+66,by+bh/2+1+(i-(lines.length-1)/2)*(fs+4)));
+  const nm=(String(b.who||"")+" · au téléphone").toUpperCase();g.font=`800 13px ${FU}`;const nw=g.measureText(nm).width+16,nx=bx+12,ny=by-10;
+  g.fillStyle="#2f8f5b";g.beginPath();g.moveTo(nx+4,ny-9);g.lineTo(nx+nw+4,ny-9);g.lineTo(nx+nw-4,ny+9);g.lineTo(nx-4,ny+9);g.closePath();g.fill();
+  g.fillStyle="#f2ede4";g.fillText(nm,nx+8,ny+1);g.restore()}
+/* --- coupure d'image (la lumière qui saute) : courte, sombre, jamais blanche --- */
+function scFlick(g,k){const t=k.t;if(t<k.n-4&&(t%9<3)){g.fillStyle="rgba(3,3,8,.78)";g.fillRect(0,0,W,H)}}
+/* --- marques en plus --- */
+function scMarkBug(g){const f=SC.f,j=(f%46<5)?((f*7)%5)-2:0;g.save();g.translate(j,0);
+  for(const [ox,c] of [[-3,"rgba(124,242,224,.65)"],[3,"rgba(255,61,150,.65)"]]){g.fillStyle=c;g.fillRect(-32+ox,-22,64,44)}
+  g.fillStyle="#141a36";g.fillRect(-32,-22,64,44);g.fillStyle="#3b6cff";g.fillRect(-32,-22,64,11);g.strokeStyle="#e9f6ff";g.lineWidth=2;g.strokeRect(-32,-22,64,44);
+  g.fillStyle="#fff";g.font=`800 9px ${FU}`;g.textAlign="left";g.textBaseline="middle";g.fillText("ERREUR",-28,-16.2);
+  g.strokeStyle="#fff";g.lineWidth=1.6;g.beginPath();g.moveTo(22,-20);g.lineTo(28,-13);g.moveTo(28,-20);g.lineTo(22,-13);g.stroke();
+  g.fillStyle="#ffcf33";g.beginPath();g.moveTo(-24,15);g.lineTo(-15,-4);g.lineTo(-6,15);g.closePath();g.fill();g.fillStyle="#141a36";g.fillRect(-16,1,2.4,8);g.fillRect(-16,11,2.4,2.4);
+  g.fillStyle="rgba(233,246,255,.75)";g.fillRect(0,0,22,2.4);g.fillRect(0,6,16,2.4);g.fillStyle="#cfd8ff";g.fillRect(4,12,22,6);g.fillStyle="#141a36";g.font=`800 6px ${FU}`;g.fillText("OK",11,15.2);
+  g.restore()}
+function scMarkHeart(g,t){const b=1+0.14*Math.max(0,Math.sin(t*0.25));g.scale(b,b);g.lineJoin="round";
+  const P=()=>{g.beginPath();g.moveTo(0,16);g.bezierCurveTo(-30,-4,-15,-27,0,-11);g.bezierCurveTo(15,-27,30,-4,0,16);g.closePath()};
+  P();g.lineWidth=8;g.strokeStyle="#0c0c10";g.stroke();g.fillStyle="#ff3b5c";g.fill();g.fillStyle="rgba(255,255,255,.6)";g.beginPath();g.ellipse(-9,-8,5,3,-0.6,0,6.2832);g.fill()}
+/* --- le chapeau en papier alu de Kev1, posé par-dessus ses cheveux (repère de la tête suivie, comme le bonnet d'Alain) --- */
+function stFoil(g){if(!LASTHEAD)return;const R=LASTHEAD.R;g.save();g.setTransform(LASTHEAD.m);g.rotate(-0.12);g.lineJoin="round";
+  const P=()=>{g.beginPath();g.moveTo(-R*1.12,-R*0.98);g.lineTo(-R*0.62,-R*1.5);g.lineTo(-R*0.3,-R*1.42);g.lineTo(R*0.12,-R*2.42);g.lineTo(R*0.42,-R*1.6);g.lineTo(R*0.78,-R*1.66);g.lineTo(R*1.14,-R*0.96);g.quadraticCurveTo(0,-R*1.24,-R*1.12,-R*0.98);g.closePath()};
+  P();g.lineWidth=R*0.16;g.strokeStyle="#14161a";g.stroke();
+  g.fillStyle=lin(g,-R,0,R,0,[[0,"#8d96a2"],[0.38,"#eef2f6"],[0.55,"#b7c0ca"],[0.8,"#f6f8fb"],[1,"#8a929c"]]);P();g.fill();
+  g.strokeStyle="rgba(70,78,90,.55)";g.lineWidth=R*0.045;g.beginPath();for(const [a,b,c,d] of [[-0.7,-1.1,-0.2,-1.9],[-0.1,-1.15,0.3,-1.9],[0.5,-1.1,0.2,-1.5],[-0.9,-1.05,-0.45,-1.35]]){g.moveTo(R*a,R*b);g.lineTo(R*c,R*d)}g.stroke();
+  g.fillStyle="rgba(255,255,255,.85)";g.beginPath();g.moveTo(-R*0.2,-R*1.3);g.lineTo(R*0.05,-R*2.05);g.lineTo(R*0.0,-R*1.32);g.closePath();g.fill();
+  g.fillStyle="#c9d0d8";g.beginPath();g.moveTo(-R*1.16,-R*0.92);g.quadraticCurveTo(0,-R*1.22,R*1.18,-R*0.9);g.lineTo(R*1.1,-R*0.78);g.quadraticCurveTo(0,-R*1.06,-R*1.08,-R*0.8);g.closePath();g.fill();
+  g.strokeStyle="#14161a";g.lineWidth=R*0.08;g.stroke();g.restore()}
+/* --- objets tenus (dans la main avant) --- */
+function stHeld(g,kind,p,h){const x=p[0],y=p[1];g.save();g.translate(x,y);if(g.getTransform().a<0)g.scale(-1,1);g.scale(h,h);g.lineJoin="round";
+  if(kind==="choco"||kind==="gold"){ // médaille au bout de son ruban (le chocolat a son papier doré à moitié ouvert)
+    g.strokeStyle=kind==="gold"?"#2f6fd0":"#c8102e";g.lineWidth=4;g.beginPath();g.moveTo(-4,-2);g.lineTo(-2,14);g.moveTo(4,-2);g.lineTo(2,14);g.stroke();
+    const cy=24;if(kind==="gold"){g.fillStyle=lin(g,0,cy-12,0,cy+12,[[0,"#fff1b0"],[0.5,"#f2c440"],[1,"#a8741a"]]);stE(g,0,cy,12,12);g.strokeStyle="#6a4a10";g.lineWidth=1.6;g.beginPath();g.arc(0,cy,12,0,6.2832);g.stroke();
+      g.strokeStyle="#9a6a18";g.beginPath();g.arc(0,cy,8,0,6.2832);g.stroke();g.fillStyle="#fff6cf";g.font=`11px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.fillText("1",0,cy+1);
+      g.fillStyle="rgba(255,255,255,.7)";stE(g,-4,cy-6,3,1.6)}
+    else{g.fillStyle="#5a3218";stE(g,0,cy,12,12);g.fillStyle="#7a4626";stE(g,-1,cy-1,10,10);g.fillStyle="#d9b25c";g.beginPath();g.moveTo(-12,cy);g.arc(0,cy,12,Math.PI*0.75,Math.PI*1.9);g.lineTo(2,cy-2);g.closePath();g.fill();
+      g.strokeStyle="#8a6a20";g.lineWidth=1;g.stroke();g.fillStyle="rgba(255,245,200,.6)";stE(g,-5,cy-7,3,1.6);g.fillStyle="#4a2812";g.beginPath();g.arc(5,cy+4,3,0,6.2832);g.fill()}}
+  else if(kind==="trophy"){ // le trophée des Olympiades (forme inventée : une coupe à deux anses sur un socle en bois)
+    g.fillStyle="#4a2c1c";g.fillRect(-14,8,28,10);g.fillStyle="#6a4028";g.fillRect(-11,2,22,7);g.fillStyle="#d9b25c";g.fillRect(-8,10,16,4);
+    const gold=lin(g,-16,0,16,0,[[0,"#a8741a"],[0.35,"#fff1b0"],[0.6,"#f2c440"],[1,"#8a5c12"]]);
+    g.fillStyle=gold;g.fillRect(-3,-12,6,14);g.beginPath();g.moveTo(-16,-40);g.lineTo(16,-40);g.quadraticCurveTo(15,-14,0,-12);g.quadraticCurveTo(-15,-14,-16,-40);g.closePath();g.fill();
+    g.strokeStyle="#6a4a10";g.lineWidth=1.6;g.stroke();g.strokeStyle=gold;g.lineWidth=4;g.beginPath();g.arc(-17,-32,7,1.2,4.6);g.stroke();g.beginPath();g.arc(17,-32,7,-1.45,1.9);g.stroke();
+    g.fillStyle="rgba(255,255,255,.65)";g.fillRect(-11,-37,3,16);g.fillStyle="#fff6cf";g.beginPath();for(let i=0;i<10;i++){const r=i%2?3:7,a=-Math.PI/2+i*Math.PI/5;g.lineTo(Math.cos(a)*r,-27+Math.sin(a)*r)}g.closePath();g.fill()}
+  else if(kind==="cheese"){ // une demi-meule de fromage à raclette (croûte orangée, pâte crème, quelques trous)
+    g.fillStyle="#c9782a";g.beginPath();g.moveTo(-20,6);g.lineTo(20,6);g.quadraticCurveTo(20,-30,0,-30);g.quadraticCurveTo(-20,-30,-20,6);g.closePath();g.fill();
+    g.fillStyle="#f3d98c";g.beginPath();g.moveTo(-17,6);g.lineTo(17,6);g.quadraticCurveTo(17,-26,0,-26);g.quadraticCurveTo(-17,-26,-17,6);g.closePath();g.fill();
+    g.fillStyle="rgba(201,150,60,.55)";for(const [a,b,r] of [[-7,-12,2.6],[5,-4,2],[8,-17,1.6],[-9,0,1.4]])stE(g,a,b,r,r);
+    g.strokeStyle="#6a3a12";g.lineWidth=1.4;g.beginPath();g.moveTo(-20,6);g.lineTo(20,6);g.quadraticCurveTo(20,-30,0,-30);g.quadraticCurveTo(-20,-30,-20,6);g.stroke()}
+  g.restore()}
+/* --- accessoires posés --- */
+function stMegane(g,p){const o=p.o,s=o.s||0.92,dir=o.dir||1;g.save();g.translate(p.x,GROUND+2);g.scale(dir,1);
+  drawMegane(g,0,0,s,{t:SC.f});
+  if(o.pv){g.save();g.scale(s,s);g.translate(62,-92);g.rotate(0.45);g.fillStyle="#fbf7e6";g.fillRect(-9,-6,18,12);g.strokeStyle="rgba(0,0,0,.35)";g.lineWidth=0.8;g.strokeRect(-9,-6,18,12);
+    g.fillStyle="#c8102e";g.fillRect(-9,-6,18,3);g.fillStyle="rgba(40,40,50,.55)";g.fillRect(-6,0,12,1.2);g.fillRect(-6,3,8,1.2);g.restore()}
+  g.restore()}
+function stBanc(g,x){const gy=GROUND,w=236,x0=x-w/2,x1=x+w/2,sy=gy-46;
+  g.fillStyle="rgba(0,0,0,.32)";g.beginPath();g.ellipse(x,gy+3,w*0.56,7,0,0,6.2832);g.fill();
+  g.fillStyle="#141a20";for(const xx of [x0+18,x1-18]){g.fillRect(xx-4,sy-62,8,62)}
+  for(let i=0;i<3;i++){g.fillStyle=i%2?"#2f5a44":"#356650";g.fillRect(x0,sy-58+i*15,w,11);g.fillStyle="rgba(0,0,0,.25)";g.fillRect(x0,sy-58+i*15+9,w,2);g.fillStyle="rgba(255,255,255,.08)";g.fillRect(x0,sy-58+i*15,w,1.5)}
+  g.fillStyle="#356650";g.fillRect(x0-6,sy,w+12,9);g.fillStyle="#2f5a44";g.fillRect(x0-6,sy+9,w+12,7);g.fillStyle="rgba(255,255,255,.12)";g.fillRect(x0-6,sy,w+12,2);
+  g.fillStyle="#141a20";for(const xx of [x0+18,x1-18]){g.beginPath();g.moveTo(xx-11,gy);g.quadraticCurveTo(xx-4,sy+26,xx-6,sy+14);g.lineTo(xx+6,sy+14);g.quadraticCurveTo(xx+4,sy+26,xx+11,gy);g.closePath();g.fill();g.fillRect(xx-15,gy-3,30,4)}}
+function stPodium(g,x){const gy=GROUND;
+  g.fillStyle="rgba(0,0,0,.3)";g.beginPath();g.ellipse(x,gy+4,190,9,0,0,6.2832);g.fill();
+  for(const [dx,hh,n] of [[-116,50,"2"],[116,32,"3"],[0,74,"1"]]){const X=x+dx-58,Y=gy-hh;
+    g.fillStyle=lin(g,0,Y,0,gy,[[0,"#f3f1ea"],[1,"#cfcac0"]]);g.fillRect(X,Y,116,hh);g.fillStyle=n==="1"?"#e8b53a":n==="2"?"#c9ced6":"#b8732e";g.fillRect(X,Y,116,7);
+    g.fillStyle="rgba(255,255,255,.35)";g.fillRect(X,Y+7,116,2);g.strokeStyle="rgba(0,0,0,.25)";g.lineWidth=1.5;g.strokeRect(X,Y,116,hh);
+    g.fillStyle="#3f9a6a";g.font=`${n==="1"?34:26}px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.fillText(n,x+dx,Y+hh/2+5)}}
+function stGroupe(g,x){const gy=GROUND,y0=gy-70;
+  g.fillStyle="rgba(0,0,0,.28)";g.beginPath();g.ellipse(x,gy+3,86,8,0,0,6.2832);g.fill();
+  g.fillStyle="#3a3d44";g.fillRect(x-74,gy-10,148,8);g.fillRect(x-70,gy-4,10,6);g.fillRect(x+60,gy-4,10,6);                     // les patins
+  g.strokeStyle="#2a2c31";g.lineWidth=5;g.strokeRect(x-66,y0,132,58);                                                               // le cadre en tube
+  g.fillStyle="#c0392b";stRR(g,x-56,y0+6,64,40,6);g.fill();g.fillStyle="rgba(255,255,255,.18)";g.fillRect(x-52,y0+9,56,3);           // le réservoir (vide)
+  g.fillStyle="#1e2024";g.fillRect(x-30,y0+2,14,6);g.fillStyle="#5a5e66";stRR(g,x+12,y0+14,46,32,4);g.fill();                         // bouchon, moteur
+  for(let i=0;i<5;i++){g.fillStyle="#3a3d44";g.fillRect(x+16,y0+18+i*6,38,2.5)}g.fillStyle="#2a2c31";stE(g,x+35,y0+52,8,5);           // ailettes
+  g.strokeStyle="#1e2024";g.lineWidth=2;g.beginPath();g.moveTo(x+58,y0+20);g.lineTo(x+70,y0+8);g.lineTo(x+70,y0-6);g.stroke();       // échappement
+  g.fillStyle="#e8c45a";g.fillRect(x-20,y0+48,24,6);g.fillStyle="#1e2024";g.fillRect(x+2,y0+48,6,6);                                  // la prise, le lanceur
+  // de la neige posée dessus et contre les patins
+  g.fillStyle="#f2f7ff";g.beginPath();g.moveTo(x-70,y0-2);g.quadraticCurveTo(x-40,y0-12,x-6,y0-3);g.quadraticCurveTo(x+30,y0-10,x+70,y0-2);g.lineTo(x+70,y0+2);g.lineTo(x-70,y0+2);g.closePath();g.fill();
+  g.beginPath();g.moveTo(x-90,gy+2);g.quadraticCurveTo(x-76,gy-16,x-56,gy-2);g.closePath();g.fill();
+  // le bidon rouge posé à côté
+  g.fillStyle="#b02a20";stRR(g,x-120,gy-38,30,38,4);g.fill();g.fillStyle="#d8442f";g.fillRect(x-116,gy-34,4,30);g.fillStyle="#1e2024";g.fillRect(x-100,gy-46,6,9);
+  g.strokeStyle="#7a1c16";g.lineWidth=3;g.beginPath();g.moveTo(x-116,gy-38);g.lineTo(x-112,gy-46);g.lineTo(x-102,gy-46);g.stroke()}
+function stFort(g,x,f){const gy=GROUND; // le bunker de Kev1 : deux chaises, des couvertures tendues, des plaques d'alu, une pancarte
+  g.fillStyle="rgba(0,0,0,.3)";g.beginPath();g.ellipse(x,gy+4,150,10,0,0,6.2832);g.fill();
+  g.fillStyle="#5a3a24";for(const dx of [-118,112]){g.fillRect(x+dx-3,gy-128,6,128);g.fillRect(x+dx-22,gy-64,28,6);g.fillRect(x+dx-22,gy-64,5,64)}
+  g.fillStyle="#7a5c8a";g.beginPath();g.moveTo(x-150,gy);g.lineTo(x-122,gy-128);g.quadraticCurveTo(x,gy-150,x+118,gy-128);g.lineTo(x+150,gy);g.closePath();g.fill();
+  g.fillStyle="#5d4670";g.beginPath();g.moveTo(x-40,gy);g.lineTo(x-30,gy-132);g.quadraticCurveTo(x+30,gy-140,x+60,gy-131);g.lineTo(x+70,gy);g.closePath();g.fill();
+  g.fillStyle="#8a2f3a";g.beginPath();g.moveTo(x-150,gy);g.lineTo(x-122,gy-128);g.lineTo(x-96,gy-120);g.lineTo(x-104,gy);g.closePath();g.fill();
+  g.strokeStyle="rgba(255,255,255,.18)";g.lineWidth=2;g.beginPath();for(let i=0;i<5;i++){g.moveTo(x-140+i*6,gy);g.lineTo(x-118+i*5,gy-120)}g.stroke();
+  const shine=0.5+0.5*Math.sin(f*0.07);
+  for(const [ax,ay,aw,ah,r] of [[-80,-118,40,26,-0.2],[10,-132,46,22,0.05],[60,-90,34,30,0.25],[-60,-60,30,26,-0.1],[96,-40,30,24,0.15]]){g.save();g.translate(x+ax,gy+ay);g.rotate(r);
+    g.fillStyle=lin(g,-aw/2,0,aw/2,0,[[0,"#9aa3ad"],[0.5,`rgba(${235+20*shine},${240+15*shine},250,1)`],[1,"#8a929c"]]);g.fillRect(-aw/2,-ah/2,aw,ah);
+    g.strokeStyle="rgba(60,66,74,.5)";g.lineWidth=1;g.beginPath();g.moveTo(-aw/2+4,-ah/2+5);g.lineTo(aw/2-6,ah/2-4);g.moveTo(-aw/2+10,ah/2-3);g.lineTo(aw/2-3,-ah/2+8);g.stroke();g.restore()}
+  // l'entrée : dans l'ombre, des fromages, une bougie, le fusible du chalet
+  g.fillStyle="#1a1220";g.beginPath();g.moveTo(x-30,gy);g.quadraticCurveTo(x-28,gy-70,x+6,gy-74);g.quadraticCurveTo(x+40,gy-70,x+42,gy);g.closePath();g.fill();
+  for(const [cx,cy,r] of [[x-12,gy-12,15],[x+18,gy-10,13],[x+4,gy-34,12]]){g.fillStyle="#c9782a";stE(g,cx,cy,r,r*0.62);g.fillStyle="#e8b25a";stE(g,cx,cy-3,r*0.9,r*0.45)}
+  g.fillStyle="#efe6d2";g.fillRect(x+28,gy-26,6,16);g.fillStyle=`rgba(255,200,110,${0.7+0.3*Math.sin(f*0.31)})`;stE(g,x+31,gy-31,2.6,4.4);
+  g.fillStyle="rgba(255,190,100,.16)";stE(g,x+31,gy-24,26,20);
+  g.fillStyle="#e9e2d0";stRR(g,x-38,gy-62,16,20,3);g.fill();g.fillStyle="#2a2630";g.fillRect(x-33,gy-58,6,12);g.fillStyle="#c8102e";g.fillRect(x-33,gy-49,6,3);
+  // la pancarte en carton, écrite au feutre
+  g.save();g.translate(x+76,gy-70);g.rotate(0.08);g.fillStyle="#c9a26a";g.fillRect(-36,-16,72,32);g.strokeStyle="#8a6a3a";g.lineWidth=1.5;g.strokeRect(-36,-16,72,32);
+  g.fillStyle="#1a1a22";g.font=`15px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.fillText("BUNKER",0,-3);g.font=`800 9px ${FU}`;g.fillText("PRIVÉ · ONDES INTERDITES",0,10);g.restore()}
+function stTomme(g,x,y){g.fillStyle="rgba(0,0,0,.25)";stE(g,x,y+2,30,5);g.fillStyle="#c9782a";g.fillRect(x-28,y-18,56,18);stE(g,x,y,28,6);g.fillStyle="#e09a44";stE(g,x,y-18,28,6);
+  g.fillStyle="#f3d98c";g.beginPath();g.moveTo(x,y-18);g.lineTo(x+28,y-18);g.lineTo(x+28,y);g.lineTo(x,y);g.closePath();g.fill();g.fillStyle="#e9c870";g.beginPath();g.moveTo(x,y-18);g.lineTo(x+28,y-18);g.lineTo(x+14,y-21);g.closePath();g.fill();
+  g.fillStyle="rgba(201,150,60,.6)";stE(g,x+10,y-9,2.4,2.4);stE(g,x+20,y-5,1.6,1.6)}
+function scProps(g){for(const p of SC.props){const o=p.o||{};
+  if(p.k==="vitrine"||p.k==="vitrineVide")stVitrine(g,p.x,SC.f,p.k==="vitrineVide");
+  else if(p.k==="megane")stMegane(g,p);
+  else if(p.k==="banc")stBanc(g,p.x);
+  else if(p.k==="baud")drawBaudruche(g,p.x,GROUND+2,o.s||0.62,o.dir||1,SC.f,{run:o.run?1:0,sit:o.sit?1:0});
+  else if(p.k==="err")drawErreurExe(g,p.x,GROUND+2,o.s||0.62,o.dir||-1,SC.f,{glitch:o.glitch||0,ok:o.ok?1:0});
+  else if(p.k==="podium")stPodium(g,p.x);
+  else if(p.k==="groupe")stGroupe(g,p.x);
+  else if(p.k==="fort")stFort(g,p.x,SC.f);
+  else if(p.k==="tomme")stTomme(g,p.x,o.y||(typeof CHT!=="undefined"?CHT.TY:GROUND-90))}}
+/* --- les autres vidéos de Guss (même cadre que celle du raton) --- */
+function scVideo2(g,v){const t=v.t,u=Math.max(0,Math.min(1,Math.min(t/8,(v.need-t)/8)));
+  const w=560,h=315,x=(W-w)/2,y=40,c=SCV||(SCV=document.createElement("canvas"));if(c.width!==224){c.width=224;c.height=126}
+  const q=c.getContext("2d");q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation="source-over";q.globalAlpha=1;
+  if(v.k==="lore"){ // la salle de l'hôpital, filmée de face : Robtec dans le cadre, puis des fenêtres d'erreur qui s'ouvrent derrière lui
+    q.fillStyle="#0a140c";q.fillRect(0,0,224,126);q.fillStyle="#132016";q.fillRect(0,86,224,40);q.fillStyle="#18281a";q.fillRect(0,0,224,86);
+    q.strokeStyle="rgba(120,200,130,.2)";q.lineWidth=1;q.beginPath();for(let i=0;i<8;i++){q.moveTo(i*32,86);q.lineTo(i*32-20,126)}q.stroke();
+    q.fillStyle="#24382a";q.fillRect(150,20,40,66);q.fillStyle="#0e1a10";q.fillRect(156,26,28,60);                                   // la porte du fond
+    q.fillStyle="#3f6a44";for(let i=0;i<2;i++){q.fillRect(20+i*60,18,40,34);q.fillStyle="#0e1a10";q.fillRect(23+i*60,21,34,28);q.fillStyle="#3f6a44"}
+    const R=rosterById("rob")||ROSTER[0];q.save();q.translate(92,112);q.scale(0.3,0.3);drawFighterAt(q,R,R.col,Object.assign({},P.talk),0,0,1,{noShadow:true});q.restore();
+    if(t>70){const n=Math.min(5,1+((t-70)/22|0));for(let i=0;i<n;i++){const wx=120+((i*37)%70),wy=16+((i*29)%50),ww=34,hh=22;
+      q.fillStyle="rgba(255,61,150,.5)";q.fillRect(wx+2,wy,ww,hh);q.fillStyle="#141a36";q.fillRect(wx,wy,ww,hh);q.fillStyle="#3b6cff";q.fillRect(wx,wy,ww,5);q.strokeStyle="#e9f6ff";q.lineWidth=0.8;q.strokeRect(wx,wy,ww,hh);
+      q.fillStyle="#ffcf33";q.beginPath();q.moveTo(wx+4,wy+18);q.lineTo(wx+8,wy+9);q.lineTo(wx+12,wy+18);q.closePath();q.fill();q.fillStyle="rgba(233,246,255,.7)";q.fillRect(wx+15,wy+10,14,1.5);q.fillRect(wx+15,wy+14,10,1.5)}}
+    if(t>110&&(t>>2)%3===0){q.fillStyle="rgba(170,255,180,.25)";q.fillRect(0,(t*13)%126,224,6)}}
+  else{ // « fant » : le couloir du chalet la nuit ; une couverture traverse avec une tomme dans les bras… et un chapeau qui brille
+    q.fillStyle="#0a140c";q.fillRect(0,0,224,126);q.fillStyle="#16261a";q.fillRect(0,0,224,94);q.fillStyle="#1d3122";for(let i=0;i<9;i++)q.fillRect(0,6+i*10,224,6);   // les rondins
+    q.fillStyle="#0e1a10";q.fillRect(0,94,224,32);q.strokeStyle="rgba(120,200,130,.18)";q.lineWidth=1;q.beginPath();for(let i=0;i<8;i++){q.moveTo(0,98+i*4);q.lineTo(224,98+i*4)}q.stroke();
+    q.fillStyle="#24382a";q.fillRect(176,24,30,70);q.fillStyle="#3f6a44";q.fillRect(200,56,3,6);                                       // une porte
+    const gx=250-t*1.25,bob=Math.sin(t*0.3)*1.5;
+    if(gx>-40&&gx<260){q.save();q.translate(gx,96+bob);
+      q.fillStyle="#9fd4a8";q.beginPath();q.moveTo(-16,0);q.quadraticCurveTo(-18,-40,-6,-52);q.quadraticCurveTo(2,-58,10,-50);q.quadraticCurveTo(20,-38,16,0);
+      for(let i=0;i<4;i++){q.lineTo(12-i*8,-4+(i%2)*4)}q.closePath();q.fill();
+      q.fillStyle="#7fb88a";q.beginPath();q.moveTo(-6,-40);q.quadraticCurveTo(0,-30,-2,-6);q.lineTo(-8,-6);q.quadraticCurveTo(-10,-28,-6,-40);q.fill();
+      q.fillStyle="#d8f0b0";q.beginPath();q.ellipse(-14,-26,9,6,0,0,6.2832);q.fill();q.fillStyle="#b8d890";q.fillRect(-23,-26,18,5);     // la tomme
+      const sh=0.6+0.4*Math.sin(t*0.6);q.fillStyle=`rgba(236,255,236,${sh})`;q.beginPath();q.moveTo(-6,-52);q.lineTo(3,-70);q.lineTo(10,-50);q.closePath();q.fill();   // le chapeau en alu
+      q.fillStyle=`rgba(236,255,236,${0.25*sh})`;q.beginPath();q.arc(3,-60,12,0,6.2832);q.fill();
+      q.fillStyle="#0a140c";q.fillRect(-4,-44,3,3);q.fillRect(4,-44,3,3);q.restore()}}
+  q.fillStyle="rgba(170,255,180,.16)";for(let i=0;i<120;i++){q.fillRect(Math.random()*224,Math.random()*126,1,1)}
+  q.globalCompositeOperation="color";q.fillStyle="#3cff6a";q.fillRect(0,0,224,126);q.globalCompositeOperation="source-over";
+  g.save();g.globalAlpha=u;g.fillStyle="rgba(6,6,10,.6)";g.fillRect(0,0,W,H);
+  g.fillStyle="#0c0c10";g.fillRect(x-8,y-8,w+16,h+16);g.imageSmoothingEnabled=true;g.drawImage(c,x,y,w,h);
+  g.fillStyle="rgba(0,0,0,.18)";for(let yy=y;yy<y+h;yy+=4)g.fillRect(x,yy,w,2);
+  g.strokeStyle="#e9ffe9";g.lineWidth=3;const L=26;for(const [cx,cy,sx,sy] of [[x+14,y+14,1,1],[x+w-14,y+14,-1,1],[x+14,y+h-14,1,-1],[x+w-14,y+h-14,-1,-1]]){g.beginPath();g.moveTo(cx,cy+sy*L);g.lineTo(cx,cy);g.lineTo(cx+sx*L,cy);g.stroke()}
+  g.font=`800 18px ${FU}`;g.textBaseline="middle";g.textAlign="left";if((t>>4)%2===0){g.fillStyle="#ff3b3b";g.beginPath();g.arc(x+40,y+38,7,0,6.2832);g.fill()}
+  g.fillStyle="#e9ffe9";g.fillText("REC",x+54,y+39);g.textAlign="right";
+  const ss=String((t/60|0)).padStart(2,"0");g.fillText(v.k==="lore"?"03:33:"+String(2+(t/60|0)).padStart(2,"0"):"00:00:"+ss,x+w-30,y+39);
+  g.textAlign="left";g.fillText(v.k==="lore"?"VIDÉO DE GUSS · 3 H 33":"VIDÉO DE GUSS · LE COULOIR",x+30,y+h-30);g.restore()}
+/* ----- Histoire 2 : « La nuit des Kheys » (virée de nuit, 9 chapitres, de 21 h à l'aube) — héros : Flo (le taxi, sa Mégane grise, son
+   planning) et Crouzet (il disparaît à chaque arrêt derrière « l'écharpe rouge »). Un chapitre sur deux, on joue Crouzet : on voit où il
+   était pendant qu'on le cherchait. Rôles : principaux Flo, Crouzet ; gros rôles Kirby (descendu de Lyon pour une seule nuit), Jérémy
+   (les PV de la Mégane, puis la fourrière), Alain (le banc, à 3 h) ; moyens Zoulman, Le 7, Léo, Semi, Johan, Le E, Kev1 ;
+   apparitions Guss, Oni. Fil rouge : la fille à l'écharpe rouge, qu'on ne voit jamais. Indices : elle achète le vieux jeu de la vidéo
+   de Kirby → elle photographie la Mégane → elle lit le topic de Léo (le programme de la nuit) → « il est avec Kirby ? » → Alain :
+   « elle cherchait Kirby 54 » → à l'aube : c'est une fan de Kirby, elle voulait une photo avec lui. Rien de politique.
+   Une réplique = une bulle courte (36 signes au plus). ----- */
+const N2_IN=[["in","flo",-90,1],["in","kirby",-180,1],["walk","flo",330],["walk","kirby",220]];   // Flo et Kirby arrivent par la gauche
+const N2_OUT=[["walk","flo",1100,7],["walk","kirby",1040,7],["wait",30]];
+const N2_CAR=[["walk","flo",-200,7],["walk","kirby",-260,7],["sfx","engine"],["wait",36]];          // ils remontent dans la Mégane (à gauche)
+const ST2=[
+ {n:"La Promenade",map:"prom",hero:"flo",opp:"kirby",rule:{k:"normal",hud:"Combat de retrouvailles, comme d'hab",tag:"Combat de retrouvailles"},
+  tease:"21 h. Kirby descend de Lyon pour une seule nuit. Flo a tout prévu, à la minute près.",
+  intro:[["prop","megane",112,{dir:1}],["in","flo",330,1],["in","crouzet",480,-1],["card","Chapitre 1 · 21 h","La Promenade"],
+   ["pose","flo","salute"],["say","flo","Garde à vous. Il est 21 h pile."],["pose","flo","stand"],
+   ["say","crouzet","Il descend vraiment pour une nuit ?"],["pose","flo","talk"],["say","flo","Une nuit. Et j'ai fait un planning."],["pose","flo","stand"],
+   ["in","kirby",1090,-1],["walk","kirby",680],["say","kirby","Les kheys ! Une nuit, pas plus !"],["say","kirby","Mon train repart à 6 h."],
+   ["pose","flo","talk"],["say","flo","Neuf arrêts. Zéro minute de retard."],["pose","flo","stand"],
+   ["face","crouzet",1],["mark","crouzet","coeur"],["say","crouzet","Attends… elle m'a regardé, là ?"],["say","kirby","Qui ça ?"],
+   ["pose","crouzet","point",{point:true}],["say","crouzet","L'écharpe rouge. Là-bas !"],["pose","crouzet","stand"],["say","crouzet","J'te rappelle, frérot !"],["walk","crouzet",1140,10],
+   ["mark","flo","colere"],["say","flo","Quatre minutes. Record battu."],
+   ["pose","kirby","talk"],["say","kirby","Bon. On se dit bonjour comme avant ?"],["pose","kirby","stand"],
+   ["pose","flo","salute"],["say","flo","Comme avant. En garde."],["rule","Combat de retrouvailles, comme d'hab"]],
+  outro:[["prop","megane",112,{dir:1}],["in","kirby",650,-1,"hurt"],["in","flo",330,1],
+   ["say","kirby","T'as pas perdu la main, Flo."],["say","flo","Toi non plus. Presque."],
+   ["sfx","notif"],["pose","flo","phone"],["wait",34],["say","flo","Crouzet a écrit : « Vieux-Nice »."],["pose","flo","stand"],
+   ["say","kirby","C'est dans ton planning ?"],["say","flo","Arrêt 2 : le Grenier à jeux."],["say","flo","Il est en avance. Une première."],
+   ["say","kirby","En route, chauffeur."],...N2_CAR]},
+ {n:"Le Grenier à jeux",map:"shop",hero:"crouzet",opp:"zoul",rule:{k:"chrono",sec:45,hud:"Elle s'éloigne : gagne en 45 secondes",tag:"Elle s'éloigne"},
+  tease:"22 h. Crouzet suit l'écharpe rouge jusqu'à la boutique rétro. Zoulman y chine une manette.",
+  intro:[["in","zoul",650,-1],["card","Chapitre 2 · 22 h","Le Grenier à jeux"],["in","crouzet",-90,1],["walk","crouzet",330,9],
+   ["say","crouzet","Zoulman ! T'as vu passer une fille ?"],["say","zoul","Je négocie une manette. Chut."],
+   ["say","crouzet","Écharpe rouge. Elle m'a regardé."],["pose","zoul","palmUp",{palm:true}],["sfx","chut"],["say","zoul","Chut. La paume a parlé."],
+   ["say","crouzet","Mais elle s'en va, là !"],["pose","zoul","stand"],["mark","zoul","colere"],["say","zoul","Tu me coupes la parole ?"],
+   ["say","crouzet","Pousse-toi. C'est l'amour."],["rule","Elle s'éloigne : gagne en 45 secondes"]],
+  outro:[["in","zoul",650,-1,"hurt"],["in","crouzet",330,1],
+   ["say","zoul","Elle a acheté un vieux jeu."],["say","zoul","Celui de la vidéo de Kirby."],["mark","crouzet","coeur"],["say","crouzet","Elle a du goût. Comme moi."],
+   ["say","zoul","Elle a demandé le city stade."],["say","crouzet","Elle me donne rendez-vous !"],["walk","crouzet",1140,10],["wait",20],
+   ["in","flo",-90,1],["in","kirby",-180,1],["walk","flo",330],["walk","kirby",220],
+   ["say","flo","Zoulman. T'as vu Crouzet ?"],["pose","zoul","palmUp",{palm:true}],["sfx","chut"],["wait",50],["say","kirby","…Je crois que c'est non."],
+   ["face","zoul",1],["pose","zoul","point",{point:true}],["wait",30],["say","kirby","Il montre le city stade."],["say","flo","Arrêt 3. Ça tombe bien."],...N2_OUT]},
+ {n:"Le city stade",map:"city",hero:"flo",opp:"el7",rule:{k:"pow",pow:1.25,hud:"Frappe de pro : les coups du 7 font plus mal",tag:"Le 7 frappe fort"},
+  tease:"23 h. Le 7 joue sous les projecteurs. Crouzet vient de traverser son terrain en plein match.",
+  intro:[["in","el7",650,-1],["card","Chapitre 3 · 23 h","Le city stade"],...N2_IN,
+   ["say","el7","Les gars ! Vous jouez ?"],["say","flo","On cherche Crouzet."],["say","el7","Il a traversé mon terrain."],["say","el7","En courant. En plein match."],
+   ["pose","kirby","talk"],["say","kirby","Il allait où ?"],["pose","kirby","stand"],
+   ["pose","el7","cross"],["say","el7","Un contre un. Gagne, et je dis."],["say","flo","Pas le temps. Le planning…"],["say","el7","Niveau Ligue des Champions, Flo."],
+   ["pose","flo","salute"],["say","flo","…Garde à vous. Vas-y."],["rule","Frappe de pro : les coups du 7 font plus mal"]],
+  outro:[["prop","megane",112,{dir:1}],["in","el7",690,-1,"hurt"],["in","flo",470,1],["in","kirby",360,1],
+   ["say","el7","Joli. Il suivait une écharpe rouge."],["say","el7","Elle a pris ta Mégane en photo."],["say","flo","Normal. C'est une belle voiture."],
+   ["say","el7","Elle partait au café du Commerce."],
+   ["in","jeremy",-100,1],["walk","jeremy",205,5],["pose","jeremy","read"],["wait",30],["say","jeremy","Mégane grise. Sur le trottoir."],
+   ["mark","flo","!"],["face","flo",-1],["say","flo","C'est un taxi de service !"],["say","jeremy","Verbalisée. Bonne soirée."],
+   ["unprop","megane"],["prop","megane",112,{dir:1,pv:1}],["sfx","slap"],["pose","jeremy","stand"],["walk","jeremy",1160,6],
+   ["mark","flo","colere"],["say","flo","Lui, je le retiens."],["say","kirby","Café du Commerce. On y va ?"],...N2_CAR]},
+ {n:"Le café du Commerce",map:"cafe",hero:"crouzet",opp:"leo",rule:{k:"sanspe",hud:"Pas de mode zinzin au café : pas de spéciale",tag:"Pas de spéciale"},
+  tease:"Minuit. Au café, Léo raconte la nuit en direct sur le forum. Il sait des choses.",
+  intro:[["in","leo",650,-1,"typing"],["card","Chapitre 4 · minuit","Le café du Commerce"],["in","crouzet",-90,1],["walk","crouzet",330,9],
+   ["say","crouzet","Léo ! Une fille, écharpe rouge ?"],["pose","leo","stand"],["say","leo","Ayaaa, elle sort d'ici."],["say","leo","Elle a lu mon topic."],
+   ["say","crouzet","Quel topic ?"],["pose","leo","laptopUp"],["say","leo","« La nuit de Kirby à Nice »."],["say","leo","Tout le programme. 40 pages."],["pose","leo","stand"],
+   ["mark","crouzet","!"],["say","crouzet","Elle sait où je vais, alors !"],["say","leo","Elle t'a pas regardé, khey."],
+   ["mark","crouzet","colere"],["say","crouzet","Retire ça."],["say","leo","Ayaaa. Viens le chercher."],["rule","Pas de mode zinzin au café : pas de spéciale"]],
+  outro:[["in","leo",650,-1,"hurt"],["in","crouzet",330,1],
+   ["say","leo","Ok, ok. Elle t'a peut-être regardé."],["say","crouzet","Merci. Elle va où, après ?"],["say","leo","Mon topic dit : chez Semi."],
+   ["say","crouzet","Chez Semi ? À 1 h du matin ?"],["say","leo","Soirée console. C'est au programme."],
+   ["in","flo",-90,1],["walk","flo",190],["mark","crouzet","!"],["face","crouzet",-1],["say","flo","Toi. Dans la Mégane. Maintenant."],
+   ["say","crouzet","Ça tombe bien. Elle va chez Semi."],["say","flo","…Ça tombe bien. Nous aussi."],
+   ["walk","flo",-200,7],["walk","crouzet",-180,7],["wait",30]]},
+ {n:"La piaule",map:"piaule",hero:"flo",opp:"semi",opp2:"johan",rule:{k:"suite",hud:"Deux combats à la suite : ta vie ne remonte pas",tag:"Combat 1 sur 2",tag2:"Combat 2 sur 2 · ta vie ne remonte pas"},
+  tease:"1 h. Soirée console chez Semi. Il a prévu de garder Kirby jusqu'au matin, et il n'est pas le seul.",
+  intro:[["in","semi",650,-1],["in","johan",800,-1],["card","Chapitre 5 · 1 h","La piaule"],
+   ["in","flo",-90,1],["in","kirby",-180,1],["in","crouzet",-270,1],["walk","flo",330],["walk","kirby",220],["walk","crouzet",110],
+   ["say","semi","Kirby ! Manette en main. Tournoi."],["say","johan","Frérot ! T'aurais pu me dire."],
+   ["pose","kirby","talk"],["say","kirby","Une partie. Après, on repart."],["pose","kirby","stand"],
+   ["wait",30],["sfx","sadTromb"],["mark","semi","…"],["say","semi","Il a même pas regardé l'écran."],
+   ["mark","crouzet","coeur"],["say","crouzet","Elle est en bas ! L'écharpe !"],["say","crouzet","J'te rappelle !"],["walk","crouzet",-260,11],
+   ["say","flo","Et de trois."],
+   ["pose","semi","cross"],["say","semi","Personne ne sort. Revanche."],["say","johan","Il reste dormir. C'est mon frère."],
+   ["say","flo","Le planning a dit non."],["rule","Deux combats à la suite : ta vie ne remonte pas"]],
+  mid:[["in","semi",830,-1,"hurt"],["in","johan",650,-1],["in","flo",330,1],
+   ["say","semi","J'ai même pas mis pause…"],["say","johan","À moi. Il dort ici, j'ai dit."]],
+  outro:[["in","semi",820,-1,"hurt"],["in","johan",650,-1,"hurt"],["in","flo",330,1],["in","kirby",220,1],
+   ["say","johan","Bon. Tu reviens quand ?"],["pose","kirby","talk"],["say","kirby","Bientôt. Promis, Johan."],["pose","kirby","stand"],
+   ["say","semi","Prends au moins des chips."],
+   ["sfx","notif"],["pose","flo","phone"],["wait",34],["say","flo","Crouzet a écrit : « Hôpital »."],["pose","flo","stand"],
+   ["mark","kirby","!"],["say","kirby","Hein ?! Il va bien ?"],["say","flo","Il a mis un cœur. Ça doit aller."],...N2_OUT]},
+ {n:"La réa",map:"rea",hero:"crouzet",opp:"lee",rule:{k:"survie",sec:40,hud:"Tiens 40 secondes : Le E veut te garder en observation",tag:"Tiens 40 secondes"},
+  tease:"2 h. Crouzet est tombé dans une fontaine en courant après elle. Le E est de garde cette nuit.",
+  intro:[["in","lee",650,-1],["in","crouzet",330,1,"hurt"],["card","Chapitre 6 · 2 h","La réa"],
+   ["say","lee","Tombé dans une fontaine. Encore."],["pose","crouzet","stand"],["say","crouzet","Elle était de l'autre côté !"],
+   ["say","lee","Tu restes en observation."],["say","crouzet","Impossible. Elle m'attend."],
+   ["say","lee","Elle t'a vu tomber. Elle a ri."],["say","lee","Elle a demandé : il est avec Kirby ?"],
+   ["mark","crouzet","coeur"],["say","crouzet","Elle se renseigne sur moi."],["mark","lee","…"],
+   ["pose","lee","cross"],["say","lee","Tu ne sortiras pas d'ici."],["say","crouzet","Regarde-moi bien partir."],
+   ["rule","Tiens 40 secondes : Le E veut te garder en observation"]],
+  outro:[["in","lee",650,-1,"hurt"],["in","crouzet",330,1],
+   ["say","lee","Ok. Va. Mais doucement."],["say","crouzet","Merci, Le E. T'es un ange."],["say","crouzet","Elle est partie où ?"],["say","lee","Vers le Vieux-Nice. À pied."],
+   ["sfx","notif"],["mark","lee","!"],["pose","lee","phone"],["say","lee","Faut que je coupe mon live."],
+   ["mark","crouzet","?"],["say","crouzet","Ton quoi ?"],["pose","lee","stand"],["say","lee","Ma… perfusion. Va-t'en."],
+   ["walk","crouzet",1140,10],["wait",30]]},
+ {n:"Le banc",map:"vn",hero:"flo",opp:"alain",rule:{k:"boss",hud:"Alain dort à moitié : il sent à peine les coups",tag:"Alain dort à moitié"},
+  tease:"3 h. Dans une ruelle du Vieux-Nice, un bonnet dépasse d'un banc.",
+  intro:[["prop","banc",660],["in","alain",660,1,"benchSleep",{lie:1,cap:true}],["mark","alain","z"],["sfx","snore"],["card","Chapitre 7 · 3 h","Le banc"],...N2_IN,
+   ["mark","kirby","?"],["say","kirby","C'est Alain ? Sur un banc ?"],["say","flo","Il dort. Avec son bonnet."],["say","kirby","On peut pas le laisser là."],
+   ["pose","flo","talk"],["say","flo","Alain… Debout, soldat."],["pose","flo","stand"],
+   ["sfx","wakeUp"],["in","alain",650,-1,"shocked"],["mark","alain","!"],["wait",20],
+   ["pose","alain","pfStance",{point:true}],["say","alain","Commence à me parler poliment !"],["say","flo","Pardon. Bonsoir, Alain."],
+   ["pose","alain","cross"],["say","alain","Il est 3 h. Je dormais bien."],["say","alain","Hein, voilà. Faut le savoir."],
+   ["mark","alain","colere"],["say","alain","Vous allez me le payer."],["rule","Alain dort à moitié : il sent à peine les coups"]],
+  outro:[["prop","banc",660],["in","alain",650,-1,"hurt"],["in","flo",330,1],["in","kirby",220,1],
+   ["say","alain","Bon. Vous cherchez Crouzet ?"],["say","kirby","Et une fille. Écharpe rouge."],
+   ["say","alain","Elle m'a réveillé, elle aussi."],["say","alain","Elle cherchait Kirby 54."],
+   ["mark","kirby","?"],["say","kirby","Moi ?"],["say","flo","Elle cherche Crouzet, voyons."],["say","alain","Hein, voilà. Faut le savoir."],
+   ["in","guss",1090,-1,"film",{prop:"camcorder"}],["walk","guss",800],["say","guss","Les gars ! Je l'ai filmée !"],["say","guss","La dame à l'écharpe rouge."],
+   ["say","guss","C'est un fantôme, j'en suis sûr."],["walk","guss",1160,6],
+   ["say","alain","Je me rendors. Bonne nuit."],["in","alain",660,1,"benchSleep",{lie:1,cap:true}],["mark","alain","z"],["sfx","snore"],
+   ["sfx","notif"],["pose","flo","phone"],["wait",30],["say","flo","Crouzet : « Zone 51. Elle est là. »"],["pose","flo","stand"],
+   ["say","kirby","Zone 51 ? Ça sent Kev1."],...N2_OUT]},
+ {n:"Zone 51",map:"z51",hero:"crouzet",opp:"flo",diff:2,rule:{k:"normal",hud:"Règlement de comptes : Flo ne retient plus ses coups",tag:"Règlement de comptes"},
+  tease:"4 h. Crouzet a suivi une lumière rouge jusqu'à la Zone 51. Flo arrive. Il n'est pas content.",
+  intro:[["in","crouzet",330,1],["in","kev1",540,-1],["card","Chapitre 8 · 4 h","Zone 51"],
+   ["say","crouzet","Elle est là-haut. Je la vois."],["say","kev1","Ça, c'est pas une écharpe, khey."],["pose","kev1","point",{point:true}],["say","kev1","C'est un vaisseau."],["pose","kev1","stand"],
+   ["mark","crouzet","…"],["say","crouzet","Elle m'a regardé, quand même."],
+   ["walk","kev1",820,5],["in","flo",1090,-1],["in","kirby",1160,-1],["walk","flo",620],["walk","kirby",720],
+   ["mark","flo","colere"],["say","flo","Huit arrêts. Tu en as fait zéro."],["say","crouzet","Toi, t'as fait un planning."],["say","crouzet","Moi, je vis ma vie."],
+   ["say","flo","Kirby repart dans deux heures."],["say","flo","Et toi, tu cours après une écharpe."],
+   ["say","kev1","Je dis ça, je dis rien."],["rule","Règlement de comptes : Flo ne retient plus ses coups"]],
+  outro:[["in","flo",650,-1,"hurt"],["in","crouzet",330,1],["in","kirby",780,-1],["in","kev1",150,1],
+   ["say","flo","Tu lâches tes potes pour une fille."],["say","crouzet","Et toi, pour un planning."],
+   ["mark","kirby","…"],["say","kirby","Les gars… Je repars à 6 h."],["wait",50],
+   ["say","crouzet","…Pardon, Kirby."],["say","flo","Pardon aussi."],["say","flo","Le planning, c'était pour toi."],
+   ["pose","kirby","talk"],["say","kirby","Meilleure nuit depuis Lyon."],["pose","kirby","stand"],
+   ["pose","flo","salute"],["say","flo","Alors on finit ensemble."],["say","crouzet","Ensemble. Promis."],
+   ["say","kev1","Le vaisseau est parti. Hasard ?"],["pose","flo","stand"],["say","flo","Dernier arrêt : le lever du soleil."],
+   ["walk","flo",1100,7],["walk","kirby",1150,7],["walk","crouzet",1080,7],["wait",30]]},
+ {n:"L'aube",map:"prom",hero:"flo",opp:"jeremy",diff:2,rule:{k:"chrono",sec:60,hud:"Gagne avant l'arrivée de la fourrière : 60 secondes",tag:"Avant la fourrière"},
+  tease:"5 h 30. Le soleil se lève sur la Prom. Jérémy attend à côté de la Mégane. Il a appelé la fourrière.",
+  intro:[["prop","megane",830,{dir:-1,pv:1}],["in","jeremy",650,-1],["card","Chapitre 9 · 5 h 30","L'aube"],
+   ["in","flo",-90,1],["in","kirby",-180,1],["in","crouzet",-270,1],["walk","flo",330],["walk","kirby",220],["walk","crouzet",110],
+   ["say","jeremy","Garée sur la Prom. Deuxième PV."],["say","jeremy","La fourrière arrive dans une minute."],
+   ["mark","flo","!"],["say","flo","Kirby a un train à 6 h !"],["say","jeremy","Le règlement, c'est le règlement."],
+   ["say","crouzet","Jérémy, s'il te plaît…"],["say","jeremy","Fallait réviser ta théologie."],
+   ["mark","flo","colere"],["pose","flo","salute"],["say","flo","Personne ne touche à ma Mégane."],["rule","Gagne avant l'arrivée de la fourrière : 60 secondes"]],
+  outro:[["prop","megane",830,{dir:-1,pv:1}],["in","jeremy",650,-1,"hurt"],["in","flo",330,1],["in","kirby",220,1],["in","crouzet",110,1],
+   ["say","jeremy","Bon. J'annule la fourrière."],["say","jeremy","Mais les PV, tu les paies."],
+   ["in","oni",1090,-1],["walk","oni",800],["say","oni","C'est moi, la fourrière."],["say","oni","Je peux faire tous les métiers."],
+   ["say","jeremy","Annulé, Oni. Désolé."],["say","oni","Dommage. Bonne journée."],["walk","oni",1160,6],["walk","jeremy",1160,6],
+   ["face","crouzet",-1],["mark","crouzet","coeur"],["say","crouzet","L'écharpe rouge ! Elle vient !"],["walk","crouzet",-220,8],["wait",80],
+   ["in","crouzet",-220,1],["walk","crouzet",120,3],["mark","crouzet","…"],["say","crouzet","Elle voulait… une photo."],["say","crouzet","Avec Kirby 54."],
+   ["mark","kirby","!"],["say","kirby","Avec moi ?!"],["say","crouzet","Elle regarde toutes tes vidéos."],["say","flo","Elle suivait la Mégane, en fait."],
+   ["pose","kirby","talk"],["say","kirby","Viens. Tu seras sur la photo."],["pose","kirby","stand"],["mark","crouzet","coeur"],["say","crouzet","…Elle m'a regardé, là ?"],
+   ["wait",30],["say","flo","5 h 52. En voiture, Kirby."],["say","kirby","La nuit parfaite, les kheys."],["say","flo","Rien n'était dans le planning."],["say","kirby","C'est pour ça."],
+   ["card","Fin","La nuit des Kheys"]]}
+];
+/* ----- Histoire 3 : « Le lore est réel » (horreur pour rire, 9 chapitres, de 3 h 33 à 6 h 06) — héros : Robtec (son lore d'horreur,
+   « Euuh… ouais ouais ouais… Simpooky ! ») et Guss (il filme les fantômes : « Je l'ai filmé. Ils existent. »). À 3 h 33, Robtec dit le
+   nom : son lore devient réel. Les deux monstres inventés du jeu sortent pour de vrai : Baudruche (le chien en ballons) et Erreur.exe
+   (la créature en fenêtres d'erreur). Tous ceux qui regardaient un écran à 3 h 33 « buggent » ; un bon coup sur la tête les redémarre.
+   Rôles : principaux Robtec, Guss ; gros rôles Jérémy (l'eau bénite), Zoulman (la Paume), Le E et le Streamer Masqué (même nuit,
+   même… perfusion) ; moyens Semi, Kev1, Léo, Kirby (aspiré dans le forum depuis Lyon) ; apparitions Johan, Simpooky (au téléphone,
+   jamais à l'image). Fil : le lore se nourrit des vues → couper le live → le topic de Léo donne la règle (« il finit où il a commencé »,
+   avec de l'eau bénite et la Paume) → au champ du lore, à 6 h 06. Aucun monstre connu : tout est inventé. Rien de politique.
+   Une réplique = une bulle courte (36 signes au plus). ----- */
+const L3_RG=[["in","rob",-90,1],["in","guss",-180,1],["walk","rob",330,8],["walk","guss",220,8]];   // Robtec devant (on joue Robtec)
+const L3_GR=[["in","guss",-90,1],["in","rob",-180,1],["walk","guss",330,8],["walk","rob",220,8]];   // Guss devant (on joue Guss)
+const L3_OUT=[["walk","rob",1110,9],["walk","guss",1060,9],["wait",30]];
+const ST3=[
+ {n:"3 h 33",map:"urbex",hero:"rob",opp:"guss",rule:{k:"survie",sec:33,hud:"Tiens jusqu'à 3 h 34 : 33 secondes",tag:"Tiens jusqu'à 3 h 34"},
+  tease:"Robtec et Guss tournent un lore dans l'hôpital abandonné. À 3 h 33 pile, il faut dire le nom.",
+  intro:[["in","guss",650,-1,"film",{prop:"camcorder"}],["in","rob",330,1,"phone"],["card","Chapitre 1 · 3 h 32","L'hôpital abandonné"],
+   ["say","rob","Euuh… ouais. Ça tourne ?"],["say","guss","Ça tourne. Il est 3 h 32."],["say","guss","Tu dis le nom à 3 h 33 pile."],
+   ["pose","rob","stand"],["say","rob","Et si le lore devient réel ?"],["say","guss","Alors je l'aurai filmé."],
+   ["sfx","tick"],["wait",44],["sfx","tick"],["wait",44],["sfx","tick"],["wait",30],
+   ["pose","rob","talk"],["say","rob","Euuh euuuh euhh… ouais ouais ouais…"],["say","rob","…SIMPOOKY !"],["pose","rob","stand"],
+   ["sfx","glitch"],["flick",40],["wait",50],
+   ["pose","guss","stiff"],["mark","guss","bug"],["say","guss","Erreur… Erreur…"],["say","guss","Fichier khey introuvable."],
+   ["mark","rob","!"],["say","rob","Guss ? Euuh… Guss ?!"],["say","guss","Redémarrage… impossible."],
+   ["rule","Tiens jusqu'à 3 h 34 : 33 secondes"]],
+  outro:[["in","guss",650,-1,"hurt"],["in","rob",330,1],
+   ["say","guss","Où… où je suis ?"],["say","rob","T'as buggé. Vraiment buggé."],["say","guss","J'ai vu des fenêtres. Partout."],
+   ["pose","guss","stand",{prop:"camcorder"}],["say","guss","Fais voir ce que j'ai filmé."],["video","lore",250],
+   ["mark","rob","!"],["say","rob","Euuh… c'est Erreur.exe, ça."],["say","guss","Ils existent. Je l'ai filmé."],
+   ["prop","baud",870,{dir:-1,peek:1}],["sfx","boing"],["mark","guss","!"],["say","guss","Et ça… c'est quoi ?"],["say","rob","Baudruche. Le chien en ballons."],
+   ["unprop","baud"],["prop","baud",800,{dir:-1,run:1}],["say","rob","COURS !!"],["walk","rob",-260,12],["walk","guss",-230,12],["wait",30]]},
+ {n:"La piaule",map:"piaule",hero:"guss",opp:"semi",rule:{k:"chrono",sec:45,hud:"Baudruche arrive : gagne en 45 secondes",tag:"Baudruche arrive"},
+  tease:"3 h 41. Ils se cachent chez Semi. Mais à 3 h 33, Semi jouait. Devant un écran.",
+  intro:[["in","semi",650,-1,"stiff"],["mark","semi","bug"],["card","Chapitre 2 · 3 h 41","La piaule"],...L3_GR,
+   ["say","guss","Semi ! Ferme la porte !"],["say","semi","Pause… pause… pause…"],["mark","rob","!"],["say","rob","Euuh… il est buggé, lui aussi."],
+   ["say","guss","Il jouait. Devant un écran."],["say","guss","À 3 h 33."],
+   ["sfx","boing"],["say","rob","Baudruche est dans l'escalier !"],["say","semi","Erreur… manette déconnectée."],["say","guss","Je vais te reconnecter, moi."],
+   ["rule","Baudruche arrive : gagne en 45 secondes"]],
+  outro:[["in","semi",650,-1,"hurt"],["in","guss",330,1],["in","rob",220,1],
+   ["say","semi","J'ai… même pas mis pause."],["say","guss","Il est revenu ! Ça marche !"],["say","rob","Un coup sur la tête… ça redémarre."],
+   ["say","semi","Les écrans… Le E est de garde."],["say","semi","Avec ses machines à écran."],["mark","guss","!"],["say","guss","L'hôpital. Vite."],
+   ["prop","baud",880,{dir:-1}],["sfx","boing"],["say","rob","Euuh… on sort par la fenêtre ?"],["say","semi","C'est le rez-de-chaussée."],
+   ["walk","guss",-220,11],["walk","rob",-260,11],["wait",30]]},
+ {n:"La réa",map:"rea",hero:"rob",opp:"lee",rule:{k:"sanspe",hud:"Pas de caméra en réa : pas de spéciale",tag:"Pas de spéciale"},
+  tease:"3 h 52. En réanimation, tous les écrans affichent la même fenêtre. Le E ne répond plus.",
+  intro:[["in","lee",650,-1,"stiff"],["mark","lee","bug"],["card","Chapitre 3 · 3 h 52","La réa"],...L3_RG,
+   ["say","lee","Patient… introuvable."],["say","lee","Tension : erreur 404."],
+   ["say","guss","Le E ! Tes écrans !"],["say","rob","Euuh… ils affichent tous Erreur.exe."],
+   ["say","lee","Calme-toi. Ne bouge plus."],["say","lee","Je vais t'intuber… le lore."],["say","rob","Non non non. Je te redémarre."],
+   ["rule","Pas de caméra en réa : pas de spéciale"]],
+  outro:[["in","lee",650,-1,"hurt"],["in","rob",330,1],["in","guss",220,1],
+   ["say","lee","Patient stabilisé… C'est moi ?"],["say","guss","T'étais buggé. Comme les autres."],
+   ["say","lee","C'est la fatigue. Ça n'existe pas."],["sfx","glitch"],["mark","lee","!"],["wait",40],["say","lee","…Bon. Ça existe."],
+   ["say","lee","Kev1 disait que ça viendrait."],["say","lee","Allez le voir. Zone 51."],["say","rob","Euuh… ouais ouais."],...L3_OUT]},
+ {n:"Zone 51",map:"z51",hero:"guss",opp:"kev1",rule:{k:"pow",pow:1.25,hud:"Kev1 est éveillé : ses coups font plus mal",tag:"Kev1 est éveillé"},
+  tease:"4 h 04. Kev1 n'est pas buggé : il a mis son chapeau en papier alu. Il veut d'abord vous tester.",
+  intro:[["in","kev1",650,-1,"stand",{foil:true}],["card","Chapitre 4 · 4 h 04","Zone 51"],...L3_GR,
+   ["say","kev1","Je vous attendais. Le lore est là."],["say","guss","Et toi, t'es pas buggé ?"],
+   ["pose","kev1","point",{point:true,foil:true}],["say","kev1","Alu. Rien ne passe."],["pose","kev1","stand",{foil:true}],["say","rob","Euuh… on peut en avoir ?"],
+   ["say","kev1","D'abord, le test."],["say","kev1","Vous avez regardé un écran ?"],["say","guss","…Ma caméra. Un peu."],
+   ["mark","kev1","!"],["say","kev1","Contaminé. Réveille-toi, sans-âme."],["rule","Kev1 est éveillé : ses coups font plus mal"]],
+  outro:[["in","kev1",650,-1,"hurt",{foil:true}],["in","guss",330,1],["in","rob",220,1],
+   ["say","kev1","Test négatif. Pardon."],["pose","kev1","talk",{foil:true}],["say","kev1","Écoutez. Le lore se nourrit."],["say","kev1","Plus on le regarde, plus il grandit."],["pose","kev1","stand",{foil:true}],
+   ["say","guss","Qui regarde un lore à 4 h ?"],["say","kev1","Le Streamer Masqué. En direct."],["say","kev1","Douze mille personnes."],
+   ["mark","rob","!"],["say","rob","Euuh… faut couper ce live."],...L3_OUT]},
+ {n:"Le live",map:"stream",hero:"rob",opp:"stm",rule:{k:"chrono",sec:50,hud:"Coupe le live avant 20 000 vues : 50 secondes",tag:"Avant 20 000 vues"},
+  tease:"4 h 20. Le Streamer Masqué bugge en direct, devant douze mille personnes. Et ça monte.",
+  intro:[["in","stm",650,-1,"stiff"],["mark","stm","bug"],["card","Chapitre 5 · 4 h 20","Le studio de stream"],...L3_RG,
+   ["say","stm","GG… GG… GG…"],["say","stm","Pense à… t'erreur."],["say","guss","Il est buggé en direct."],["say","rob","Euuh… le chat écrit « lore réel »."],
+   ["say","stm","Erreur.exe vous salue."],["say","stm","Restez… restez… abonnés."],["say","rob","Désolé, khey. Je coupe."],
+   ["rule","Coupe le live avant 20 000 vues : 50 secondes"]],
+  outro:[["in","stm",650,-1,"hurt"],["in","rob",330,1],["in","guss",220,1],
+   ["say","stm","GG… Patient stabilisé ?"],["mark","rob","?"],["say","rob","Euuh… patient ?"],["say","stm","Viewers. Je voulais dire viewers."],
+   ["say","guss","Le live est coupé. Ça baisse ?"],["say","stm","Non. Le forum a tout repris."],["say","stm","Le topic de Léo explose."],
+   ["sfx","glitch"],["flick",24],["mark","guss","!"],["say","guss","L'écran… il m'aspire !"],["say","rob","Euuh… moi aussi !"],
+   ["sfx","whooshBig"],["out","guss"],["out","rob"],["wait",50]]},
+ {n:"Le forum",map:"forum",hero:"guss",opp:"leo",opp2:"kirby",rule:{k:"suite",hud:"Deux combats à la suite : ta vie ne remonte pas",tag:"Combat 1 sur 2",tag2:"Combat 2 sur 2 · ta vie ne remonte pas"},
+  tease:"4 h 44. Aspirés dans le forum. Léo est devenu le modo du lore, et Kirby est connecté depuis Lyon.",
+  intro:[["in","leo",650,-1,"stiff"],["in","kirby",820,-1,"stiff"],["mark","leo","bug"],["card","Chapitre 6 · 4 h 44","Le Forum 18-25"],
+   ["in","guss",330,1,"kneel"],["in","rob",220,1,"kneel"],["sfx","land"],["wait",30],["pose","guss","stand"],["pose","rob","stand"],
+   ["say","rob","Euuh… on est dans le forum ?"],["say","leo","Ayaaa… Erreur. Topic verrouillé."],
+   ["mark","kirby","bug"],["say","kirby","Je te le prends… à 404 €."],["mark","guss","!"],["say","guss","Kirby ? T'es pas à Lyon ?"],
+   ["say","kirby","Lyon… Nice… tout est en ligne."],["say","leo","Bannissez-les."],["say","guss","Un par un. Je vous redémarre."],
+   ["rule","Deux combats à la suite : ta vie ne remonte pas"]],
+  mid:[["in","leo",830,-1,"hurt"],["in","kirby",650,-1,"stiff"],["mark","kirby","bug"],["in","guss",330,1],
+   ["say","leo","Ayaaa… j'étais buggé, moi ?"],["say","kirby","Erreur… cartouche soufflée."]],
+  outro:[["in","kirby",650,-1,"hurt"],["in","leo",830,-1],["in","guss",330,1],["in","rob",220,1],
+   ["say","kirby","Les gars ? Je suis où, là ?"],["say","leo","Dans mon topic. 900 pages."],["say","leo","Et j'ai trouvé la règle du lore."],
+   ["pose","leo","laptopUp"],["say","leo","« Il finit où il a commencé. »"],["say","leo","« Avec de l'eau bénite… »"],["say","leo","« …et la Paume Ancestrale. »"],["pose","leo","stand"],
+   ["say","rob","Euuh… au champ du lore."],["say","guss","Au lever du jour. 6 h 06."],
+   ["say","kirby","Moi, je me déconnecte. Bon lore."],["sfx","whoosh"],["out","kirby"],
+   ["say","leo","Sortie : la touche Échap."],["sfx","whooshBig"],["out","guss"],["out","rob"],["wait",40]]},
+ {n:"L'eau bénite",map:"cathe",hero:"rob",opp:"jeremy",diff:2,rule:{k:"normal",hud:"Jérémy te prend pour un monstre : il frappe sans retenue",tag:"Jérémy a peur"},
+  tease:"5 h 05. Il faut de l'eau bénite. Jérémy en a toujours sur lui. Encore faut-il qu'il vous croie.",
+  intro:[["in","jeremy",650,-1],["card","Chapitre 7 · 5 h 05","La cathédrale"],...L3_RG,
+   ["say","rob","Jérémy ! T'as de l'eau bénite ?"],["mark","jeremy","!"],["pose","jeremy","bibleUp"],["say","jeremy","Arrière ! Vous êtes buggés !"],
+   ["say","guss","Non ! On a été redémarrés !"],["say","jeremy","C'est ce que dirait un bug."],
+   ["pose","jeremy","stand"],["say","jeremy","Fallait réviser ta théologie."],["say","rob","Euuh… on peut parler ?"],["say","jeremy","Après. Avec l'eau bénite."],
+   ["rule","Jérémy te prend pour un monstre : il frappe sans retenue"]],
+  outro:[["in","jeremy",650,-1,"hurt"],["in","rob",330,1],["in","guss",220,1],
+   ["say","jeremy","Bon. Un bug frappe moins bien."],["say","jeremy","Vous êtes normaux. Presque."],
+   ["say","rob","Euuh… l'eau bénite ?"],["sfx","holy"],["say","jeremy","Une bouteille. Pas une de plus."],["say","jeremy","Et je viens avec vous."],
+   ["say","guss","Il manque la Paume Ancestrale."],["say","jeremy","Zoulman médite à l'ermitage."],["say","jeremy","Trois jours sans écran."],
+   ["say","rob","Euuh… lui, il est pas buggé."],...L3_OUT]},
+ {n:"La Paume",map:"ermitage",hero:"guss",opp:"zoul",rule:{k:"sanspe",hud:"La Paume interdit les spéciales",tag:"Pas de spéciale"},
+  tease:"5 h 30. Zoulman médite depuis trois jours. La Paume Ancestrale ne se prête pas comme ça.",
+  intro:[["in","zoul",650,-1,"zen"],["card","Chapitre 8 · 5 h 30","L'ermitage de la Paume"],...L3_GR,
+   ["say","guss","Zoulman ! On a besoin de la Paume."],["pose","zoul","palmUp",{palm:true}],["sfx","chut"],["say","zoul","Chut."],["wait",40],
+   ["say","rob","Euuh… le lore est réel, et…"],["say","zoul","Chut. La paume a parlé."],
+   ["pose","zoul","stand"],["say","zoul","La Paume ne se prête pas."],["say","zoul","Elle se mérite."],["say","guss","Alors je la mérite."],
+   ["rule","La Paume interdit les spéciales"]],
+  outro:[["in","zoul",650,-1,"hurt"],["in","guss",330,1],["in","rob",220,1],
+   ["say","zoul","Tu as mérité la Paume."],["pose","zoul","palmUp",{palm:true}],["say","zoul","Au champ, je lèverai la main."],["pose","zoul","stand"],
+   ["say","zoul","Le lore se taira une seconde."],["say","guss","Une seconde, ça suffit ?"],["say","zoul","Pour cliquer sur OK, oui."],
+   ["sfx","notif"],["pose","rob","phone"],["say","rob","Euuh… Simpooky m'a écrit."],["sfx","glitch"],["pose","rob","stiff"],["mark","rob","bug"],["wait",30],
+   ["say","rob","Euuh… euuuh… Erreur."],["mark","guss","!"],["say","guss","Non. Pas toi, Robtec."],["walk","rob",1160,5],
+   ["say","zoul","Il va au champ. Le lore l'appelle."],["say","guss","Alors on y va aussi."],["walk","guss",1100,9],["walk","zoul",1060,9],["wait",30]]},
+ {n:"Le champ du lore",map:"champ",hero:"guss",opp:"rob",diff:2,rule:{k:"boss",hud:"Boss : Robtec est buggé par son propre lore",tag:"Boss · Robtec buggé"},
+  tease:"6 h 06. Le lore finit où il a commencé. Robtec l'attend au champ, buggé par sa propre histoire.",
+  intro:[["prop","err",800,{glitch:1,s:0.9}],["prop","baud",470,{dir:1,sit:1}],["in","rob",650,-1,"stiff"],["mark","rob","bug"],["card","Chapitre 9 · 6 h 06","Le champ du lore"],
+   ["in","guss",-90,1],["in","zoul",-180,1],["in","jeremy",-270,1],["walk","guss",330],["walk","zoul",215],["walk","jeremy",100],
+   ["say","rob","Euuh… ouais… ouais… Erreur."],["say","rob","Abonne-toi… au lore."],["say","guss","Robtec. C'est moi. Guss."],["say","rob","Guss… fichier introuvable."],
+   ["sfx","boing"],["say","jeremy","Le chien en ballons… il bouge."],["say","zoul","Mets-le K.-O. Je lève la Paume."],["say","guss","Tiens bon, frère. J'arrive."],
+   ["rule","Boss : Robtec est buggé par son propre lore"]],
+  outro:[["prop","err",800,{glitch:1,s:0.9}],["prop","baud",470,{dir:1,sit:1}],["in","rob",650,-1,"hurt"],["in","guss",330,1],["in","zoul",215,1],["in","jeremy",100,1],
+   ["say","rob","Euuh… Guss ? J'ai fait quoi ?"],["say","guss","Ton lore t'a avalé. Fini."],
+   ["sfx","holy"],["say","jeremy","Eau bénite. Pour la fenêtre."],["unprop","err"],["prop","err",800,{glitch:2,s:0.9}],["sfx","glitch"],["wait",30],
+   ["pose","zoul","palmUp",{palm:true}],["sfx","gongS"],["say","zoul","Silence."],["unprop","err"],["prop","err",800,{ok:1,s:0.9}],["wait",30],
+   ["say","jeremy","« Fermer le lore ? Oui / Non »"],["pose","zoul","stand"],["say","rob","Euuh… ouais ouais ouais."],["sfx","ding"],["unprop","err"],["sfx","puff"],["wait",30],
+   ["say","guss","Il est parti. Erreur.exe est parti."],["say","rob","Et Baudruche ?"],["sfx","boing"],["say","jeremy","Il remue la queue."],["say","rob","Il voulait juste jouer, en fait."],
+   ["in","johan",1090,-1],["walk","johan",800],["say","johan","Je le prends. Sous blister."],["sfx","roar"],["mark","johan","!"],["say","johan","…Je repasserai."],["walk","johan",1160,9],
+   ["tel","Simpooky","Euuh… t'as appelé 47 fois ?"],["say","rob","Simpooky ! Le lore était réel !"],["tel","Simpooky","Euuh… ouais ouais ouais."],
+   ["say","guss","Je l'ai filmé. Ils existent."],["sfx","boing"],["say","rob","Euuh… il nous suit, là."],["say","guss","Alors le lore continue."],
+   ["card","Fin ?","Le lore est réel"]]}
+];
+/* ----- Histoire 4 : « Les Olympiades des Kheys » (compétition, 9 chapitres) — héros : Le 7 (il organise, il arbitre, il est imbattable)
+   et Semi (« Désespéré, toujours célibataire », il veut gagner une fois dans sa vie). Règle unique des Olympiades : tout se règle à la
+   baston. Semi gagne chaque combat… et perd chaque épreuve pour une raison absurde (faux départ, vote des petits, le pif de Jean, le
+   silence) : il collectionne les médailles en chocolat et les mange. On joue Le 7 quand il défend ses Jeux (le comité, les médailles
+   volées, le topic de Léo). Rôles : principaux Le 7, Semi ; gros rôles Streamer Masqué (il commente en direct), Jean, Oni, Zoulman ;
+   moyens Flo, Kev1, Jérémy, Kirby, Johan, Robtec, Guss, Léo ; apparitions Alain (président du comité, il dort), Crouzet (il a vendu
+   les médailles pour un rencard). Fil : la qualification pour la finale (il faut une médaille d'or) → l'épreuve du noir → la veille,
+   Le 7 défend Semi → la finale, Semi contre Le 7, et le podium. Rien de politique.
+   Une réplique = une bulle courte (36 signes au plus). ----- */
+const O4_IN=[["in","semi",-90,1],["walk","semi",330]];
+const ST4=[
+ {n:"La course",map:"juillet",hero:"semi",opp:"flo",rule:{k:"chrono",sec:30,hud:"Épreuve 1, la course : gagne en 30 secondes",tag:"Épreuve 1 · la course"},
+  tease:"Le 7 ouvre les Olympiades des Kheys. Semi a un plan : gagner. Une fois. Dans sa vie.",
+  intro:[["in","el7",720,-1],["in","stm",830,-1],["in","flo",590,-1],["card","Chapitre 1","La course"],...O4_IN,
+   ["sfx","bugle"],["pose","el7","talk"],["say","el7","Bienvenue aux Olympiades des Kheys !"],["say","el7","Neuf épreuves. Un seul champion."],
+   ["say","el7","Une seule règle : la baston."],["pose","el7","stand"],["say","stm","En direct. Pense à t'abonner."],
+   ["say","semi","Cette année, je gagne. Une fois."],["sfx","crickets"],["mark","flo","…"],["wait",40],
+   ["say","el7","Épreuve 1 : la course."],["pose","flo","salute"],["say","flo","Garde à vous. Je pars devant."],["pose","flo","stand"],["say","semi","Pas cette fois, Flo."],
+   ["rule","Épreuve 1, la course : gagne en 30 secondes"]],
+  outro:[["in","flo",590,-1,"hurt"],["in","semi",330,1],["in","el7",720,-1],["in","stm",830,-1],
+   ["say","semi","J'ai gagné ! J'AI GAGNÉ !"],["sfx","refWhistle"],["pose","el7","point",{point:true}],["say","el7","Faux départ. Tu es parti avant."],["pose","el7","stand"],
+   ["mark","semi","!"],["say","semi","Avant quoi ?"],["say","el7","Avant le coup de sifflet."],["say","el7","Médaille d'or : Flo."],
+   ["sfx","sadTromb"],["mark","semi","…"],["say","stm","Dur, Semi. Dur."],
+   ["say","el7","Tiens. Médaille en chocolat."],["pose","semi","present",{prop:"choco"}],["say","semi","…Merci."],["sfx","chomp"],["say","stm","Il la mange. En direct."]]},
+ {n:"Le lancer de doudou",map:"creche",hero:"semi",opp:"oni",rule:{k:"sanspe",hud:"Pas de peinture à la crèche : pas de spéciale",tag:"Épreuve 2 · le doudou"},
+  tease:"Épreuve 2 à la crèche : le lancer de doudou. Oni joue à domicile, et elle lance des briques.",
+  intro:[["in","oni",650,-1],["in","el7",820,-1],["card","Chapitre 2","Le lancer de doudou"],...O4_IN,
+   ["say","oni","Chut. Les petits font la sieste."],["say","el7","Épreuve 2 : le lancer de doudou."],
+   ["say","semi","Je lance loin. J'ai le bras."],["say","oni","Moi, je lance des briques."],["mark","semi","!"],
+   ["say","oni","Et pas de peinture chez moi."],["say","semi","Ok… pas de peinture."],["say","oni","Je peux faire tous les métiers."],["say","oni","Même championne olympique."],
+   ["rule","Pas de peinture à la crèche : pas de spéciale"]],
+  outro:[["in","oni",650,-1,"hurt"],["in","semi",330,1],["in","el7",820,-1],
+   ["say","semi","Cette fois, c'est bon ?"],["say","el7","Le jury a voté."],["say","el7","Le jury, c'est les petits."],
+   ["say","oni","Ils ont tous voté pour moi."],["sfx","sadTromb"],["mark","semi","…"],
+   ["say","el7","Médaille en chocolat, Semi."],["pose","semi","present",{prop:"choco"}],["sfx","chomp"],["say","semi","Elle a un goût de défaite."]]},
+ {n:"Le comité",map:"cafe",hero:"el7",opp:"kev1",opp2:"jeremy",rule:{k:"suite",hud:"Deux combats à la suite : ta vie ne remonte pas",tag:"Combat 1 sur 2",tag2:"Combat 2 sur 2 · ta vie ne remonte pas"},
+  tease:"Au café, le comité olympique se réunit. Kev1 crie au trucage, Jérémy veut une autorisation.",
+  intro:[["in","alain",820,-1,"doze",{cap:true}],["mark","alain","z"],["in","kev1",590,-1],["in","jeremy",705,-1],["card","Chapitre 3","Le comité olympique"],
+   ["in","el7",-90,1],["in","semi",-180,1],["walk","el7",330],["walk","semi",210],
+   ["say","kev1","Le 7 organise. Le 7 gagne."],["say","kev1","C'est truqué. Réveillez-vous."],["say","el7","Je participe même pas, Kev1."],["say","kev1","C'est exactement ce qu'ils disent."],
+   ["say","jeremy","Et l'autorisation, Le 7 ?"],["say","jeremy","Pas de papier, pas d'Olympiades."],["say","el7","Le président du comité a signé."],
+   ["say","jeremy","Le président dort."],["sfx","snore"],["say","el7","Bon. Je défends mes Olympiades."],
+   ["rule","Deux combats à la suite : ta vie ne remonte pas"]],
+  mid:[["in","kev1",830,-1,"hurt"],["in","jeremy",650,-1],["in","el7",330,1],
+   ["say","kev1","Moi, je reste éveillé."],["say","jeremy","À moi. Le règlement d'abord."]],
+  outro:[["in","kev1",830,-1,"hurt"],["in","jeremy",610,-1,"hurt"],["in","alain",720,-1,"doze",{cap:true}],["in","el7",330,1],["in","semi",210,1],
+   ["sfx","wakeUp"],["mark","alain","!"],["pose","alain","pfStance",{point:true}],["say","alain","C'est quoi ce bruit ?"],
+   ["say","el7","Le comité valide les Jeux ?"],["pose","alain","stand"],["say","alain","Hein, voilà. Je valide."],["say","alain","Faut le savoir, hein."],["say","jeremy","…Validé, alors."],
+   ["say","semi","Et moi, j'ai une médaille ?"],["say","el7","T'as pas combattu, Semi."],["sfx","sadTromb"],["say","semi","Même pas en chocolat ?"]]},
+ {n:"Le concours du pif",map:"comice",hero:"semi",opp:"jean",rule:{k:"pow",pow:1.3,hud:"Jean a pris son petit-déj de ferme : il frappe fort",tag:"Épreuve 3 · le pif"},
+  tease:"Épreuve 3 au comice : trouver le fromage, au nez, les yeux bandés. Semi s'est entraîné avec des chips.",
+  intro:[["in","jean",650,-1],["in","el7",820,-1],["card","Chapitre 4","Le concours du pif"],...O4_IN,
+   ["say","el7","Épreuve 3 : trouver le fromage."],["say","el7","Au nez. Les yeux bandés."],
+   ["pose","jean","sniff"],["say","jean","Une tomme. Derrière la vache."],["pose","jean","stand"],["say","semi","On a même pas commencé !"],
+   ["say","semi","Moi, je sens les chips à 10 mètres."],["say","jean","Moi, je sens ta peur."],["say","el7","On règle ça comme d'habitude."],
+   ["rule","Jean a pris son petit-déj de ferme : il frappe fort"]],
+  outro:[["in","jean",650,-1,"hurt"],["in","semi",330,1],["in","el7",820,-1],
+   ["say","semi","Gagné ! La médaille est à moi ?"],["say","el7","Le combat, oui. L'épreuve, non."],["say","el7","Jean a trouvé le fromage."],
+   ["pose","jean","sniff"],["say","jean","Je l'avais senti venir."],["pose","jean","stand"],["sfx","sadTromb"],
+   ["say","el7","Médaille en chocolat, Semi."],["pose","semi","present",{prop:"choco"}],["sfx","chomp"],["say","semi","Ça fait trois. J'ai plus faim."]]},
+ {n:"Le concours de silence",map:"ermitage",hero:"semi",opp:"zoul",diff:2,rule:{k:"normal",hud:"Zoulman est le plus rapide de la bande",tag:"Épreuve 4 · le silence"},
+  tease:"Épreuve 4 à l'ermitage : le concours de silence. Le premier qui parle a perdu.",
+  intro:[["in","zoul",650,-1,"zen"],["in","el7",820,-1],["card","Chapitre 5","Le concours de silence"],...O4_IN,
+   ["say","el7","Épreuve 4 : le silence."],["say","el7","Le premier qui parle a perdu."],["sfx","gongS"],["wait",70],["mark","semi","…"],["wait",60],
+   ["say","semi","…Ça a commencé, là ?"],["pose","zoul","palmUp",{palm:true}],["sfx","chut"],["wait",40],["say","el7","Semi a parlé. Zoulman gagne."],
+   ["mark","semi","colere"],["say","semi","C'est pas juste ! Revanche !"],["pose","zoul","stand"],["say","zoul","Chut. La paume a parlé."],
+   ["say","semi","Alors on se bat. Sans parler."],["rule","Zoulman est le plus rapide de la bande"]],
+  outro:[["in","zoul",650,-1,"hurt"],["in","semi",330,1],["in","el7",820,-1],
+   ["say","semi","Battu ! Et sans parler !"],["say","el7","Tu viens de parler."],["mark","semi","!"],["mark","zoul","…"],["wait",40],
+   ["say","el7","L'or reste à Zoulman."],["say","el7","Chocolat pour toi."],["pose","semi","present",{prop:"choco"}],["sfx","chomp"],["mark","semi","…"],["wait",30]]},
+ {n:"Les médailles",map:"shop",hero:"el7",opp:"kirby",rule:{k:"chrono",sec:45,hud:"Récupère les médailles avant la fermeture : 45 secondes",tag:"Avant la fermeture"},
+  tease:"Les médailles d'or ont disparu. On les a vues en vente au Grenier à jeux.",
+  intro:[["in","kirby",650,-1],["in","johan",820,-1],["card","Chapitre 6","Le Grenier à jeux"],["in","el7",-90,1],["walk","el7",330],
+   ["say","el7","Kirby ! Ce sont mes médailles !"],["say","kirby","Achetées ce matin. 2 € pièce."],["say","el7","À qui ?"],["say","kirby","Un gars pressé. Il avait un rencard."],
+   ["say","johan","Moi, je les mets sous blister."],["say","johan","Une de plus pour ma collection."],
+   ["say","el7","Rends-les. La finale approche."],["say","kirby","Je te les fais à 2 €."],["say","el7","Niveau Ligue des Champions, Kirby."],["say","kirby","Alors viens les chercher."],
+   ["rule","Récupère les médailles avant la fermeture : 45 secondes"]],
+  outro:[["in","kirby",650,-1,"hurt"],["in","el7",330,1],["in","johan",820,-1],
+   ["say","kirby","Bon. Je te les rends. À 2 €."],["sfx","cash"],["say","el7","…Tiens. 2 €."],["say","johan","Le blister, c'est offert."],["sfx","blister"],
+   ["say","kirby","Le gars pressé, c'était Crouzet."],["say","el7","Évidemment."],
+   ["say","el7","Pour la finale, il faut de l'or."],["say","johan","Et Semi n'a que du chocolat."],["say","el7","Il reste une épreuve. La pire."]]},
+ {n:"L'épreuve du noir",map:"urbex",hero:"semi",opp:"rob",rule:{k:"survie",sec:40,hud:"Épreuve 5 : reste 40 secondes dans le noir",tag:"Épreuve 5 · le noir"},
+  tease:"Dernière chance pour la finale : tenir 40 secondes dans l'hôpital abandonné. Robtec et Guss jugent.",
+  intro:[["in","rob",650,-1],["in","guss",820,-1,"film",{prop:"camcorder"}],["card","Chapitre 7","L'épreuve du noir"],
+   ["in","semi",-90,1],["in","el7",-180,1],["walk","semi",330],["walk","el7",200],
+   ["say","el7","Dernière épreuve avant la finale."],["say","el7","Tenir 40 secondes. Dans le noir."],
+   ["say","guss","Je filme. S'il y a un fantôme…"],["say","rob","Euuh… y en a toujours un."],
+   ["mark","semi","…"],["say","semi","J'ai… j'ai pas peur."],["say","rob","Euuh euuuh euhh… ouais ouais…"],["sfx","ghost"],["say","semi","Ok. J'ai un peu peur."],
+   ["say","el7","Tiens bon, Semi. Pour une fois."],["rule","Épreuve 5 : reste 40 secondes dans le noir"]],
+  outro:[["in","rob",650,-1,"hurt"],["in","semi",330,1],["in","el7",200,1],["in","guss",820,-1,"stand",{prop:"camcorder"}],
+   ["say","guss","40 secondes. Il a tenu."],["sfx","cheer"],["say","el7","Médaille d'or : Semi."],
+   ["mark","semi","!"],["say","semi","D'or ? Pas en chocolat ?"],["pose","semi","present",{prop:"gold"}],["say","el7","En or. Tu es en finale."],
+   ["say","semi","Je… je suis en finale."],["say","semi","Contre qui ?"],["pose","el7","cross"],["say","el7","Contre le tenant du titre."],["say","el7","Moi."],["mark","semi","…"],
+   ["say","rob","Euuh… bonne chance. Ouais ouais."]]},
+ {n:"La veille",map:"forum",hero:"el7",opp:"leo",rule:{k:"normal",hud:"Le 7 défend Semi : combat en une manche",tag:"Le 7 défend Semi"},
+  tease:"La veille de la finale, Léo ouvre un topic contre Semi. Semi l'a lu. Le 7 va le fermer.",
+  intro:[["in","leo",650,-1,"typing"],["card","Chapitre 8","La veille de la finale"],["in","el7",-90,1],["walk","el7",330],
+   ["pose","leo","stand"],["say","leo","Ayaaa, Semi en finale !"],["pose","leo","laptopUp"],["say","leo","Mon topic : « Il va pleurer »."],["say","leo","Déjà 60 pages de paris."],["pose","leo","stand"],
+   ["say","el7","Semi l'a lu. Il veut abandonner."],["say","leo","Ayaaa. C'est le jeu, khey."],["say","el7","Le jeu, c'est sur le terrain."],["say","el7","Ferme ce topic."],
+   ["say","leo","Viens le fermer toi-même."],["rule","Le 7 défend Semi : combat en une manche"]],
+  outro:[["in","leo",650,-1,"hurt"],["in","el7",330,1],
+   ["say","leo","Ok. Je ferme. Promis."],["pose","leo","typing"],["say","leo","Nouveau topic : « Semi y croit »."],["say","el7","Mieux."],
+   ["in","semi",1090,-1],["walk","semi",820],["say","semi","Le 7… pourquoi tu fais ça ?"],
+   ["say","el7","Tu ne t'es jamais arrêté, Semi."],["say","el7","Perdu partout. Jamais abandonné."],
+   ["say","semi","Je perds toujours."],["say","el7","Demain, tu joues. C'est tout."],["say","el7","Et je te ferai pas de cadeau."],["say","semi","…J'en veux pas."]]},
+ {n:"La finale",map:"city",hero:"semi",opp:"el7",diff:2,rule:{k:"boss",hud:"Finale : Le 7 joue niveau Ligue des Champions",tag:"Finale · Le 7"},
+  tease:"La finale au city stade, sous les projecteurs. Toute la bande regarde. Semi contre Le 7.",
+  intro:[["in","el7",650,-1],["in","stm",820,-1],["card","Chapitre 9","La finale"],...O4_IN,
+   ["say","stm","Finale des Olympiades. En direct."],["say","stm","Douze mille personnes regardent."],["sfx","cheer"],
+   ["say","el7","Prêt, Semi ?"],["say","semi","J'ai même pas mis pause."],["say","semi","…Je rigole. Je suis prêt."],
+   ["say","el7","Niveau Ligue des Champions."],["say","semi","Niveau canapé. Allons-y."],["rule","Finale : Le 7 joue niveau Ligue des Champions"]],
+  outro:[["in","el7",650,-1,"hurt"],["in","semi",330,1],["in","stm",820,-1],
+   ["mark","semi","?"],["say","semi","J'ai… gagné ?"],["say","stm","SEMI A GAGNÉ ! EN DIRECT !"],["sfx","cheer"],
+   ["pose","el7","stand"],["say","el7","Niveau Ligue des Champions, Semi."],["wait",30],
+   ["out","el7"],["out","semi"],["out","stm"],["prop","podium",480],
+   ["in","semi",480,1,"present",{prop:"trophy",y:-74}],["in","el7",364,1,"stand",{y:-50}],["in","jean",596,-1,"stand",{y:-32}],["in","stm",820,-1],["sfx","cheer"],
+   ["say","semi","Pour une fois. Une seule fois."],["say","el7","Ce sera pas la dernière."],["say","jean","Je l'avais senti venir."],
+   ["in","crouzet",-120,1],["walk","crouzet",150],["say","crouzet","Désolé pour les médailles."],["say","crouzet","J'avais un rencard."],
+   ["mark","semi","coeur"],["say","semi","Attends… elle m'a regardé, là ?"],["mark","crouzet","!"],["say","crouzet","Hé ! C'est ma phrase, ça !"],
+   ["card","Fin","Les Olympiades des Kheys"]]}
+];
+/* ----- Histoire 5 : « Bloqués au chalet » (huis clos, 9 chapitres, trois jours de tempête) — héroïnes et héros : Oni (elle a loué le
+   chalet ; elle gère la bande comme sa crèche : l'appel, le partage, la sieste) et Jérémy (le « règlement du chalet », ses articles,
+   ses PV, son enquête). Un chapitre sur deux, on joue l'un puis l'autre. Presque tout se passe dans le chalet (nouvelle map),
+   pendant la coupure : bougies, cheminée, blizzard derrière la vitre. Rôles : principaux Oni, Jérémy ; gros rôles Kev1 (la cave
+   « inondée », le bunker), Flo (le bidon de sa Mégane), Semi (la faim), Jean (sorti de la tempête) ; moyens Crouzet, Zoulman,
+   Le E, Guss, Robtec ; apparitions Le 7 (le chasse-neige), Kirby. Fil : la coupure → Kev1 a demandé à Zoulman de garder la cave
+   → « la cave est inondée » → le fromage disparaît → Jean sent « la tomme… et l'alu » → la vidéo de Guss : un fantôme en couverture,
+   un chapeau qui brille → le bunker de Kev1 (couvertures, alu, fromages et le fusible du chalet) → l'aube, dans la neige.
+   Rien de politique. Une réplique = une bulle courte (36 signes au plus). ----- */
+const C5_OJ=[["in","oni",-90,1],["in","jeremy",-180,1],["walk","oni",330],["walk","jeremy",220]];   // Oni devant (on joue Oni)
+const C5_JO=[["in","jeremy",-90,1],["in","oni",-180,1],["walk","jeremy",330],["walk","oni",220]];   // Jérémy devant (on joue Jérémy)
+const ST5=[
+ {n:"La montée",map:"neige",hero:"oni",opp:"crouzet",rule:{k:"chrono",sec:45,hud:"Ramène-le avant la tempête : 45 secondes",tag:"Avant la tempête"},
+  tease:"Oni a loué un chalet pour la bande. La tempête arrive, et Crouzet veut déjà redescendre.",
+  intro:[["in","oni",330,1],["in","jeremy",200,1],["in","crouzet",520,-1],["in","flo",660,-1],["in","kev1",790,-1],["card","Chapitre 1 · 16 h","La montée"],
+   ["pose","oni","talk"],["say","oni","L'appel ! Jérémy ?"],["say","jeremy","Présent."],["say","oni","Flo ?"],["say","flo","Présent. Ma Mégane est en bas."],
+   ["say","oni","Kev1 ?"],["say","kev1","Présent. Pas de réseau ici."],["say","kev1","C'est voulu, ça."],["pose","oni","stand"],
+   ["say","jeremy","Règlement du chalet. Article 1…"],["mark","crouzet","coeur"],["say","crouzet","La monitrice de ski, en bas…"],["say","crouzet","Elle m'a regardé, là."],
+   ["say","oni","Personne ne redescend."],["say","oni","La tempête arrive."],["face","crouzet",1],["say","crouzet","J'te rappelle, Oni !"],
+   ["mark","oni","colere"],["say","oni","Toi, je te ramène."],["rule","Ramène-le avant la tempête : 45 secondes"]],
+  outro:[["in","crouzet",650,-1,"hurt"],["in","oni",330,1],["in","jeremy",200,1],
+   ["say","crouzet","Ok… ok. Je reste."],["say","oni","Merci. Tout le monde dedans."],["say","jeremy","Article 1 : on reste groupés."],["say","jeremy","Article 2 : on partage."],
+   ["in","semi",-110,1],["walk","semi",120,5],["say","semi","Attendez-moi ! J'ai la raclette !"],
+   ["say","oni","Une raclette. Dix personnes."],["say","oni","On partagera. Comme à la crèche."],["sfx","whoosh"],
+   ["walk","oni",1100,7],["walk","jeremy",1060,7],["walk","crouzet",1140,7],["walk","semi",1020,6],["wait",30]]},
+ {n:"La coupure",map:"chalet",hero:"jeremy",opp:"zoul",rule:{k:"sanspe",hud:"Pas d'eau bénite sur le parquet : pas de spéciale",tag:"Pas de spéciale"},
+  tease:"20 h. Semi branche la raclette… et tout s'éteint. Jérémy veut voir le compteur, à la cave.",
+  intro:[["set","chl",1],["in","semi",590,-1],["in","kev1",830,-1],["in","zoul",715,-1],["card","Chapitre 2 · 20 h","La coupure"],...C5_JO,
+   ["say","semi","Je branche la raclette !"],["sfx","clank"],["set","chl",0],["sfx","mute"],["mark","semi","!"],["mark","oni","!"],["wait",40],
+   ["say","semi","J'ai rien fait ! Juré !"],["say","kev1","C'est eux. Ils nous coupent."],["say","oni","Qui ça, « eux » ?"],["say","kev1","Je dis ça, je dis rien."],
+   ["say","jeremy","Le compteur est à la cave."],["say","jeremy","J'y vais. Enquête officielle."],
+   ["pose","zoul","palmUp",{palm:true}],["sfx","chut"],["say","zoul","Chut. Personne ne descend."],["say","jeremy","Pourquoi, Zoulman ?"],
+   ["say","zoul","Kev1 m'a dit : les ondes."],["mark","kev1","…"],["pose","zoul","stand"],["say","jeremy","Pousse-toi. Article 3."],["say","zoul","La paume a parlé."],
+   ["rule","Pas d'eau bénite sur le parquet : pas de spéciale"]],
+  outro:[["in","zoul",650,-1,"hurt"],["in","jeremy",330,1],["in","oni",220,1],["in","kev1",830,-1],
+   ["say","zoul","Va. Mais la cave est froide."],["mark","kev1","!"],["say","kev1","Attends ! La cave est inondée."],["say","kev1","On n'y voit rien. Danger."],
+   ["say","oni","Il a raison. Pas dans le noir."],["say","oni","D'abord le feu. Après, la cave."],
+   ["say","jeremy","D'accord. Mais je note tout."],["pose","jeremy","think"],["say","jeremy","Kev1. Zoulman. La porte. Noté."]]},
+ {n:"La raclette",map:"chalet",hero:"oni",opp:"semi",rule:{k:"pow",pow:1.2,hud:"Semi a faim : il frappe plus fort",tag:"Semi a faim"},
+  tease:"21 h. Plus de courant pour l'appareil. Oni fait fondre le fromage au feu de cheminée. Semi a faim.",
+  intro:[["prop","tomme",822],["in","semi",650,-1],["card","Chapitre 3 · 21 h","La raclette"],...C5_OJ,
+   ["say","oni","Pas de courant ? On fait au feu."],["say","oni","Chacun son tour. Un poêlon chacun."],
+   ["say","semi","J'ai pas mangé depuis midi."],["say","oni","Personne n'a mangé depuis midi."],
+   ["sfx","sizzle"],["mark","semi","!"],["say","semi","Il est fondu. Il est à moi !"],["say","oni","Semi. Pose ce fromage."],
+   ["say","semi","J'ai même pas mis pause."],["say","semi","…Je veux dire : non."],["mark","oni","colere"],["say","oni","À la crèche, on partage."],
+   ["rule","Semi a faim : il frappe plus fort"]],
+  outro:[["prop","tomme",822],["in","semi",650,-1,"hurt"],["in","oni",330,1],["in","lee",150,1],
+   ["say","semi","Pardon… J'avais faim."],["say","oni","Tiens. Ta part. Comme les autres."],
+   ["say","lee","Il fait 11 degrés. Ça baisse."],["say","lee","Sans chauffage, cette nuit…"],
+   ["say","oni","Il reste un fromage entier."],["say","oni","Pour demain. Personne n'y touche."],["say","semi","Juré. Sur ma manette."]]},
+ {n:"Le groupe électrogène",map:"neige",hero:"jeremy",opp:"flo",rule:{k:"survie",sec:40,hud:"Tiens 40 secondes dans le froid",tag:"Tiens 40 secondes"},
+  tease:"Le lendemain matin. Le groupe électrogène est à sec. Flo a un bidon d'essence : celui de sa Mégane.",
+  intro:[["prop","groupe",790],["in","flo",640,-1],["card","Chapitre 4 · 9 h","Le groupe électrogène"],...C5_JO,
+   ["say","flo","Le groupe marche. Mais à sec."],["say","jeremy","Il faut de l'essence."],["say","oni","Flo, t'as un bidon, non ?"],
+   ["mark","flo","!"],["say","flo","Le bidon de ma Mégane ? Jamais."],["say","jeremy","Article 2 : on partage."],["say","flo","L'article 2 touche pas aux Mégane."],
+   ["say","oni","Flo. On a froid. Tous."],["pose","flo","salute"],["say","flo","Garde à vous. Je refuse."],["pose","flo","stand"],["say","jeremy","Alors je réquisitionne."],
+   ["rule","Tiens 40 secondes dans le froid"]],
+  outro:[["prop","groupe",790],["in","flo",640,-1,"hurt"],["in","jeremy",330,1],["in","oni",220,1],
+   ["say","flo","Bon. Prends le bidon."],["say","flo","Pour la bande. Pas pour toi."],["sfx","engine"],["wait",30],
+   ["say","jeremy","Il tourne ! Du courant !"],["say","flo","Pas beaucoup. Une seule prise."],["say","oni","Une prise. Pour quoi ?"],
+   ["say","flo","Le chauffage… ou la raclette."],["mark","oni","…"],["say","oni","Ce soir, on vote."]]},
+ {n:"Le vote",map:"chalet",hero:"oni",opp:"lee",rule:{k:"normal",hud:"Le gagnant choisit : raclette ou chauffage",tag:"Raclette ou chauffage"},
+  tease:"19 h. Une seule prise : la raclette ou le chauffage. Le vote est à égalité.",
+  intro:[["in","lee",650,-1],["in","semi",820,-1],["card","Chapitre 5 · 19 h","Le vote"],...C5_OJ,
+   ["say","jeremy","Résultat du vote : cinq partout."],["say","lee","Le chauffage. Sinon, hypothermie."],["say","semi","La raclette. Sinon, je pleure."],
+   ["say","oni","La raclette, ça réchauffe aussi."],["say","lee","Médicalement, non."],
+   ["say","jeremy","Égalité. Article 4 : la baston."],["say","oni","Le gagnant choisit. D'accord ?"],["say","lee","D'accord. Mais je t'ai prévenue."],
+   ["rule","Le gagnant choisit : raclette ou chauffage"]],
+  outro:[["in","lee",650,-1,"hurt"],["in","oni",330,1],["in","jeremy",220,1],["in","semi",820,-1],
+   ["say","oni","La raclette. Et des couvertures."],["say","lee","Patient stabilisé. Au suivant."],
+   ["say","semi","Je vais chercher le fromage !"],["walk","semi",1140,8],["wait",70],
+   ["in","semi",1140,-1],["walk","semi",820,9],["mark","semi","!"],["say","semi","Le fromage a disparu !"],
+   ["mark","oni","!"],["mark","jeremy","!"],["say","jeremy","Personne ne bouge."],["say","jeremy","Enquête officielle. Article 5."]]},
+ {n:"L'inconnu de la tempête",map:"chalet",hero:"jeremy",opp:"jean",rule:{k:"chrono",sec:50,hud:"Interroge-le avant que le feu s'éteigne : 50 secondes",tag:"Avant que le feu s'éteigne"},
+  tease:"22 h. On frappe à la porte. Jean sort de la tempête, couvert de neige. Le fromage a disparu ce soir.",
+  intro:[["in","jeremy",330,1],["in","oni",220,1],["card","Chapitre 6 · 22 h","L'inconnu de la tempête"],
+   ["sfx","bonk"],["wait",20],["sfx","bonk"],["mark","oni","!"],["say","oni","Quelqu'un frappe ?"],
+   ["in","jean",1090,-1],["walk","jean",650,3],["say","jean","Bonsoir. Je me suis perdu."],["say","jean","J'ai suivi l'odeur."],
+   ["say","jeremy","L'odeur de quoi ?"],["pose","jean","sniff"],["say","jean","Du fromage. À trois kilomètres."],["pose","jean","stand"],
+   ["mark","jeremy","!"],["say","jeremy","Le fromage a disparu ce soir."],["say","jeremy","Et toi, tu arrives ce soir."],
+   ["say","jean","Je l'avais senti venir."],["say","jeremy","Tu avoues ?"],["say","jean","J'avoue rien. Je sens."],
+   ["rule","Interroge-le avant que le feu s'éteigne : 50 secondes"]],
+  outro:[["in","jean",650,-1,"hurt"],["in","jeremy",330,1],["in","oni",220,1],
+   ["say","jean","C'est pas moi. Sens mes mains."],["say","jeremy","…Elles sentent le tracteur."],
+   ["pose","jean","sniff"],["say","jean","Le fromage est encore ici."],["say","jean","Ça sent la tomme… et l'alu."],["pose","jean","stand"],
+   ["mark","jeremy","?"],["say","jeremy","L'alu ?"],
+   ["in","kev1",1090,-1],["walk","kev1",820,6],["say","kev1","Quel alu ? Y a pas d'alu."],["say","kev1","Et la cave est inondée."],
+   ["mark","jean","?"],["say","jean","Je t'ai rien demandé."],["mark","kev1","…"],["walk","kev1",1160,7],["say","oni","…Il est bizarre, non ?"]]},
+ {n:"Le fantôme du chalet",map:"chalet",hero:"oni",opp:"guss",opp2:"rob",rule:{k:"suite",hud:"Deux combats à la suite : ta vie ne remonte pas",tag:"Combat 1 sur 2",tag2:"Combat 2 sur 2 · ta vie ne remonte pas"},
+  tease:"Minuit. Guss et Robtec filment « le fantôme du chalet ». Il passe chaque nuit dans le couloir.",
+  intro:[["in","guss",650,-1,"film",{prop:"camcorder"}],["in","rob",800,-1],["card","Chapitre 7 · minuit","Le fantôme du chalet"],["in","oni",-90,1],["walk","oni",330],
+   ["say","guss","Chut ! Il passe à minuit."],["say","rob","Euuh… le fantôme du chalet."],["say","oni","C'est l'heure de dormir. Tous."],["say","guss","Pas avant ma preuve."],
+   ["say","oni","Guss. Montre-moi la vidéo."],["say","guss","Pas avant de l'avoir montée."],["say","rob","Euuh… il dit toujours ça."],
+   ["mark","oni","colere"],["say","oni","Au lit. Ou je vous couche."],["rule","Deux combats à la suite : ta vie ne remonte pas"]],
+  mid:[["in","guss",830,-1,"hurt",{prop:"camcorder"}],["in","rob",650,-1],["in","oni",330,1],
+   ["say","guss","La caméra, Robtec ! Sauve-la !"],["say","rob","Euuh… je la retourne ?"]],
+  outro:[["in","guss",820,-1,"hurt",{prop:"camcorder"}],["in","rob",650,-1,"hurt"],["in","oni",330,1],
+   ["say","guss","D'accord. Regarde. Hier, minuit."],["video","fant",250],
+   ["mark","oni","?"],["say","oni","Un fantôme… avec un fromage ?"],["say","rob","Euuh… et un chapeau qui brille."],
+   ["say","oni","Ça brille comme… de l'alu."],["mark","oni","!"],["wait",20],["say","oni","Kev1."]]},
+ {n:"Le bunker",map:"chalet",hero:"jeremy",opp:"kev1",diff:2,rule:{k:"normal",hud:"Kev1 défend son bunker",tag:"Kev1 défend son bunker"},
+  tease:"2 h. Derrière le canapé, une cabane de couvertures couverte d'alu. Ça sent la tomme.",
+  intro:[["prop","fort",800],["in","kev1",650,-1,"stand",{foil:true}],["card","Chapitre 8 · 2 h","Le bunker"],...C5_JO,
+   ["say","oni","Des couvertures… et de l'alu."],["say","kev1","Bienvenue dans mon bunker."],["say","kev1","Pour la fin du monde."],
+   ["say","jeremy","Les fromages. Les bougies."],["say","jeremy","Et le fusible du chalet."],["mark","kev1","…"],["say","oni","C'est toi, la coupure ?!"],
+   ["pose","kev1","talk",{foil:true}],["say","kev1","Ils écoutaient. Par les prises."],["say","kev1","Réveille-toi, sans-âme."],["pose","kev1","stand",{foil:true}],
+   ["say","jeremy","La cave inondée, c'était ça."],["say","jeremy","Kev1, je te verbalise."],["rule","Kev1 défend son bunker"]],
+  outro:[["prop","fort",800],["in","kev1",650,-1,"hurt",{foil:true}],["in","jeremy",330,1],["in","oni",220,1],
+   ["say","kev1","Vous comprenez pas…"],["say","kev1","Cette tempête, c'est la fin."],
+   ["pose","kev1","stand",{foil:true,prop:"cheese"}],["say","kev1","Le dernier fromage vient avec moi."],["walk","kev1",1160,9],
+   ["mark","oni","!"],["say","oni","Dehors ? Dans la tempête ?!"],["say","jeremy","Je remets le fusible. Va, Oni."],
+   ["say","oni","On laisse personne dehors."],["say","oni","Même pas lui."],["walk","oni",1140,9],["wait",30]]},
+ {n:"La tempête",map:"neige",hero:"oni",opp:"kev1",diff:2,rule:{k:"boss",hud:"Boss : Kev1 croit à la fin du monde",tag:"Boss · Kev1"},
+  tease:"L'aube. Kev1 s'est enfui dans la neige avec le dernier fromage. Oni le rattrape.",
+  intro:[["in","kev1",650,-1,"stand",{foil:true,prop:"cheese"}],["card","Chapitre 9 · 7 h","La tempête"],["in","oni",-90,1],["walk","oni",330,8],
+   ["say","oni","Kev1 ! Rentre. Tu vas geler."],["say","kev1","C'est la fin, Oni. Regarde le ciel."],["say","oni","C'est une tempête. Pas la fin."],
+   ["say","kev1","C'est ce qu'ils veulent qu'on croie."],["say","oni","Je garde des petits toute l'année."],["say","oni","Je sais ramener ceux qui fuient."],
+   ["say","kev1","Viens me chercher, alors."],["rule","Boss : Kev1 croit à la fin du monde"]],
+  outro:[["in","kev1",650,-1,"hurt",{foil:true}],["in","oni",330,1],
+   ["say","kev1","J'avais peur, en vrai."],["say","kev1","Sans réseau… dans le noir…"],["say","oni","On a tous eu peur. Ensemble."],["say","oni","Viens. Il fait chaud dedans."],
+   ["sfx","engine"],["in","el7",1090,-1],["walk","el7",820],["say","el7","Route déneigée ! Niveau pro."],
+   ["in","jeremy",-110,1],["walk","jeremy",190],["say","jeremy","Fusible remis. Le courant revient."],["say","jeremy","Et la raclette chauffe."],
+   ["say","kev1","…J'ai droit à une part ?"],["say","jeremy","Après ton PV."],["say","oni","Et après la sieste. Pour tous."],
+   ["in","kirby",1160,-1],["walk","kirby",735],["say","kirby","Il reste de la raclette ?"],["mark","oni","?"],["say","oni","Kirby ? Tu sors d'où ?"],
+   ["say","kirby","De Lyon. Le chasse-neige m'a pris."],["card","Fin","Bloqués au chalet"]]}
 ];
 const STORIES=[
  {id:1,t:"La Ceinture a disparu",g:"Enquête",hero:["kirby","johan"],c:"#e8b53a",c2:"#21160b",ready:true,ch:ST1,stamp:"INTERROGÉ",
   pitch:"La ceinture de champion de Kirby disparaît. Il mène l'enquête, son jumeau Johan l'aide… à sa façon."},
- {id:2,t:"La nuit des Kheys",g:"Virée de nuit",hero:["flo","crouzet"],c:"#4f7fc4",c2:"#0b1326",pitch:"Kirby descend de Lyon pour une nuit. Flo fait le taxi, Crouzet disparaît à chaque arrêt."},
- {id:3,t:"Le lore est réel",g:"Horreur",hero:["rob","guss"],c:"#b8333f",c2:"#12070a",pitch:"À 3 h 33, le lore de Robtec devient réel."},
- {id:4,t:"Les Olympiades des Kheys",g:"Compétition",hero:["el7","semi"],c:"#3f9a6a",c2:"#0a1a12",pitch:"Le 7 organise des épreuves absurdes. Semi veut gagner une fois dans sa vie."},
- {id:5,t:"Bloqués au chalet",g:"Huis clos",hero:["oni","jeremy"],c:"#8fb3d9",c2:"#0e1622",pitch:"Tempête, plus de courant, et une seule raclette pour tout le monde."},
+ {id:2,t:"La nuit des Kheys",g:"Virée de nuit",hero:["flo","crouzet"],c:"#4f7fc4",c2:"#0b1326",ready:true,ch:ST2,stamp:"CROISÉ",pitch:"Kirby descend de Lyon pour une seule nuit. Flo fait le taxi, Crouzet disparaît à chaque arrêt."},
+ {id:3,t:"Le lore est réel",g:"Horreur",hero:["rob","guss"],c:"#b8333f",c2:"#12070a",ready:true,ch:ST3,stamp:"REDÉMARRÉ",pitch:"À 3 h 33, Robtec dit le nom. Son lore devient réel, et la bande se met à bugger."},
+ {id:4,t:"Les Olympiades des Kheys",g:"Compétition",hero:["el7","semi"],c:"#3f9a6a",c2:"#0a1a12",ready:true,ch:ST4,stamp:"ÉLIMINÉ",pitch:"Le 7 organise des épreuves absurdes. Semi veut gagner une fois dans sa vie."},
+ {id:5,t:"Bloqués au chalet",g:"Huis clos",hero:["oni","jeremy"],c:"#8fb3d9",c2:"#0e1622",ready:true,ch:ST5,stamp:"CALMÉ",pitch:"Tempête, plus de courant, et une seule raclette pour dix. Puis le fromage disparaît."},
  {id:6,t:"L'invasion des Sans-Âmes",g:"En ligne à deux",hero:["kev1",null],c:"#5ff2ff",c2:"#061317",coop:true,pitch:"En ligne à deux, avec un code : Nice a perdu son âme, réveillez-la."}
 ];
 /* ================= MODE HISTOIRE (V6.5) =================
@@ -8612,7 +9588,7 @@ function rosterById(id){return ROSTER.find(d=>d.id===id)}
 function arenaIdx(id){return Math.max(0,ARENAS.findIndex(a=>a.id===id))}
 function stLetters(t){return t.replace(/[\s….,!?'’-]/g,"").length}
 /* --- scènes --- */
-function sceneStart(sid,ci,which,onEnd){
+function sceneStart(sid,ci,which,onEnd){CHL_ON=0;
   const S=STORIES[sid-1],C=S.ch[ci],steps=C[which]||[];
   SC={sid,ci,which,steps,i:0,A:{},props:[],bub:null,card:null,rule:null,vid:null,wt:null,t:0,f:0,ar:arenaIdx(C.map),onEnd,n:0,out:null,cx:W/2};
   getBG(ARENAS[SC.ar]);show("sScene");try{musicPlay(ARENA_MUS[SC.ar])}catch(e){}
@@ -8620,16 +9596,19 @@ function sceneStart(sid,ci,which,onEnd){
 function scWalking(){return Object.values(SC.A).some(a=>Math.abs(a.tx-a.x)>1.5)}
 function scRun(){
   while(SC&&SC.i<SC.steps.length){const s=SC.steps[SC.i],k=s[0],a=SC.A[s[1]];
-    if(k==="in"){const d=rosterById(s[1]);if(d){const p=P[s[4]||"stand"]||P.stand;SC.A[s[1]]={id:s[1],d,x:s[2],tx:s[2],dir:s[3]||1,pose:Object.assign({},p),tp:p,mark:null,mt:0,ord:SC.n++,opts:s[5]||{},walk:0,sp:4.4,hx:0,hy:0,hr:0};img(d.face);if(d.faceKO)img(d.faceKO);if(d.faceWin)img(d.faceWin)}SC.i++;continue}
+    if(k==="in"){const d=rosterById(s[1]);if(d){const p=P[s[4]||"stand"]||P.stand;SC.A[s[1]]={id:s[1],d,x:s[2],tx:s[2],dir:s[3]||1,pose:Object.assign({},p),tp:p,mark:null,mt:0,ord:SC.n++,opts:s[5]||{},walk:0,sp:4.4,hx:0,hy:0,hr:0,y:s[5]&&s[5].y?GROUND+s[5].y:undefined};img(d.face);if(d.faceKO)img(d.faceKO);if(d.faceWin)img(d.faceWin)}SC.i++;continue}
     if(k==="pose"){if(a){a.tp=P[s[2]]||P.stand;a.opts=s[3]||{}}SC.i++;continue}
     if(k==="face"){if(a)a.dir=s[2];SC.i++;continue}
     if(k==="mark"){if(a){a.mark=s[2];a.mt=0;if(s[2]==="!"||s[2]==="?")try{SFX.stMark()}catch(e){}}SC.i++;continue}
     if(k==="walk"){if(a){a.tx=s[2];a.sp=s[3]||4.4}SC.i++;continue}
     if(k==="out"){delete SC.A[s[1]];SC.i++;continue}
     if(k==="sfx"){try{SFX[s[1]]()}catch(e){}SC.i++;continue}
-    if(k==="prop"){SC.props.push({k:s[1],x:s[2]});SC.i++;continue}
+    if(k==="prop"){SC.props.push({k:s[1],x:s[2],o:s[3]||{}});SC.i++;continue}
+    if(k==="set"){stSet(s[1],s[2]);SC.i++;continue}
+    if(k==="flick"){SC.flk={t:0,n:s[1]||30};SC.i++;continue}
     if(k==="unprop"){SC.props=SC.props.filter(p=>p.k!==s[1]);SC.i++;continue}
     if(k==="wait"){SC.wt=s[1];SC.t=0;return}
+    if(k==="tel"){SC.tel={who:s[1],txt:s[2],t:0,need:Math.round(Math.max(120,Math.min(330,56+4.6*stLetters(s[2]))))};try{SFX.notif()}catch(e){}return}
     if(k==="say"){SC.bub={who:s[1],txt:s[2],t:0,need:Math.round(Math.max(110,Math.min(330,48+4.6*stLetters(s[2]))))};return}
     if(k==="card"){SC.card={a:s[1],b:s[2],t:0};try{SFX.stCard()}catch(e){}return}
     if(k==="rule"){SC.rule={txt:s[1],t:0};try{SFX.confirm()}catch(e){}return}
@@ -8637,15 +9616,17 @@ function scRun(){
     SC.i++}
   if(SC&&SC.i>=SC.steps.length&&SC.out==null)SC.out=0}
 function scNext(){if(!SC)return;SC.i++;scRun()}
-function scEnd(){if(!SC)return;const cb=SC.onEnd;SC=null;if(cb)cb()}
+function scEnd(){if(!SC)return;CHL_ON=0;const cb=SC.onEnd;SC=null;if(cb)cb()}
 function sceneStep(){if(!SC)return;SC.f++;
   if(SC.out!=null){if(++SC.out>=14)scEnd();return}
   const spk=SC.bub&&SC.A[SC.bub.who];
-  for(const id in SC.A){const a=SC.A[id];a.pose=lerpPose(a.pose,a.tp,0.22);if(a.mark)a.mt++;if(a.mark&&a.mark!=="z"&&a.mt>80)a.mark=null;
+  for(const id in SC.A){const a=SC.A[id];a.pose=lerpPose(a.pose,a.tp,0.22);if(a.mark)a.mt++;if(a.mark&&a.mark!=="z"&&a.mark!=="bug"&&a.mt>80)a.mark=null;
     const dx=a.tx-a.x;if(Math.abs(dx)>1.5){const s=Math.sign(dx);a.x+=s*Math.min(a.sp,Math.abs(dx));a.walk+=0.21*Math.min(1.6,a.sp/4.4);a.dir=s}else{a.x=a.tx;a.walk=0}}
   // la caméra glisse doucement vers celui qui parle (jamais plus loin que le bord du décor)
   const tc=W/2+Math.max(-34,Math.min(34,spk?(spk.x-W/2)*0.12:0));SC.cx+=(tc-SC.cx)*0.04;
+  if(SC.flk&&++SC.flk.t>=SC.flk.n)SC.flk=null;
   if(SC.bub){if(!scWalking()){SC.bub.t++;if(SC.bub.t>=SC.bub.need){SC.bub=null;scNext()}}}
+  else if(SC.tel){if(!scWalking()){SC.tel.t++;if(SC.tel.t>=SC.tel.need){SC.tel=null;scNext()}}}
   else if(SC.card){SC.card.t++;if(SC.card.t>=150){SC.card=null;scNext()}}
   else if(SC.rule){SC.rule.t++;if(SC.rule.t>=190){SC.rule=null;scNext()}}
   else if(SC.vid){SC.vid.t++;if(SC.vid.t>=SC.vid.need){SC.vid=null;scNext()}}
@@ -8660,7 +9641,10 @@ function scWalkPose(a){const ph=a.walk,sw=Math.sin(ph),q=Math.min(1.5,a.sp/4.4);
 function scPose(a){if(a.walk)return scWalkPose(a);const b=Math.sin(SC.f*0.055+a.ord*1.7),o=Object.assign({},a.pose);o.t+=b*1.1;o.hd-=b*1.4;
   const B=SC.bub;if(B&&B.who===a.id&&B.t<B.need*0.75&&!scWalking())o.hd+=Math.sin(B.t*0.32)*2.6;return o}
 function scBody(c,a,X0,Y0,S){const o=Object.assign({noShadow:true},a.opts);o.track=true;LASTHEAD=null;
-  drawFighterAt(c,a.d,a.d.col,scPose(a),a.x,GROUND,a.dir,o);
+  const bj=a.mark==="bug"&&SC.f%46<5?((SC.f*7)%5)-2:0;
+  if(a.opts.lie){const bh=196*a.d.h;c.save();c.translate(a.x,GROUND-(a.opts.ly||64));c.rotate(-Math.PI/2);drawFighterAt(c,a.d,a.d.col,P.benchSleep,0,bh*0.5,1,o);c.restore()}
+  else drawFighterAt(c,a.d,a.d.col,scPose(a),a.x+bj,a.y!=null?a.y:GROUND,a.dir,Object.assign({},o,{foil:false}));
+  if(a.opts.foil&&!a.opts.lie)stFoil(c);
   if(LASTHEAD){const m=LASTHEAD.m;a.hx=(m.e+X0)/S;a.hy=(m.f+Y0)/S;a.hr=LASTHEAD.R*Math.hypot(m.a,m.b)/S;if(o.cap&&typeof alCap==="function")alCap(c)}
 }
 function scHead(a){if(a.hr)return [a.hx,a.hy-a.hr*0.9];const z=SCZ;return [(a.x-SC.cx)*z+W/2,GROUND-226*a.d.h*z]}
@@ -8708,6 +9692,7 @@ function scMark(g,a){const k=Math.min(1,a.mt/5),m=a.mark,j=Math.sin(Math.min(1,a
   if(m==="z"){g.font=`26px ${FT}`;for(let i=0;i<3;i++){const u=((SC.f*0.012+i/3)%1);g.globalAlpha=Math.sin(u*Math.PI);g.lineWidth=5;g.strokeStyle="#0c0c10";g.strokeText("z",i*9+u*14,-u*44-i*10);g.fillStyle="#e9eefc";g.fillText("z",i*9+u*14,-u*44-i*10)}g.globalAlpha=1}
   else if(m==="…"){for(let i=0;i<3;i++){g.fillStyle="#0c0c10";g.beginPath();g.arc(-14+i*14,0,6.5,0,6.2832);g.fill();g.fillStyle="#f2ede4";g.beginPath();g.arc(-14+i*14,0,4.6,0,6.2832);g.fill()}}
   else if(m==="colere"){g.strokeStyle="#0c0c10";g.lineWidth=9;g.lineCap="round";for(let p=0;p<2;p++){if(p){g.strokeStyle="#ff3b1f";g.lineWidth=5}for(let i=0;i<4;i++){g.save();g.rotate(i*Math.PI/2);g.beginPath();g.moveTo(5,-15);g.quadraticCurveTo(4,-5,15,-5);g.stroke();g.restore()}}}
+  else if(m==="bug")scMarkBug(g);else if(m==="coeur")scMarkHeart(g,a.mt);
   else{g.font=`64px ${FT}`;g.lineWidth=10;g.strokeStyle="#0c0c10";g.strokeText(m,0,0);g.fillStyle=m==="!"?"#ffe14a":"#f2ede4";g.fillText(m,0,0)}
   g.restore()}
 // la bulle : une seule à la fois, au-dessus de celui qui parle, avec son nom
@@ -8758,9 +9743,8 @@ function stVitrine(g,x,f,empty){const gy=GROUND,top=gy-206;
   g.fillStyle="rgba(170,210,240,.1)";g.fillRect(x-52,top,104,80);g.strokeStyle="rgba(220,240,255,.7)";g.lineWidth=2;g.strokeRect(x-52,top,104,80);
   g.fillStyle="rgba(255,255,255,.22)";g.beginPath();g.moveTo(x-44,top+4);g.lineTo(x-30,top+4);g.lineTo(x-50,top+40);g.lineTo(x-50,top+20);g.closePath();g.fill();
   if(empty)return;const tw=0.5+0.5*Math.sin(f*0.08);g.fillStyle=`rgba(255,246,200,${0.5+0.5*tw})`;g.beginPath();for(let i=0;i<8;i++){const r=i%2?2:8,a=i*Math.PI/4;g.lineTo(x+18+Math.cos(a)*r,gy-170+Math.sin(a)*r)}g.closePath();g.fill()}
-function scProps(g){for(const p of SC.props){if(p.k==="vitrine"||p.k==="vitrineVide")stVitrine(g,p.x,SC.f,p.k==="vitrineVide")}}
 /* --- la vidéo de Guss (vision de nuit, floue) : une silhouette de raton court au fond du couloir, un truc doré à la main --- */
-function scVideo(g,v){const t=v.t,u=Math.max(0,Math.min(1,Math.min(t/8,(v.need-t)/8)));
+function scVideo(g,v){if(v.k!=="rat"){scVideo2(g,v);return}const t=v.t,u=Math.max(0,Math.min(1,Math.min(t/8,(v.need-t)/8)));
   const w=560,h=315,x=(W-w)/2,y=40,c=SCV||(SCV=document.createElement("canvas"));if(c.width!==224){c.width=224;c.height=126}
   const q=c.getContext("2d");q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation="source-over";q.globalAlpha=1;
   q.fillStyle="#0a140c";q.fillRect(0,0,224,126);
@@ -8800,8 +9784,10 @@ function drawScene(g){const A=ARENAS[SC.ar],z=SCZ;
   if(A.fg){g.save();g.translate(W/2,GROUND);g.scale(z,z);g.translate(-SC.cx,-GROUND);try{A.fg(g,SC.f)}catch(e){}g.restore()}
   g.save();g.globalCompositeOperation="soft-light";g.fillStyle=A.grade;g.fillRect(0,0,W,H);g.restore();
   g.drawImage(vignette(),0,0,W,H);
+  if(SC.flk)scFlick(g,SC.flk);
   for(const a of L)if(a.mark)scMark(g,a);
   if(SC.bub&&!scWalking())scBubble(g,SC.bub);
+  if(SC.tel&&!scWalking())scTel(g,SC.tel);
   if(SC.card)scCard(g,SC.card);
   if(SC.rule)scRule(g,SC.rule);
   if(SC.vid)scVideo(g,SC.vid);
@@ -8810,7 +9796,7 @@ function drawScene(g){const A=ARENAS[SC.ar],z=SCZ;
 function storyFight(sid,ci,carry){const S=STORIES[sid-1],C=S.ch[ci],second=carry!=null;
   const hero=rosterById(C.hero),opp=rosterById(second?C.opp2:C.opp),r=C.rule||{k:"normal",hud:"Combat en une manche"};
   SC=null;show(null);
-  newMatch(hero,opp,"cpu",C.diff!=null?C.diff:1,true,arenaIdx(C.map));
+  CHL_ON=0;newMatch(hero,opp,"cpu",C.diff!=null?C.diff:1,true,arenaIdx(C.map));
   G.story={sid,ci,second,carry:carry||null,noSp:r.k==="sanspe",boss:r.k==="boss",pow:r.pow||1,chrono:r.k==="chrono",survie:r.k==="survie",sec:r.sec||0,
     hud:("Chapitre "+(ci+1)+" · "+(second&&r.tag2?r.tag2:(r.tag||r.hud))).toUpperCase()};
   if(r.sec)G.timer=r.sec*60;
@@ -8855,8 +9841,8 @@ function stMotif(g,S){const E=(x,y,a,b)=>{g.beginPath();g.ellipse(x,y,a,b,0,0,6.
     g.fillStyle="#1a2640";for(let i=0;i<6;i++)g.fillRect(19+i*38,40+((i*37)%50),30,120);g.fillStyle="#f4c983";for(let i=0;i<14;i++)g.fillRect(28+((i*53)%200),60+((i*31)%90),5,7);
     g.fillStyle="rgba(255,240,190,.3)";g.beginPath();g.moveTo(60,140);g.lineTo(240,110);g.lineTo(240,170);g.closePath();g.fill();g.fillStyle="#ffe9a8";E(60,140,10,6);E(96,141,10,6)}
   else if(S.id===3){ // la fenêtre de l'hôpital, des yeux dans le noir
-    g.fillStyle="#2a1418";g.fillRect(60,30,140,120);g.fillStyle="#0c0608";g.fillRect(68,38,58,52);g.fillRect(134,38,58,52);g.fillRect(68,96,58,46);g.fillRect(134,96,58,46);
-    g.fillStyle="#ff3b3b";E(150,66,6,3);E(170,66,6,3);g.fillStyle="#e9eefc";g.font=`22px ${FT}`;g.textAlign="center";g.fillText("3 H 33",130,172)}
+    g.fillStyle="#2a1418";g.fillRect(70,16,120,98);g.fillStyle="#0c0608";g.fillRect(77,23,50,40);g.fillRect(133,23,50,40);g.fillRect(77,69,50,38);g.fillRect(133,69,50,38);
+    g.fillStyle="#ff3b3b";E(150,44,6,3);E(168,44,6,3);g.fillStyle="#e9eefc";g.font=`22px ${FT}`;g.textAlign="center";g.fillText("3 H 33",130,140)}
   else if(S.id===4){ // le podium et le ballon
     g.fillStyle="#e8b53a";g.fillRect(100,80,60,70);g.fillStyle="#c9ced6";g.fillRect(40,105,60,45);g.fillStyle="#b8732e";g.fillRect(160,118,60,32);
     g.fillStyle="#0c0c10";g.font=`30px ${FT}`;g.textAlign="center";g.fillText("1",130,124);g.fillStyle="#f2ede4";E(204,58,16,16);g.fillStyle="#0c0c10";E(204,58,5,5)}
@@ -12446,8 +13432,8 @@ function updateCam(){
 }
 /* lumière de contour : chaque arène éclaire les combattants depuis sa source de lumière */
 const RIM={prom:["#ffb070",0.75,-0.65,0.55],vn:["#a9b8ff",0.8,-0.6,0.45],rea:["#b4f7ff",0.1,-1,0.42],neige:["#eef8ff",-0.6,-0.8,0.5],creche:["#ffd9a0",-0.7,-0.7,0.42],
-  z51:["#7dffb8",0.25,-0.97,0.55],cathe:["#ffd08a",0,-1,0.5],juillet:["#fff0c8",0.8,-0.6,0.45],forum:["#ff7ae0",-0.8,-0.6,0.6],piaule:["#c49bff",-0.25,-0.97,0.5],shop:["#ff9fe0",0.15,-0.99,0.5],stream:["#ffd6fb",-0.7,-0.72,0.55],urbex:["#cfe2ff",-0.75,-0.66,0.5],ermitage:["#ffe2b0",0.6,-0.78,0.5],champ:["#eef4ff",-0.3,-0.95,0.4],comice:["#ffe7b8",-0.65,-0.76,0.48],salon:["#fff2dc",0.2,-0.98,0.45],city:["#eaf2ff",-0.35,-0.94,0.5],cafe:["#ffe6bf",0.1,-0.99,0.45]};
-const REFL={rea:0.2,cathe:0.24,shop:0.2,forum:0.28,creche:0.1,vn:0.12,piaule:0.08,juillet:0.06,stream:0.12,urbex:0.12,ermitage:0.1,champ:0.05};
+  z51:["#7dffb8",0.25,-0.97,0.55],cathe:["#ffd08a",0,-1,0.5],juillet:["#fff0c8",0.8,-0.6,0.45],forum:["#ff7ae0",-0.8,-0.6,0.6],piaule:["#c49bff",-0.25,-0.97,0.5],shop:["#ff9fe0",0.15,-0.99,0.5],stream:["#ffd6fb",-0.7,-0.72,0.55],urbex:["#cfe2ff",-0.75,-0.66,0.5],ermitage:["#ffe2b0",0.6,-0.78,0.5],champ:["#eef4ff",-0.3,-0.95,0.4],comice:["#ffe7b8",-0.65,-0.76,0.48],salon:["#fff2dc",0.2,-0.98,0.45],city:["#eaf2ff",-0.35,-0.94,0.5],cafe:["#ffe6bf",0.1,-0.99,0.45],chalet:["#ffbd7a",0.12,-0.99,0.5]};
+const REFL={rea:0.2,cathe:0.24,shop:0.2,forum:0.28,creche:0.1,vn:0.12,piaule:0.08,juillet:0.06,stream:0.12,urbex:0.12,ermitage:0.1,champ:0.05,chalet:0.06};
 /* Calques des combattants (V4)
    RC  : les corps, dessinés une seule fois
    RCH : leur silhouette à demi-taille (une seule lecture du grand calque, tout le reste part d'elle)
@@ -12464,7 +13450,7 @@ let LIGHT={x:0.55,y:-0.83};
 function setLight(lx,ly){const sx=lx>=0?1:-1,ax=Math.max(Math.abs(lx),0.45),n=Math.hypot(ax,ly)||1;LIGHT.x=sx*ax/n;LIGHT.y=ly/n}
 // ombre portée : [penché, longueur, force] par arène (soleil bas = ombres longues, plafonnier = ombres courtes)
 const SHD={prom:[-0.5,0.46,0.34],vn:[-0.45,0.3,0.3],rea:[-0.08,0.2,0.22],neige:[0.4,0.34,0.26],creche:[0.4,0.26,0.2],z51:[-0.2,0.24,0.34],cathe:[0,0.24,0.3],
-  juillet:[-0.5,0.3,0.3],forum:[0.45,0.26,0.3],piaule:[0.2,0.22,0.3],shop:[-0.1,0.2,0.26],stream:[0.4,0.26,0.32],urbex:[0.5,0.36,0.36],ermitage:[-0.5,0.4,0.3],champ:[0.16,0.2,0.2],comice:[0.33,0.3,0.3],salon:[0.12,0.24,0.3],city:[0.25,0.28,0.32],cafe:[0.05,0.24,0.3]};
+  juillet:[-0.5,0.3,0.3],forum:[0.45,0.26,0.3],piaule:[0.2,0.22,0.3],shop:[-0.1,0.2,0.26],stream:[0.4,0.26,0.32],urbex:[0.5,0.36,0.36],ermitage:[-0.5,0.4,0.3],champ:[0.16,0.2,0.2],comice:[0.33,0.3,0.3],salon:[0.12,0.24,0.3],city:[0.25,0.28,0.32],cafe:[0.05,0.24,0.3],chalet:[-0.04,0.22,0.32]};
 const SHCOL="#0d0820",LITK={form:0.2,foot:0.2,top:0.025,off:9.5};
 // dernière silhouette dessinée (sert à tenir les combattants hors du halo lumineux : visages et peaux restent nets)
 const LITR={ok:false,x:0,y:0,w:0,h:0,w4:0,h4:0};
@@ -12654,7 +13640,7 @@ function lightning(g,f){
 const [BL1,b1x]=mkC(),[BT1,t1x]=mkC(),[BL2,b2x]=mkC(),[BL3,b3x]=mkC();
 let POSTN=0;
 // force du halo par arène (les décors déjà très clairs en reçoivent moins)
-const BLOOM={prom:0.5,vn:0.58,rea:0.4,neige:0.3,creche:0.3,z51:0.6,cathe:0.55,juillet:0.36,forum:0.28,piaule:0.55,shop:0.36,stream:0.55,urbex:0.6,ermitage:0.4,champ:0.26,comice:0.3,salon:0.36,city:0.42,cafe:0.4};
+const BLOOM={prom:0.5,vn:0.58,rea:0.4,neige:0.3,creche:0.3,z51:0.6,cathe:0.55,juillet:0.36,forum:0.28,piaule:0.55,shop:0.36,stream:0.55,urbex:0.6,ermitage:0.4,champ:0.26,comice:0.3,salon:0.36,city:0.42,cafe:0.4,chalet:0.55};
 function quarterFrame(){
   const cw=cv.width,ch=cv.height,w1=Math.max(8,cw>>2),h1=Math.max(8,ch>>2);
   if(BL1.width!==w1||BL1.height!==h1){BL1.width=BT1.width=w1;BL1.height=BT1.height=h1;BL2.width=w1>>1;BL2.height=h1>>1;BL3.width=w1>>2;BL3.height=h1>>2;
@@ -12715,7 +13701,7 @@ function ambTick(){
    et une flaque de lumière au sol les suit comme un projecteur de scène. */
 const HAZE={prom:["255,150,95",0.02,0.15],vn:["80,100,215",0.03,0.15],rea:["150,225,235",0.02,0.12],neige:["215,235,255",0.02,0.14],creche:["255,225,170",0.02,0.1],
   z51:["70,220,150",0.03,0.13],cathe:["255,190,120",0.03,0.14],juillet:["255,235,200",0.02,0.1],forum:["190,100,255",0.03,0.14],piaule:["120,95,255",0.03,0.13],
-  shop:["255,130,220",0.02,0.11],stream:["160,95,255",0.03,0.13],urbex:["110,160,200",0.04,0.17],ermitage:["255,214,160",0.02,0.1],champ:["226,234,228",0.02,0.1],comice:["255,236,200",0.02,0.1],salon:["255,225,190",0.02,0.1],city:["200,215,255",0.03,0.12],cafe:["255,226,190",0.02,0.1]};
+  shop:["255,130,220",0.02,0.11],stream:["160,95,255",0.03,0.13],urbex:["110,160,200",0.04,0.17],ermitage:["255,214,160",0.02,0.1],champ:["226,234,228",0.02,0.1],comice:["255,236,200",0.02,0.1],salon:["255,225,190",0.02,0.1],city:["200,215,255",0.03,0.12],cafe:["255,226,190",0.02,0.1],chalet:["255,180,120",0.03,0.12]};
 // la brume est peinte une fois pour toutes dans l'image du décor (aucun coût pendant le combat)
 function bakeHaze(g,A){const hz=HAZE[A.id];if(!hz)return;
   const gr=g.createLinearGradient(0,0,0,FL+46);gr.addColorStop(0,`rgba(${hz[0]},${hz[1]})`);gr.addColorStop(0.72,`rgba(${hz[0]},${hz[2]*0.75})`);gr.addColorStop(0.9,`rgba(${hz[0]},${hz[2]})`);gr.addColorStop(1,`rgba(${hz[0]},0)`);
@@ -13222,7 +14208,7 @@ stWire();beWire();img(CHLOE_FACE);gfxApply();resize();show("sTitle");requestAnim
    Transport : MQTT sur WebSocket via des serveurs publics gratuits (aucun compte). Le 1er caractère du code dit quel serveur.
    Combat : « lockstep » avec retard d'entrée — chaque téléphone calcule le combat lui-même avec les touches des deux joueurs,
    au même rythme d'images ; les spectateurs du roi de la colline calculent aussi le combat à partir des mêmes touches. */
-const NET_PV="6.8",NET_FAST=/[?&]fast=1/.test(location.search);
+const NET_PV="6.9",NET_FAST=/[?&]fast=1/.test(location.search);
 // serveurs publics essayés dans l'ordre (le dernier passe par le port 443, utile si un wifi bloque les autres ports)
 // plusieurs serveurs publics en même temps : chaque message part sur tous ceux qui répondent (si un réseau en bloque un, les autres prennent le relais)
 const NETB=[["wss://broker.emqx.io:8084/mqtt"],["wss://broker.hivemq.com:8884/mqtt"],["wss://test.mosquitto.org:8081/mqtt"],["wss://mqtt.eclipseprojects.io:443/mqtt"],["wss://public.cloud.shiftr.io",{u:"public",p:"public"}]];
