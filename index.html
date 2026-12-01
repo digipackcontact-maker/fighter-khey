@@ -67,6 +67,7 @@ canvas#c{position:absolute;display:block}
 .ogrid{display:grid;grid-template-columns:1fr 1fr;gap:9px 26px;width:min(980px,100%)}
 .ogrid .orow,.ogrid .jrow{width:auto}
 .ogrid .jrow{grid-column:1/-1}
+.obot{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:14px;width:min(980px,100%)}.obot .orow{width:auto;padding:6px 14px}.obot .orow .on-l{font-size:14px;flex:0 1 auto}
 .ogrid .orow .on-l{font-size:16px}
 .ogrid .orow,.ogrid .jrow{padding:6px 14px}
 .ohdr{font-family:var(--T);font-size:calc(var(--rh)*.1);text-transform:uppercase;margin-bottom:10px}
@@ -356,6 +357,7 @@ canvas#c{position:absolute;display:block}
     <div class="k thr" data-k="th" style="right:206px;bottom:8px;width:58px;height:58px;font-size:12.5px;letter-spacing:.03em">Saisir</div>
   </div>
 </div>
+<div id="perfm" style="display:none;position:absolute;left:50%;bottom:4px;transform:translateX(-50%);z-index:30;pointer-events:none;font:700 11px/1.2 var(--U);letter-spacing:.04em;color:#f2ede4;background:rgba(12,12,16,.62);padding:2px 8px;white-space:nowrap"></div>
 <button class="topb" id="pause" aria-label="Pause"><svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" y="1" width="4" height="14" fill="currentColor"/><rect x="9" y="1" width="4" height="14" fill="currentColor"/></svg></button>
 <canvas id="mbg"></canvas><div id="saProbe"></div>
 
@@ -363,7 +365,7 @@ canvas#c{position:absolute;display:block}
   <div class="logo"><div class="t1">Fighter</div><div class="t2">Khey</div></div>
   <div class="press">APPUIE SUR L'ÉCRAN</div>
   <div class="ver l">9 COMBATTANTS · 11 À VENIR</div>
-  <div class="ver">V7.3</div>
+  <div class="ver">V7.4</div>
 </div>
 
 <div class="screen" id="sMenu">
@@ -377,7 +379,7 @@ canvas#c{position:absolute;display:block}
     <div class="mi" data-mode="options" data-ic="◐" data-t="Options" data-desc="Musique, bruitages, voix de l'annonceur, sang et blessures, et le juke-box pour écouter toutes les musiques du jeu."><i>06</i>Options</div>
   </div>
   <div class="mright"><div class="mcard" id="mcard"><div class="ic" id="mcIc"></div><div class="ct" id="mcT"></div><div class="cd" id="mcD"></div><div class="tag" id="mcTag">BIENTÔT</div></div></div>
-  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V7.3</span></div>
+  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V7.4</span></div>
 </div>
 
 <div class="screen" id="sOptions">
@@ -391,7 +393,7 @@ canvas#c{position:absolute;display:block}
   <div class="orow" data-cyc="gfx"><div class="on-l">Graphismes</div><div class="sw"></div></div>
   <div class="jrow"><div class="on-l">Juke-box</div><button class="ab" id="jL">◀</button><div id="jName"></div><button class="ab" id="jR">▶</button></div>
   </div>
-  <div style="margin-top:14px"><button class="btn ghost" id="bOptBack">Retour</button></div>
+  <div class="obot"><button class="btn ghost" id="bOptBack">Retour</button><div class="orow" data-opt="perf"><div class="on-l">Compteur d'images</div><div class="sw"></div></div></div>
 </div>
 
 <div class="screen" id="sSelect">
@@ -6801,7 +6803,7 @@ function vignette(){if(!VIG){VIG=document.createElement("canvas");VIG.width=W;VI
 /* ================= Rendu d'un combattant ================= */
 const imgCache={};
 function img(src){if(!src||src.startsWith("__"))return null;if(!imgCache[src]){const im=new Image();im.src=src;imgCache[src]=im}const im=imgCache[src];return im.complete&&im.naturalWidth?im:null}
-function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=n>>16,g=(n>>8)&255,b=n&255;r=Math.min(255,Math.max(0,r*k));g=Math.min(255,Math.max(0,g*k));b=Math.min(255,Math.max(0,b*k));return`rgb(${r|0},${g|0},${b|0})`}
+function shade(hex,k){let o=SHADEC[hex];if(!o)o=SHADEC[hex]=Object.create(null);const q=Math.round(k*1000);let s=o[q];if(s!==undefined)return s;const n=parseInt(hex.slice(1),16);let r=n>>16,g=(n>>8)&255,b=n&255;r=Math.min(255,Math.max(0,r*k));g=Math.min(255,Math.max(0,g*k));b=Math.min(255,Math.max(0,b*k));return o[q]=`rgb(${r|0},${g|0},${b|0})`}
 function segEnd(x,y,ang,L){const r=ang*Math.PI/180;return [x+Math.sin(r)*L,y+Math.cos(r)*L]}
 function limb(g,a,b,w,col){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()}
 function drawFighterAt(g,d,col,pose,x,y,dir,opts={}){
@@ -10796,6 +10798,7 @@ function coStart(opt){
       atk:null,ah:{},nq:null,stun:0,inv:0,ft:0,jg:0,bn:0,mt:0,cd:0,rsp:0,kills:0,cmb:0,cmbT:0,aa:0,wp:0,gc:0,kn:0,spd:3.1*(0.65+d.stats.spd/100*0.7),ib:opt.online?mkIB():null,dm:1,
       sta:100,stD:0,sh:0,rev:0,slow:0,lost:null,cb:null,esc:0})});
   coLoad(C.lv,false,opt.ck||0);ctrlCoop(true);show(null);
+  try{const ds=opt.heroes.map(h=>ROSTER[h.c]||ROSTER[0]);faceCacheTrim(ds);for(const d of ds)faceWarmQ(d)}catch(e){}
 }
 function coBossId(C,id){if(CO_MOB[id])return id;const H=coHeroes().map(h=>h.d.id);if(!H.includes(id))return id;return CO_SUBS.find(s=>!H.includes(s)&&s!==id&&rosterById(s))||id}
 const CO_BREAK={port:["caisse","caisse","poubelle"],avenue:["carton","poubelle","carton"],vn:["caisse","poubelle","carton"],prom:["chaise","poubelle","chaise"],callian:["caisse","poubelle","carton"],
@@ -15238,12 +15241,13 @@ function drawGirl(g,x,y,s,t,lookLeft){
 }
 function cineScene(g,C){
   const a=C.a,d=C.d,t=C.rt!==undefined?C.rt:Math.max(0,C.t-1+(C.acc||0)),st=C.st,gy=H*0.86;
+  if(st==="asvp"){if(t>=22&&t<36){const i=Math.floor(t)-22;if(i>=0&&i<6)crowdSpr(g,i,1.55*(0.92+(i%3)*0.05))}else if(t>=100&&CROWD_SPR.length)crowdFree()}
   if(t>=36&&st==="asvp"&&t<96){ // Jérémy esquive une foule d'individus
     const jx=jerX(t),s=1.55;
     actor(g,d,P.idle,W*0.88,gy,-1,s*0.9,{});
     for(const q of C.trail){g.save();g.globalAlpha=q.life/10*0.3;actor(g,a,q.pose,q.x,gy-q.lift,1,s,{});g.restore()}
     for(const i of CROWD){const ix=crowdX(i,t);if(ix<-80||ix>W+80)continue;
-      const pose=Object.assign({},(i%2?P.jab:P.dashAtk));actor(g,{d:{h:1,b:1.05+(i%3)*0.1,outfit:{},hair:"short",face:null},col:CROWD_COL},pose,ix,gy+(i%2)*6,-1,s*(0.92+(i%3)*0.05),{})}
+      const sc=s*(0.92+(i%3)*0.05),y=gy+(i%2)*6;g.drawImage(crowdSpr(g,i,sc),ix-140*sc,y-210*sc,250*sc,230*sc)}
     actor(g,a,C.pa,jx,gy-C.lift,1,s,{});
     return;
   }
@@ -15438,7 +15442,8 @@ function newMatch(p1d,p2d,mode,diff,skipVS,arena){
   G.p2.isCpu=true;fx.parts=[];fx.texts=[];fx.projs=[];fx.rings=[];fx.arcs=[];fx.tags=[];fx.stars=[];fx.shields=[];fx.streaks=[];fx.teeth=[];fx.limbs=[];
   G.arena=arena!=null?arena:Math.floor(Math.random()*ARENAS.length);getBG(ARENAS[G.arena]);
   if(skipVS)startRound();else{musicPlay("vs");musPrefetch(G.training?"train":ARENA_MUS[G.arena||0]);G.phase="vs";G.vsT=0;$("ctrl").style.visibility="hidden";G.vsLen=Math.max(G.online?150:170,Math.ceil((vsVoiceLen(p1d,p2d)+0.35)*60));SFX.impact();voxVS(p1d,p2d)}
-  cineWarm();
+  cineWarm();try{faceCacheTrim([G.p1.d,G.p2.d]);faceWarmQ(G.p1.d);faceWarmQ(G.p2.d)}catch(e){}
+  try{crowdFree();cineBGWarm()}catch(e){}
 }
 function startRound(){
   musicPlay(G.training?"train":ARENA_MUS[G.arena||0]);
@@ -15672,8 +15677,8 @@ function metaOf(src){return src?FACEMETA[src.slice(-48)]:null}
 // silhouettes pré-calculées (éclair d'impact, ombre portée)
 // contour à l'encre d'un visage détouré (silhouette élargie), calculé une fois par visage et par couleur
 function inkOf(im,col){const k="_i"+col;if(!im[k]){const P=20,sc=0.5,d=11.5,n=im.naturalWidth,c=document.createElement("canvas");c.width=c.height=Math.round((n+P*2)*sc);const x=c.getContext("2d"),sl=silOf(im,col);
-  x.scale(sc,sc);for(let i=0;i<16;i++){const a=i/16*Math.PI*2;x.drawImage(sl,P+Math.cos(a)*d,P+Math.sin(a)*d)}x.drawImage(sl,P,P);im[k]=c;im._ip=P/n}return im[k]}
-function silOf(im,col){const k="_s"+col;if(!im[k]){const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d");x.drawImage(im,0,0);x.globalCompositeOperation="source-in";x.fillStyle=col;x.fillRect(0,0,c.width,c.height);im[k]=c}return im[k]}
+  x.scale(sc,sc);const nh=im.naturalHeight;for(let i=0;i<16;i++){const a=i/16*Math.PI*2;x.drawImage(sl,P+Math.cos(a)*d,P+Math.sin(a)*d,n,nh)}x.drawImage(sl,P,P,n,nh);im[k]=c;im._ip=P/n;if(col!=="#000"&&col!=="#fff"&&col!=="#ffffff")delete im["_s"+col]}return im[k]}
+function silOf(im,col){if(col==="#ffffff")col="#fff";const k="_s"+col;if(!im[k]){const s=im.naturalWidth>300?0.5:1,c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const x=c.getContext("2d");x.drawImage(im,0,0,c.width,c.height);x.globalCompositeOperation="source-in";x.fillStyle=col;x.fillRect(0,0,c.width,c.height);im[k]=c}return im[k]}
 function drawChloe(g,x,y,rot,s,hair,dress,tag){
   const fim=img(CHLOE_FACE);
   if(fim){
@@ -15736,13 +15741,16 @@ function bloomPass(k){
   // halo serré + halo large réunis dans une seule petite image : un seul passage plein écran ensuite
   b2x.setTransform(1,0,0,1,0,0);b2x.globalAlpha=1;b2x.globalCompositeOperation="copy";b2x.drawImage(BT1,0,0,w1,h1,0,0,w2,h2);
   b2x.globalCompositeOperation="lighter";b2x.globalAlpha=0.85;b2x.drawImage(BL3,0,0,w3,h3,0,0,w2,h2);b2x.globalAlpha=1;
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation="screen";
-  ctx.globalAlpha=Math.min(1,k);ctx.drawImage(BL2,0,0,w2,h2,0,0,cw,ch);ctx.restore();
+  bloomShow(k);
+}
+function bloomShow(k){const cw=cv.width,ch=cv.height;ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalCompositeOperation="screen";
+  ctx.globalAlpha=Math.min(1,k);ctx.drawImage(BL2,0,0,BL2.width,BL2.height,0,0,cw,ch);ctx.restore();
 }
 function postFX(A){
   POSTN++;AMB.fresh=false;
   if(GQ<2)return;
-  quarterFrame();bloomPass(BLOOM[A.id]||0.45);
+  const bk=BLOOM[A.id]||0.45;if((POSTN&1)&&BLOOM_OK&&BL2.width===((Math.max(8,cv.width>>2))>>1)){LITR.ok=false;bloomShow(bk);return}
+  quarterFrame();bloomPass(bk);BLOOM_OK=true;
 }
 /* Bandes d'ambiance : sur les écrans plus larges que l'image du jeu, les côtés ne sont plus noirs.
    Ils prolongent le décor en flou (miroir de l'image, très adouci), comme un halo autour de l'écran de jeu. */
@@ -15855,7 +15863,7 @@ let WARMK="";
 function prewarm(){
   if(!G||G.phase!=="vs")return;
   const k=G.p1.d.id+"|"+G.p2.d.id+"|"+G.arena+"|"+GQ+"|"+cv.width;if(k===WARMK)return;WARMK=k;
-  try{for(const f of [G.p1,G.p2])for(const k of ["face","faceWin","faceKO","faceZin","faceNez"]){const im=img(f.d[k]);if(im){inkOf(im,"#140e14");silOf(im,"#000")}}}catch(e){}
+  try{for(const f of [G.p1,G.p2])faceWarmNow(f.d)}catch(e){}
   const ph=G.phase;try{G.phase="intro";renderScene()}catch(e){}finally{G.phase=ph}
 }
 function renderScene(){
@@ -16035,7 +16043,7 @@ function gfxApply(){
 /* Réglage automatique : si le téléphone n'arrive pas à tenir la cadence, on allège d'un cran (et on s'en souvient).
    Cas particulier : un écran bridé à 30 images/s (mode économie d'énergie) n'est pas un téléphone qui peine.
    On essaie une fois d'alléger ; si rien ne change, c'est un bridage : on remet toute la qualité. */
-const GOV={probe:0,saved:0,capped:false,tested:false,mn:0,ms:0};
+const GOV={probe:0,saved:0,capped:false,tested:false,mn:0,ms:0,mn6:0,ms6:0};
 function gfxGovern(dt){
   if((OPT.gfx||"auto")!=="auto"||GOV.capped)return;
   if(!(G&&G.phase==="fight"&&!paused&&dt<100))return;
@@ -16046,6 +16054,9 @@ function gfxGovern(dt){
     if(GOV.mn>=160){const bad=GOV.ms/GOV.mn>0.125;GOV.ms=GOV.mn=0;
       if(bad){if(PACE.top>=100){HALF=true;HSKIP=false;PACE.n=0;PACE.ok=false;PACE.err=0;FT_AVG=16.7;SLOW=0;return}
         if(GLV<2&&!G.cine){GLV++;SLOW=0;gfxApply();try{localStorage.setItem("fk_glv",GLV)}catch(e){}}}}}
+  if(!HALF&&PACE.n>=24&&PACE.top<70&&PACE.hz>=48){GOV.mn6++;if(dt>1500/PACE.hz)GOV.ms6++;
+    if(GOV.mn6>=240){const bad=GOV.ms6/GOV.mn6>0.08;GOV.ms6=GOV.mn6=0;
+      if(bad&&GLV<3&&!G.cine){GLV++;SLOW=0;FT_AVG=16.7;gfxApply();try{localStorage.setItem("fk_glv",GLV)}catch(e){}return}}}
   if(GOV.probe>0){if(--GOV.probe===0){if(FT_AVG>27){GLV=GOV.saved;GOV.capped=true;gfxApply()}else{try{localStorage.setItem("fk_glv",GLV)}catch(e){}}SLOW=0}return}
   const lim=PACE.ok&&PACE.hz<58&&PACE.hz>31?PACE.iv*1.23:20.5;
   if(FT_AVG>lim){if(++SLOW>80&&GLV<GLEVELS.length-1&&!G.cine){
@@ -16066,7 +16077,7 @@ function loop(now){
     if(k>=1&&k<=5&&Math.abs(dt-k*PACE.iv)<PACE.iv*0.3){ds=k*PACE.iv;PACE.err+=dt-ds;if(Math.abs(PACE.err)>PACE.iv*0.9){ds+=PACE.err;PACE.err=0}}
     else PACE.err=0}
   acc+=Math.min(100,ds);
-  gfxGovern(dt);
+  gfxGovern(dt);try{perfTick(now,dt)}catch(e){}
   {const cm=!!(G&&G.cine);if(cm!==CINEMODE){CINEMODE=cm;root.classList.toggle("cinemode",cm)}}
   if(G&&G.online&&LS&&LS.live)netLoop();
   else{let n=0;while(acc>=STEP_MS-0.3){if(!paused)step();acc-=STEP_MS;if(++n>7){acc=0;break}}}
@@ -16076,6 +16087,7 @@ function loop(now){
   render();try{musUpdate()}catch(e){}
   // préparation de la musique : dès qu'une manche est à l'écran (entrée, combat, K.-O., cinématique), seulement dans le temps laissé libre par l'image
   try{musJobs(musCalm()?Math.max(9,Math.min(40,dt*0.5)):Math.max(0.5,Math.min(4,(PACE.ok?PACE.iv:STEP_MS)-5-(performance.now()-tIn))))}catch(e){}
+  try{if(WARMQ.length)warmJobs(Math.max(1,Math.min(6,(PACE.ok?PACE.iv:STEP_MS)-4-(performance.now()-tIn))))}catch(e){}
   if(mbg.style.display!=="none")drawMenuScene();
   if($("sSelect").classList.contains("on")&&TICK%2===0)drawSelectPreview();
   requestAnimationFrame(loop);
@@ -16450,7 +16462,7 @@ stWire();beWire();img(CHLOE_FACE);gfxApply();resize();show("sTitle");requestAnim
    Transport : MQTT sur WebSocket via des serveurs publics gratuits (aucun compte). Le 1er caractère du code dit quel serveur.
    Combat : « lockstep » avec retard d'entrée — chaque téléphone calcule le combat lui-même avec les touches des deux joueurs,
    au même rythme d'images ; les spectateurs du roi de la colline calculent aussi le combat à partir des mêmes touches. */
-const NET_PV="7.2",NET_FAST=/[?&]fast=1/.test(location.search);
+const NET_PV="7.4",NET_FAST=/[?&]fast=1/.test(location.search);
 // serveurs publics essayés dans l'ordre (le dernier passe par le port 443, utile si un wifi bloque les autres ports)
 // plusieurs serveurs publics en même temps : chaque message part sur tous ceux qui répondent (si un réseau en bloque un, les autres prennent le relais)
 const NETB=[["wss://broker.emqx.io:8084/mqtt"],["wss://broker.hivemq.com:8884/mqtt"],["wss://test.mosquitto.org:8081/mqtt"],["wss://mqtt.eclipseprojects.io:443/mqtt"],["wss://public.cloud.shiftr.io",{u:"public",p:"public"}]];
@@ -16529,7 +16541,7 @@ function ibApply(ib,w,fr){
   for(const k in ib.dashTap)if(ib.dashTap[k]>0)ib.dashTap[k]--;
 }
 function ibInput(ib){const p=ib.pressed,k=ib.keys;return {left:k.left|0,right:k.right|0,up:k.up|0,down:k.down|0,lp:p.lp>0,hp:p.hp>0,sp:p.sp>0,su:p.su>0,th:p.th>0,upP:p.up>0,dashL:ib.dashTap.left>0,dashR:ib.dashTap.right>0}}
-function netSend(o){if(!NET.mq||!NET.mq.ok)return;o.id=NET.me;o.q=++NET.seq;NET.mq.pub(NET.topic,JSON.stringify(o))}
+function netSend(o){const mq=NET.mq&&NET.mq.ok;if(!mq&&!(typeof P2P!=="undefined"&&Object.keys(P2P).length))return;o.id=NET.me;o.q=++NET.seq;const s=JSON.stringify(o);if(mq)NET.mq.pub(NET.topic,s);if(o.t!=="sdp"&&o.t!=="ice")try{p2pSendAll(s)}catch(e){}}
 const nowMs=()=>Date.now();
 
 /* ---------- connexion ---------- */
@@ -16540,7 +16552,7 @@ function netAttach(mq,code){
   clearInterval(NET.tick);NET.tick=setInterval(netTick,500);
 }
 function netCodeFor(){let c="";for(let i=0;i<4;i++)c+=NET_ALPHA[(Math.random()*NET_ALPHA.length)|0];return c}
-function netClose(){clearInterval(NET.tick);NET.tick=null;if(NET.mq)NET.mq.close();NET.mq=null;NET.joined=false;NET.host=false;NET.ready=false;NET.full=false}
+function netClose(){try{p2pCloseAll()}catch(e){}clearInterval(NET.tick);NET.tick=null;if(NET.mq)NET.mq.close();NET.mq=null;NET.joined=false;NET.host=false;NET.ready=false;NET.full=false}
 let netLostTry=0;
 async function netLost(){ // connexion coupée : on retente (pendant 1 min) avec le même code, sans quitter le salon
   if(!NET.code||NET.bye||NET.reco)return;if(document.hidden){NET.needReco=true;return}
@@ -16553,7 +16565,7 @@ async function netLost(){ // connexion coupée : on retente (pendant 1 min) avec
 }
 
 /* ---------- messages ---------- */
-function netOnMsg(s){
+function netOnMsg(s,via){
   let m;try{m=JSON.parse(s)}catch(e){return}
   if(m.q!=null){const k=m.id+":"+m.q;if(NET.seen.has(k))return;NET.seen.add(k);NET.seenQ.push(k);if(NET.seenQ.length>4000)NET.seen.delete(NET.seenQ.shift())} // déjà reçu par un autre serveur
   if(m.id===NET.me){if(m.t==="p"&&m.ts){const r=performance.now()-m.ts;NET.rtt=NET.rtt*0.7+r*0.3}return}
@@ -16572,7 +16584,9 @@ function netOnMsg(s){
       return;
     case "full":if(m.to===NET.me){NET.full=true;if(NET.joinWait){const f=NET.joinWait;NET.joinWait=null;f(false)}}return;
     case "S":if(m.m&&NET.joined)netStartMatch(m.m);return;
-    case "i":netOnInputs(m);return;
+    case "i":netOnInputs(m,via);return;
+    case "sdp":if(m.to===NET.me)p2pOnSdp(m);return;
+    case "ice":if(m.to===NET.me)p2pOnIce(m);return;
     case "N":if(LS&&LS.live&&m.mid===LS.mid&&m.s===LS.side)netResend(m.f);return;
     case "k":if(LS&&LS.live&&G&&m.mid===LS.mid){LS.rh[m.f]=m.v;netCheck(m.f)}return;
     case "RR":if(LS&&LS.mid===m.mid&&LS.live){netEndMatch(m.win,true)}return;
@@ -16591,7 +16605,7 @@ function netOnMsg(s){
       else{mm.n=netCleanName(m.n);mm.c=m.c|0}
       hostBroadcast();return}
     case "u":{const mm=netMem(m.id);if(!mm)return;if(m.n!=null)mm.n=netCleanName(m.n);if(m.c!=null&&ROSTER[m.c])mm.c=m.c|0;if(m.r!=null)mm.r=m.r?1:0;hostBroadcast();hostCheckStart();return}
-    case "h":{const mm=netMem(m.id);if(mm&&m.rtt)mm.rtt=m.rtt;return}
+    case "h":{const mm=netMem(m.id);if(mm&&m.rtt)mm.rtt=m.rtt;if(mm&&m.pr)mm.pr=m.pr;return}
     case "C":if(L.m&&L.m.mid===m.mid){const side=m.id===L.m.a?0:m.id===L.m.b?1:-1;if(side>=0&&m.win===side)hostResult(m.mid,m.win,true)}return;
     case "R":hostResult(m.mid,m.win,false);return;
     case "F":if(L.m&&L.m.mid===m.mid){const side=m.id===L.m.a?0:m.id===L.m.b?1:-1;if(side>=0)hostResult(m.mid,1-side,true)}return;
@@ -16621,8 +16635,7 @@ function hostRemove(id){const L=NET.lob;if(!L||id===NET.me)return;const i=L.mem.
   L.mem.splice(i,1);L.q=L.q.filter(x=>x!==id);if(L.king===id)L.king=null;
   hostBroadcast();hostCheckStart()}
 function hostStart(aId,bId){const L=NET.lob,A=netMem(aId),B=netMem(bId);if(!A||!B)return;
-  const oneWay=((A.id===NET.me?NET.rtt:A.rtt||90)+(B.id===NET.me?NET.rtt:B.rtt||90))/2;
-  const dl=Math.max(2,Math.min(4,Math.round(oneWay/16.67*0.45)));
+  const dl=netDelayFor(A,B);
   L.mid++;const m={mid:L.mid,a:aId,b:bId,ca:A.c,cb:B.c,na:A.n,nb:B.n,ar:(Math.random()*ARENAS.length)|0,sd:((Math.random()*4294967295)>>>0)||7,dl,mode:L.mode,lv:L.lv||0,ck:L.ck||0};
   L.st="match";L.m=m;L.cdEnd=0;L.cdPair=null;hostBroadcast();netSend({t:"S",m});netStartMatch(m)}
 function hostResult(mid,ws,ff){const L=NET.lob;if(!L||!L.m||L.m.mid!==mid)return;
@@ -16642,11 +16655,11 @@ function hostTick(){const L=NET.lob,t=nowMs();
   if(L.st==="cd"&&L.cdEnd&&t>=L.cdEnd){const pr=hostPair();if(pr&&pr.every(id=>netMem(id).r))hostStart(pr[0],pr[1]);else{L.st="lobby";L.cdEnd=0;L.cdPair=null;hostBroadcast()}return}
   if(t-NET.beat>(L.st==="cd"?1000:2000))hostBroadcast()}
 function netTick(){
-  if(!NET.mq)return;const t=nowMs();
+  if(!NET.mq)return;const t=nowMs();try{p2pSync()}catch(e){}
   if(t-(NET.lastPing||0)>3000){NET.lastPing=t;netSend({t:"p",ts:performance.now()})}
   if(NET.host&&NET.lob){hostTick();return}
   if(NET.claim&&t-NET.claim.t>2000){NET.claim.t=t;netSend({t:"C",mid:NET.claim.mid,win:NET.claim.win})}
-  if(NET.joined){if(t-(NET.lastH||0)>2000){NET.lastH=t;netSend({t:"h",rtt:Math.round(NET.rtt),aw:document.hidden?1:0})}
+  if(NET.joined){if(t-(NET.lastH||0)>2000){NET.lastH=t;netSend({t:"h",rtt:Math.round(NET.rtt),aw:document.hidden?1:0,pr:p2pReport()})}
     if(t-NET.lastL>NET_GONE_MS)netQuit("L'hôte ne répond plus : le salon est fermé.");else if(t-NET.lastL>NET_AWAY_MS&&!(LS&&LS.live))netRenderLobby()}
 }
 
@@ -16728,12 +16741,12 @@ function netStartMatch(m){
   root.classList.toggle("spec",side<0);
   show(null);
 }
-function netOnInputs(m){
+function netOnInputs(m,via){
   if(!LS||m.mid!==LS.mid||!(m.s===0||m.s===1))return;
   const a=LS.w[m.s];for(let k=0;k<m.w.length;k++){if(a[m.f+k]===undefined)a[m.f+k]=m.w[k]}
-  if(m.f+m.w.length-1>LS.last[m.s])LS.last[m.s]=m.f+m.w.length-1;
-  if(LS.side>=0&&m.s!==LS.side){rbOnInputs(LS,m.s);
-    const est=(m.f+m.w.length-1-LS.delay)+NET.rtt/16.67,adv=LS.frame-est;LS.advS=LS.advS==null?adv:LS.advS*0.85+adv*0.15}
+  const nw=m.f+m.w.length-1>LS.last[m.s];if(nw)LS.last[m.s]=m.f+m.w.length-1;
+  if(LS.side>=0&&m.s!==LS.side){rbOnInputs(LS,m.s);if(via)LS.p2pIn=(LS.p2pIn||0)+1;else LS.mqIn=(LS.mqIn||0)+1;
+    if(nw){const ow=via&&p2pRtt(via)?p2pRtt(via)/2:NET.rtt;const est=(m.f+m.w.length-1-LS.delay)+ow/16.67,adv=LS.frame-est;LS.advS=LS.advS==null?adv:LS.advS*0.85+adv*0.15}}
 }
 // chaque envoi répète aussi les 6 images précédentes : un message perdu ne bloque pas le combat
 function netFlush(){if(!LS||!LS.pend.length)return;const a=LS.w[LS.side],f0=Math.max(0,LS.pendF-6);netSend({t:"i",mid:LS.mid,s:LS.side,f:f0,w:a.slice(f0,LS.pendF+LS.pend.length)});LS.pend=[];LS.pendF=-1}
@@ -16769,7 +16782,7 @@ function netLoop(){
   if(document.hidden){acc=0;if(LS)LS.lastLoop=performance.now();return}
   if(LS&&LS.side>=0){const L=LS;
     if(L.rbFrom!=null)rbRewind(L);
-    if(L.advS!=null&&L.advS>1&&acc>=FR-0.3&&(++L.slowC%5===0))acc-=FR; // on est en avance : on ralentit un tout petit peu pour rester calés
+    {const gap=L.frame-L.conf[1-L.side],ev=gap>9?2:(L.advS!=null&&L.advS>3)||gap>7?3:(L.advS!=null&&L.advS>1)?5:0;if(ev&&acc>=FR-0.3&&(++L.slowC%ev===0))acc-=FR} // on est en avance : on ralentit (d'autant plus que l'écart grandit) pour rester calés
     while(acc>=FR-0.3&&LS===L&&L.live){if(!netStep()){acc=0;break}acc-=FR;st++}
     if(LS===L&&L.live)rbHashes(L);
     // temps passé à attendre l'adversaire, compté seulement quand ce téléphone tourne (une mise en veille ne compte pas)
@@ -17158,11 +17171,12 @@ function dProm(g,f){
     if((f>>4)%2){g.fillStyle="#ff4a3a";g.fillRect(x-1,y+6,2.4,2.4)}if((f>>3)%3===0){g.fillStyle="#fff";g.fillRect(x-16,y-1,2.4,2.4)}}
   for(let i=0;i<10;i++){const k=Math.sin(f*0.07+i*1.9);if(k>0.75){g.fillStyle="rgba(255,230,170,.9)";g.fillRect(580+i*37,318-i*0.6,2,2)}}
 }
+const PROM_REFC=["rgb(255,200,140)","rgb(255,220,140)","rgb(255,240,140)"];
 function drawBGDynamic(g,f){
   // reflets qui dansent sur l'eau (le chemin du soleil), lueur des lampadaires, mouettes
   for(let i=0;i<40;i++){const y=H*0.64+((i*13.7)%85),w=10+((i*31)%40),sp=(y-H*0.63);
     const x=W*0.56-90-sp*0.8+((i*57)%(180+sp*1.6))+Math.sin(f*0.05+i)*6;
-    g.fillStyle=`rgba(255,${200+(i%3)*20},140,${0.25+0.25*Math.sin(f*0.08+i*1.7)})`;g.fillRect(x,y,w,2)}
+    g.globalAlpha=Math.max(0,0.25+0.25*Math.sin(f*0.08+i*1.7));g.fillStyle=PROM_REFC[i%3];g.fillRect(x,y,w,2)}g.globalAlpha=1;
   for(const lx of [250,812])glow(g,lx+3,H*0.52,60,"rgba(255,230,160,A)",0.45);
   for(let i=0;i<3;i++){const x=((f*0.6+i*330)%(W+100))-50,y=120+i*35+Math.sin(f*0.03+i)*10,w=Math.sin(f*0.2+i)*5;
     g.strokeStyle="rgba(30,26,34,.7)";g.lineWidth=2;g.beginPath();g.moveTo(x-9,y-w);g.quadraticCurveTo(x-4,y-3,x,y);g.quadraticCurveTo(x+4,y-3,x+9,y-w);g.stroke()}
@@ -17651,6 +17665,108 @@ function lbFit(){const g=document.getElementById("lbGrid"),R=g&&g.parentElement,
   const gap=parseFloat(getComputedStyle(R).rowGap)||6,ha=R.clientHeight-other-gap*(cnt-1)-4,wa=R.clientWidth;
   let best=null;for(let c=4;c<=10;c++){const rows=Math.ceil(n/c),s=Math.min((wa-(c-1)*4)/c,(ha-(rows-1)*4)/rows);if(!best||s>best.s+0.5)best={c,s}}
   const s=Math.max(30,Math.min(76,best.s));g.style.setProperty("--lbc",best.c);g.style.maxWidth=Math.floor(best.c*s+(best.c-1)*4)+"px"}
+
+/* ================= V7.4 · liaison directe entre les deux joueurs (WebRTC) =================
+   Le serveur public (MQTT) fait un détour : téléphone → serveur (souvent à l'étranger) → téléphone. Quand c'est possible,
+   les deux joueurs ouvrent en plus une liaison directe (comme un appel vidéo, mais seulement pour les touches) :
+   chaque message part par les deux chemins et le premier arrivé gagne (le second est ignoré). Si la liaison directe
+   ne s'ouvre pas (certains réseaux mobiles la bloquent), tout continue par le serveur, comme avant. */
+const P2P_ICE=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]},{urls:"stun:stun.cloudflare.com:3478"}];
+const P2P={};
+const P2P_OK=typeof RTCPeerConnection!=="undefined";
+// avec qui on veut une liaison directe : l'autre joueur (1 contre 1, coop), ou son adversaire du moment (roi de la colline)
+function p2pWanted(){const L=NET.lob;if(!L||!L.mem||(!NET.joined&&!NET.host))return [];
+  const others=L.mem.filter(x=>x.id!==NET.me).map(x=>x.id);
+  if(L.mode!=="koth")return others.slice(0,1);
+  let pair=L.m?[L.m.a,L.m.b]:(L.q||[]).filter(id=>{const x=L.mem.find(y=>y.id===id);return x&&!x.aw}).slice(0,2);
+  return pair.includes(NET.me)?pair.filter(id=>id!==NET.me):[]}
+function p2pSync(){if(!P2P_OK)return;const want=new Set(p2pWanted()),t=nowMs();
+  for(const id in P2P)if(!want.has(id))p2pClose(id);
+  for(const id of want){const P=P2P[id];
+    if(!P){if(NET.me<id&&!(P2P_FAIL[id]>=4))p2pOffer(id)}
+    else if(!P.open&&t-P.t0>12000){P2P_FAIL[id]=(P2P_FAIL[id]||0)+1;p2pClose(id)}}
+  for(const id in P2P){const P=P2P[id];if(P.open&&t-(P.lp||0)>800){P.lp=t;try{P.dc.send(JSON.stringify({t:"pp",id:NET.me,ts:performance.now()}))}catch(e){}}}}
+const P2P_FAIL={};
+function p2pNew(id){const pc=new RTCPeerConnection({iceServers:P2P_ICE});const P={pc,dc:null,open:false,rtt:0,t0:nowMs(),qi:[]};P2P[id]=P;
+  pc.onicecandidate=e=>{if(e.candidate&&P2P[id]===P)netSend({t:"ice",to:id,c:e.candidate.toJSON?e.candidate.toJSON():{candidate:e.candidate.candidate,sdpMid:e.candidate.sdpMid,sdpMLineIndex:e.candidate.sdpMLineIndex}})};
+  pc.ondatachannel=e=>p2pChan(id,P,e.channel);
+  pc.onconnectionstatechange=()=>{if(pc.connectionState==="failed"||pc.connectionState==="closed")P.open=false};
+  return P}
+function p2pChan(id,P,dc){P.dc=dc;dc.onopen=()=>{P.open=true;P2P_FAIL[id]=0};dc.onclose=()=>{P.open=false};dc.onmessage=e=>p2pMsg(id,e.data)}
+async function p2pOffer(id){const P=p2pNew(id);p2pChan(id,P,P.pc.createDataChannel("k",{ordered:false,maxRetransmits:0}));
+  try{const o=await P.pc.createOffer();await P.pc.setLocalDescription(o);if(P2P[id]===P)netSend({t:"sdp",to:id,d:{type:o.type,sdp:o.sdp}})}catch(e){p2pClose(id)}}
+async function p2pOnSdp(m){if(!P2P_OK||!m.d)return;const id=m.id;let P=P2P[id];
+  if(m.d.type==="offer"){if(P)p2pClose(id);P=p2pNew(id);
+    try{await P.pc.setRemoteDescription(m.d);const a=await P.pc.createAnswer();await P.pc.setLocalDescription(a);if(P2P[id]===P)netSend({t:"sdp",to:id,d:{type:a.type,sdp:a.sdp}});p2pFlushIce(P)}catch(e){p2pClose(id)}}
+  else if(P&&!P.pc.remoteDescription){try{await P.pc.setRemoteDescription(m.d);p2pFlushIce(P)}catch(e){}}}
+function p2pOnIce(m){const P=P2P[m.id];if(!P||!m.c)return;if(!P.pc.remoteDescription){P.qi.push(m.c);return}P.pc.addIceCandidate(m.c).catch(()=>{})}
+function p2pFlushIce(P){for(const c of P.qi)P.pc.addIceCandidate(c).catch(()=>{});P.qi=[]}
+function p2pClose(id){const P=P2P[id];if(!P)return;delete P2P[id];try{P.dc&&P.dc.close()}catch(e){}try{P.pc.close()}catch(e){}}
+function p2pCloseAll(){for(const id in P2P)p2pClose(id)}
+function p2pMsg(id,s){
+  if(s.length<90&&(s.startsWith('{"t":"pp"')||s.startsWith('{"t":"po"'))){let m;try{m=JSON.parse(s)}catch(e){return}const P=P2P[id];if(!P)return;
+    if(m.t==="pp"){try{P.dc.send(JSON.stringify({t:"po",id:NET.me,ts:m.ts}))}catch(e){}}else{const r=performance.now()-m.ts;if(r>=0&&r<3000)P.rtt=P.rtt?P.rtt*0.7+r*0.3:r}return}
+  netOnMsg(s,id)}
+function p2pRtt(id){const P=P2P[id];return P&&P.open&&P.rtt?P.rtt:0}
+function p2pSendAll(s){for(const id in P2P){const P=P2P[id];if(P.open&&P.dc&&P.dc.readyState==="open")try{P.dc.send(s)}catch(e){}}}
+function p2pReport(){const o={};for(const id in P2P){const r=p2pRtt(id);if(r)o[id]=Math.round(r)}return o}
+// délai des touches pour un combat : même valeur pour les deux joueurs ; plus court quand la liaison directe marche
+function netDelayFor(A,B){
+  let pr=0;const ks=[];
+  if(A.id===NET.me&&p2pRtt(B.id))ks.push(p2pRtt(B.id));if(B.id===NET.me&&p2pRtt(A.id))ks.push(p2pRtt(A.id));
+  if(A.pr&&A.pr[B.id])ks.push(A.pr[B.id]);if(B.pr&&B.pr[A.id])ks.push(B.pr[A.id]);
+  if(ks.length)pr=Math.min(...ks);
+  if(pr){const ow=pr/2;return Math.max(1,Math.min(4,Math.round(ow/16.67*0.45+0.35)))}
+  const oneWay=((A.id===NET.me?NET.rtt:A.rtt||90)+(B.id===NET.me?NET.rtt:B.rtt||90))/2;
+  return Math.max(2,Math.min(4,Math.round(oneWay/16.67*0.45)))}
+
+/* ================= V7.4 · fluidité : tout ce qui se fabrique une seule fois est fait avant d'en avoir besoin =================
+   Avant : au premier coup reçu, le visage « flash » blanc (contour + silhouette, 17 dessins d'une image 512×512) se fabriquait
+   en plein combat → une image ratée. Pareil au premier K.-O. et dans les cinématiques. Maintenant :
+   - les silhouettes sont faites à mi-définition (largement assez : elles servent d'ombre et d'éclair) : 4 fois moins de travail et de mémoire ;
+   - à chaque nouveau match, tous les visages des deux combattants, dans toutes les couleurs utilisées, sont préparés pendant l'écran VS
+     ou, s'il n'y en a pas, petit à petit dans le temps libre de chaque image (jamais plus de quelques millisecondes) ;
+   - les visages des combattants qui ne jouent plus sont libérés (la mémoire ne grossit plus de match en match). */
+const WARMQ=[];
+function warmJobs(ms){if(!WARMQ.length)return;const t0=performance.now();let n=0;
+  while(WARMQ.length&&(n===0||performance.now()-t0<ms)){const f=WARMQ.shift();n++;try{if(f()===false&&(f.tries=(f.tries||0)+1)<40)WARMQ.push(f)}catch(e){}}}
+const FACE_COLS_S=["#000","#fff"],FACE_COLS_I=["#140e14","#ffffff"];
+function faceSrcs(d){const o=[];if(!d)return o;const add=x=>{for(const k in x)if(k.startsWith("face")&&typeof x[k]==="string"&&x[k].length>64&&!o.includes(x[k]))o.push(x[k])};add(d);for(const x of faceExtra(d))add(x);return o}
+function faceWarmQ(d){for(const src of faceSrcs(d)){
+  for(const c of FACE_COLS_S)WARMQ.push(()=>{const im=img(src);if(!im)return false;silOf(im,c)});
+  for(const c of FACE_COLS_I)WARMQ.push(()=>{const im=img(src);if(!im)return false;inkOf(im,c)})}}
+function faceWarmNow(d){for(const src of faceSrcs(d)){const im=img(src);if(!im)continue;for(const c of FACE_COLS_S)silOf(im,c);for(const c of FACE_COLS_I)inkOf(im,c)}}
+function faceCacheTrim(keep){const ks=new Set();for(const d of keep)for(const s of faceSrcs(d))ks.add(s);
+  const all=new Set();for(const d of ROSTER)for(const s of faceSrcs(d))all.add(s);
+  for(const src of all){if(ks.has(src))continue;const im=imgCache[src];if(!im)continue;for(const k of Object.keys(im))if(k.startsWith("_s")||k.startsWith("_i"))delete im[k]}}
+// teintes des matières des combattants : calculées une fois par couleur et par intensité (avant : une nouvelle chaîne à chaque membre, à chaque image)
+const SHADEC=Object.create(null);
+// compteur d'images (Options → Compteur d'images) : images par seconde, pire image des 3 dernières secondes, niveau graphique
+const PERF={n:0,t0:0,worst:0,w2:0,el:null,last:""};
+function perfTick(now,dt){
+  if(!OPT.perf){if(PERF.el&&PERF.el.style.display!=="none")PERF.el.style.display="none";return}
+  if(!PERF.el){PERF.el=document.getElementById("perfm");if(!PERF.el)return}
+  if(PERF.el.style.display==="none")PERF.el.style.display="";
+  PERF.n++;if(dt<250)PERF.worst=Math.max(PERF.worst,dt);if(!PERF.t0)PERF.t0=now;
+  if(now-PERF.t0>=500){const fps=PERF.n*1000/(now-PERF.t0);PERF.w2=Math.max(PERF.worst,PERF.w2*0.85);
+    const s=Math.round(fps)+" i/s · pire "+Math.round(PERF.w2)+" ms · graphismes "+(GLEVELS.length-GLV)+"/"+GLEVELS.length+" · écran "+Math.round(PACE.hz||60)+" Hz"+(HALF?" (½)":"")+(G&&G.online&&LS?" · délai "+LS.delay+(typeof P2P!=="undefined"&&Object.values(P2P).some(P=>P.open)?" direct":" serveur"):"");
+    if(s!==PERF.last){PERF.el.textContent=s;PERF.last=s}PERF.n=0;PERF.t0=now;PERF.worst=0}}
+let BLOOM_OK=false;
+// visages qui apparaissent dans une super sans être ceux des deux combattants : le Streamer démasqué (c'est Le E), le jumeau (Kirby 54)
+function faceExtra(d){const st=d&&d.sup&&d.sup.style,id=st==="masque"?"lee":st==="jumeaux"?"kirby":null;if(!id)return [];const x=ROSTER.find(r=>r.id===id);return x&&x!==d?[x]:[]}
+// les grands décors de trois supers (le but de la lucarne, la salle des jumeaux, le banc) : peints dès le début du match, plus au premier coup de la super
+function cineBGWarm(){if(!G||!G.p1||!G.p2)return;let l=null;
+  for(const f of [G.p1,G.p2]){const st=f.d&&f.d.sup&&f.d.sup.style,fn=st==="lucarne"?ebBG:st==="jumeaux"?jmBG:st==="banc"?alBG:null;if(!fn)continue;
+    if(!l){const c=document.createElement("canvas");c.width=c.height=1;l=c.getContext("2d")}
+    l.setTransform(VS*DPR,0,0,VS*DPR,0,0);try{fn(l,0)}catch(e){}}}
+// la foule que Jérémy esquive (super « Sortie de crise ») : six silhouettes figées qui défilent → peintes une fois (une par image avant la scène),
+// puis posées d'un coup ; avant : six personnages complets redessinés à chaque image (deux à trois fois le coût d'une image de combat)
+const CROWD_SPR=[];
+function crowdSpr(g,i,sc){const K=Math.round(g.getTransform().a*sc*100)/100;let o=CROWD_SPR[i];
+  if(!o||o.K!==K){if(o)o.c.width=0;const c=document.createElement("canvas");c.width=Math.ceil(250*K);c.height=Math.ceil(230*K);const l=c.getContext("2d");l.scale(K,K);l.translate(140,210);
+    drawFighterAt(l,{h:1,b:1.05+(i%3)*0.1,outfit:{},hair:"short",face:null},CROWD_COL,Object.assign({},(i%2?P.jab:P.dashAtk)),0,0,-1,{noShadow:true});o=CROWD_SPR[i]={K,c}}
+  return o.c}
+function crowdFree(){for(const o of CROWD_SPR)if(o)o.c.width=0;CROWD_SPR.length=0}
 
 window.__game={get LS(){return LS},NET,get G(){return G},get fx(){return fx},newMatch,ROSTER,step,render,P,startCine,pause:v=>{paused=v},ARENAS,getBG,ctx:()=>ctx};
 </script>
