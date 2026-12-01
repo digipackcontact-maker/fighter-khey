@@ -49,7 +49,7 @@ canvas#c{position:absolute;display:block}
 .mlogo span{font-size:.62em;color:#fff;background:var(--acc);padding:.02em .35em 0;transform:skewX(-6deg) rotate(-3deg);box-shadow:.07em .07em 0 #140a0a}
 .lbl{font-weight:800;letter-spacing:.35em;font-size:12px;color:var(--acc);margin:0 0 8px 4px}
 .mi{font-family:var(--T);font-size:calc(var(--rh)*.068);text-transform:uppercase;line-height:1.1;padding:.07em .5em .05em .35em;margin:.06em 0;transform:skewX(-12deg);cursor:pointer;width:max-content;color:var(--bone);transition:background .12s,color .12s,padding .12s;display:flex;align-items:center;gap:.4em}
-.mi i{font-style:normal;font-family:var(--U);font-weight:800;font-size:.32em;letter-spacing:.1em;opacity:.45}
+.mi i{font-style:normal;font-family:var(--U);font-weight:800;font-size:.42em;letter-spacing:.1em;opacity:.45}
 .mi.hot{background:var(--acc);color:var(--ink);padding-left:.7em}
 .mi.hot i{opacity:.8}
 .mi.off{color:rgba(242,237,228,.3)}
@@ -193,7 +193,7 @@ canvas#c{position:absolute;display:block}
 .mini:active{background:var(--acc)}
 #onLobby{gap:3%;align-items:stretch}
 .lbL{width:48%;display:flex;flex-direction:column;gap:7px;min-height:0}
-.lbR{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.lbR{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}.lbR>*{flex-shrink:0}.lbR>.lbGrid{flex-shrink:1}
 .codeBox{display:flex;align-items:center;gap:14px;background:rgba(12,12,16,.75);padding:6px 16px;width:max-content;transform:skewX(-8deg)}
 .codeBox>*{transform:skewX(8deg)}
 .codeBox small{font-weight:800;letter-spacing:.25em;font-size:11px;text-transform:uppercase;opacity:.7;width:4.5em;line-height:1.2}
@@ -211,11 +211,11 @@ canvas#c{position:absolute;display:block}
 .lbRow .nm b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lbRow .nm small{font-size:11px;opacity:.6;letter-spacing:.08em;text-transform:uppercase}
 .lbRow .sc{font-size:14px;opacity:.9;white-space:nowrap;word-spacing:2px}.lbRow .sc b{font-family:var(--T);font-weight:400;font-size:19px;color:var(--yel)}
-.lbRow .tg{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--acc);white-space:nowrap;min-width:0}
+.lbRow .tg{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--acc);white-space:nowrap;min-width:0}
 .lbMe{display:flex;align-items:center;gap:12px}
 .lbMe small{font-weight:800;letter-spacing:.25em;font-size:11px;text-transform:uppercase;opacity:.7}
 .lbMe b{font-size:20px;font-weight:800;max-width:10em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lbGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:340px}
+.lbGrid{display:grid;grid-template-columns:repeat(var(--lbc,6),1fr);gap:4px;max-width:340px;min-height:0;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;align-content:start;padding:2px 0}.lbHint{flex-shrink:0;background:rgba(12,12,16,.62);padding:7px 12px;max-width:none;font-size:13px}.lbHint:empty{display:none}.lbBtns{flex-wrap:wrap;row-gap:6px}.lbBtns .btn{white-space:nowrap;font-size:min(calc(var(--rh)*.05),calc(var(--rw)*.024))}
 .lbFtr{font-family:var(--T);font-size:calc(var(--rh)*.05);text-transform:uppercase;display:flex;align-items:baseline;gap:10px;min-height:1.2em}
 .lbFtr span{font-family:var(--U);font-weight:800;font-size:12px;letter-spacing:.2em;color:var(--acc)}
 #sNetRes{flex-direction:column;justify-content:center;align-items:center;background:rgba(12,12,16,.6);gap:6px;pointer-events:none}
@@ -280,9 +280,9 @@ canvas#c{position:absolute;display:block}
 .chL{width:45%;display:flex;align-items:center;justify-content:center;padding:8px 0 8px 2.5%;box-sizing:border-box}
 .chBoard{padding:16px 18px 12px;background-color:#76512f;background-image:radial-gradient(rgba(0,0,0,.2) 1px,transparent 1.6px),radial-gradient(rgba(255,226,180,.13) 1px,transparent 1.6px);background-size:7px 7px,11px 11px;background-position:0 0,3px 5px;box-shadow:inset 0 0 0 7px #4b301b,inset 0 0 0 9px #22150b,inset 0 0 30px rgba(0,0,0,.35),0 10px 18px rgba(0,0,0,.5)}
 #chRow{display:grid;grid-template-columns:repeat(3,auto);gap:10px 16px}
-.chCard{width:calc(var(--rh)*.19);background:#f3efe6;padding:5px 5px 0;transform:rotate(var(--r));box-shadow:0 3px 6px rgba(0,0,0,.45);cursor:pointer;position:relative;transition:transform .12s}
+.chCard{width:min(calc(var(--rh)*.19),calc(var(--rw)*.137 - 23px));background:#f3efe6;padding:5px 5px 0;transform:rotate(var(--r));box-shadow:0 3px 6px rgba(0,0,0,.45);cursor:pointer;position:relative;transition:transform .12s}
 .chCard canvas{width:100%;aspect-ratio:1;display:block}
-.chCard .n{font-family:var(--U);font-weight:800;font-size:11px;color:#1a161e;text-transform:uppercase;letter-spacing:.03em;padding:3px 1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chCard .n{font-family:var(--U);font-weight:800;font-size:12px;color:#1a161e;text-transform:uppercase;letter-spacing:.03em;padding:3px 1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chCard::before{content:"";position:absolute;left:50%;top:-6px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff9a85,#c4160a 60%,#5e0903);box-shadow:0 2px 2px rgba(0,0,0,.5);z-index:2}
 .chCard.lock{filter:brightness(.62)}
 .chCard.hot{transform:rotate(var(--r)) scale(1.07);z-index:3;box-shadow:0 0 0 3px var(--yel),0 6px 12px rgba(0,0,0,.6)}
@@ -323,7 +323,7 @@ canvas#c{position:absolute;display:block}
 .chBoard[data-s="coop"]{position:relative;background-color:#272b30;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.6px),radial-gradient(rgba(0,0,0,.28) 1px,transparent 1.6px);background-size:6px 6px,9px 9px;background-position:0 0,2px 4px;box-shadow:inset 0 0 0 6px #15171a,inset 0 0 30px rgba(0,0,0,.45),0 10px 18px rgba(0,0,0,.5)}
 .chBoard[data-s="coop"]::after{content:"";position:absolute;left:10px;right:10px;top:50%;height:5px;margin-top:-6px;background:repeating-linear-gradient(90deg,#d9b43a 0 26px,transparent 26px 46px);opacity:.85;pointer-events:none}
 .chBoard[data-s="coop"] #chRow{position:relative;z-index:1;grid-template-columns:repeat(4,auto);gap:6px 12px}
-.chBoard[data-s="coop"] .chCard{width:calc(var(--rh)*.15)}.chBoard[data-s="coop"] .chCard .n{font-size:10px;padding:2px 1px 3px}
+.chBoard[data-s="coop"] .chCard{width:min(calc(var(--rh)*.15),calc(var(--rw)*.102 - 18px))}.chBoard[data-s="coop"] .chCard .n{font-size:11px;padding:2px 1px 3px}
 .chBoard[data-s="coop"] .chCard::before{display:none}
 .chBoard[data-s="coop"] .chCard{background:#f6f3ec}
 .chBoard[data-s="coop"] .chCard.hot{box-shadow:0 0 0 3px #ffd23d,0 6px 12px rgba(0,0,0,.6)}
@@ -353,7 +353,7 @@ canvas#c{position:absolute;display:block}
     <div class="k big" data-k="hp" style="right:18px;bottom:34px;width:80px;height:80px">Pied</div>
     <div class="k" data-k="sp" style="right:104px;bottom:98px;width:70px;height:70px;font-size:12px">Spécial</div>
     <div class="k sup" id="supBtn" data-k="su" style="right:16px;bottom:122px;width:66px;height:66px;font-size:12px">Super</div>
-    <div class="k thr" data-k="th" style="right:206px;bottom:8px;width:58px;height:58px;font-size:11px">Saisir</div>
+    <div class="k thr" data-k="th" style="right:206px;bottom:8px;width:58px;height:58px;font-size:12.5px;letter-spacing:.03em">Saisir</div>
   </div>
 </div>
 <button class="topb" id="pause" aria-label="Pause"><svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" y="1" width="4" height="14" fill="currentColor"/><rect x="9" y="1" width="4" height="14" fill="currentColor"/></svg></button>
@@ -363,7 +363,7 @@ canvas#c{position:absolute;display:block}
   <div class="logo"><div class="t1">Fighter</div><div class="t2">Khey</div></div>
   <div class="press">APPUIE SUR L'ÉCRAN</div>
   <div class="ver l">9 COMBATTANTS · 11 À VENIR</div>
-  <div class="ver">V7.2</div>
+  <div class="ver">V7.3</div>
 </div>
 
 <div class="screen" id="sMenu">
@@ -377,7 +377,7 @@ canvas#c{position:absolute;display:block}
     <div class="mi" data-mode="options" data-ic="◐" data-t="Options" data-desc="Musique, bruitages, voix de l'annonceur, sang et blessures, et le juke-box pour écouter toutes les musiques du jeu."><i>06</i>Options</div>
   </div>
   <div class="mright"><div class="mcard" id="mcard"><div class="ic" id="mcIc"></div><div class="ct" id="mcT"></div><div class="cd" id="mcD"></div><div class="tag" id="mcTag">BIENTÔT</div></div></div>
-  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V7.2</span></div>
+  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V7.3</span></div>
 </div>
 
 <div class="screen" id="sOptions">
@@ -483,13 +483,13 @@ canvas#c{position:absolute;display:block}
       <div class="codeBox"><small>Code du salon</small><b id="lbCode">----</b><button class="mini" id="bCopy">Copier</button></div>
       <div class="lbBan" id="lbBan"></div>
       <div class="lbList" id="lbList"></div>
+      <div class="onHint lbHint" id="lbHint"></div>
     </div>
     <div class="lbR">
       <div class="lbMe"><small>Ton nom</small><b id="lbName"></b><button class="mini" id="bRename">Changer</button></div>
       <div class="lbGrid" id="lbGrid"></div>
       <div class="lbFtr"><b id="lbFtr"></b><span id="lbFtrS"></span></div>
-      <div class="onRow"><button class="btn" id="bReady">Prêt !</button><button class="btn ghost" id="bLeave">Quitter</button><button class="btn ghost" id="bEnd">Terminer</button></div>
-      <div class="onHint" id="lbHint"></div>
+      <div class="onRow lbBtns"><button class="btn" id="bReady">Prêt !</button><button class="btn ghost" id="bLeave">Quitter</button><button class="btn ghost" id="bEnd">Terminer</button></div>
     </div>
   </div>
 </div>
@@ -652,6 +652,8 @@ const cv=document.getElementById("c"),ctx=cv.getContext("2d");
 const OC=document.createElement("canvas"),octx=OC.getContext("2d");
 let VS=1,DPR=1,RW=0,RH=0,ROT=false,RSCALE=1,DPRMAX=2,BGS=2;
 const UI_W=800,UI_H=380;let UIK=1;
+// dans l'appli Android (WebView) : marge de sécurité sur les côtés si la zone sûre n'est pas fournie (caméra dans l'écran)
+const IN_APP=/; wv\)/.test(navigator.userAgent),APP_SIDE=26;
 // clavier ouvert (saisie du nom ou du code) : on ne rétrécit pas tout le jeu, on garde la dernière taille normale
 let VIEW_OK=null;const kbOpen=()=>{const a=document.activeElement;return !!a&&(a.tagName==="INPUT"||a.tagName==="TEXTAREA")};
 function fixView(){try{if(window.scrollX||window.scrollY)window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0}catch(e){}resize()}
@@ -673,6 +675,8 @@ function resize(){
   cv.style.left=(RW-W*VS)/2+"px";cv.style.top=(RH-H*VS)/2+"px";
   // zone sûre (encoche, barre d'accueil de l'iPhone)
   let SA={l:0,r:0,t:0,b:0};try{const pr=getComputedStyle($("saProbe"));SA={l:parseFloat(pr.paddingLeft)||0,r:parseFloat(pr.paddingRight)||0,t:parseFloat(pr.paddingTop)||0,b:parseFloat(pr.paddingBottom)||0};if(ROT)SA={l:SA.b,r:SA.t,t:SA.l,b:SA.r}}catch(e){}
+  if(IN_APP&&!ROT&&SA.l<1&&SA.r<1){SA.l=SA.r=APP_SIDE}
+  {const hw=RW-SA.l-SA.r;if(hw<W*VS){VS=Math.max(0.1,hw/W);cv.width=Math.round(W*VS*DPR);cv.height=Math.round(H*VS*DPR);OC.width=cv.width;OC.height=cv.height;cv.style.width=W*VS+"px";cv.style.height=H*VS+"px";cv.style.top=(RH-H*VS)/2+"px"}cv.style.left=(SA.l+(hw-W*VS)/2)+"px"}
   // écrans (menus) : une seule mise en page de référence, agrandie ou réduite pour tenir en entier sur chaque écran
   const aw=Math.max(200,RW-SA.l-SA.r),ah=Math.max(150,RH-SA.t-SA.b),k=Math.max(0.5,Math.min(1.7,aw/UI_W,ah/UI_H));UIK=k;
   for(const sc of document.querySelectorAll(".screen")){const st=sc.style;st.left=SA.l+"px";st.top=SA.t+"px";st.right="auto";st.bottom="auto";st.width=(aw/k)+"px";st.height=(ah/k)+"px";
@@ -690,6 +694,7 @@ function resize(){
   PADB=null;
   if(document.getElementById("sSelect").classList.contains("on"))sizeCanvas($("pv"));
   sizeMBG();ambLayout();
+  try{lbFit()}catch(e){}
 }
 addEventListener("resize",resize);addEventListener("orientationchange",()=>{setTimeout(fixView,200);setTimeout(fixView,700);setTimeout(fixView,1600)});
 try{screen.orientation.addEventListener("change",()=>{setTimeout(fixView,300);setTimeout(fixView,1000)})}catch(e){}
@@ -16901,6 +16906,7 @@ function netRenderLobby(){
   $("bEnd").style.display=NET.host?"":"none";
   $("lbHint").dataset.co="";$("lbHint").textContent=(L.mode==="koth"?"Le gagnant reste sur le ring, le perdant passe à la fin de la file.":"Revanche autant de fois que vous voulez.")+" Choisis ton perso puis appuie sur Prêt : le combat part quand les deux sont prêts. Victoires et défaites comptent pour cette session.";
   if(L.mode==="coop"){CO_LBSIG="";coLobbyHint(L)}
+  try{lbFit()}catch(e){}
 }
 function onReady(){audio();SFX.confirm();const L=NET.lob;if(!L||L.st==="match")return;
   NET.ready=!NET.ready;if(NET.host){const mm=netMem(NET.me);if(mm)mm.r=NET.ready?1:0;hostBroadcast();hostCheckStart()}else{netSend({t:"u",r:NET.ready?1:0});const mm=netMem(NET.me);if(mm)mm.r=NET.ready?1:0;netRenderLobby()}}
@@ -17635,6 +17641,16 @@ function mallPerson(g,x,y,c,s,bag,sk,dir){const SK=["#e8c0a0","#c99a74","#8a5a3e
   g.fillStyle=HR;g.beginPath();g.arc(x,y-23.4*s,3*s,Math.PI*1.05,Math.PI*1.95);g.fill();
   if(bag){const bx=x+dir*5.8*s;g.fillStyle=["#f2ead8","#d23a2a","#2a5a9a"][sk%3];g.fillRect(bx-2.2*s,y-11*s,4.4*s,5.2*s);g.strokeStyle="rgba(40,40,50,.6)";g.lineWidth=0.8;g.beginPath();g.arc(bx,y-11*s,1.4*s,Math.PI,0);g.stroke()}
 }
+
+/* ================= V7.3 · affichage ================= */
+// la grille des persos du salon : le nombre de colonnes et la taille des cases sont choisis pour que tout tienne
+// dans la place qui reste au-dessus des boutons (elle défile si vraiment l'écran est minuscule)
+function lbFit(){const g=document.getElementById("lbGrid"),R=g&&g.parentElement,P=document.getElementById("onLobby");
+  if(!g||!R||!P||!P.classList.contains("on"))return;const n=g.children.length;if(!n)return;
+  let other=0,cnt=0;for(const c of R.children){if(getComputedStyle(c).display==="none")continue;cnt++;if(c!==g)other+=c.offsetHeight}
+  const gap=parseFloat(getComputedStyle(R).rowGap)||6,ha=R.clientHeight-other-gap*(cnt-1)-4,wa=R.clientWidth;
+  let best=null;for(let c=4;c<=10;c++){const rows=Math.ceil(n/c),s=Math.min((wa-(c-1)*4)/c,(ha-(rows-1)*4)/rows);if(!best||s>best.s+0.5)best={c,s}}
+  const s=Math.max(30,Math.min(76,best.s));g.style.setProperty("--lbc",best.c);g.style.maxWidth=Math.floor(best.c*s+(best.c-1)*4)+"px"}
 
 window.__game={get LS(){return LS},NET,get G(){return G},get fx(){return fx},newMatch,ROSTER,step,render,P,startCine,pause:v=>{paused=v},ARENAS,getBG,ctx:()=>ctx};
 </script>
