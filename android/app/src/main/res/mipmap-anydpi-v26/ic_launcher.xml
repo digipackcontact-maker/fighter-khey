@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icône Fighter Khey : le tas de têtes en pixels (fond), le scotch KHEY (devant), le scotch seul pour les icônes « thème » -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_launcher_fond" />
+    <foreground android:drawable="@mipmap/ic_launcher_avant" />
+    <monochrome android:drawable="@mipmap/ic_launcher_mono" />
+</adaptive-icon>
