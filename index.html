@@ -365,7 +365,7 @@ canvas#c{position:absolute;display:block}
   <div class="logo"><div class="t1">Fighter</div><div class="t2">Khey</div></div>
   <div class="press">APPUIE SUR L'ÉCRAN</div>
   <div class="ver l">9 COMBATTANTS · 11 À VENIR</div>
-  <div class="ver">V7.8</div>
+  <div class="ver">V7.9</div>
 </div>
 
 <div class="screen" id="sMenu">
@@ -379,7 +379,7 @@ canvas#c{position:absolute;display:block}
     <div class="mi" data-mode="options" data-ic="◐" data-t="Options" data-desc="Musique, bruitages, voix de l'annonceur, sang et blessures, et le juke-box pour écouter toutes les musiques du jeu."><i>06</i>Options</div>
   </div>
   <div class="mright"><div class="mcard" id="mcard"><div class="ic" id="mcIc"></div><div class="ct" id="mcT"></div><div class="cd" id="mcD"></div><div class="tag" id="mcTag">BIENTÔT</div></div></div>
-  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V7.8</span></div>
+  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V7.9</span></div>
 </div>
 
 <div class="screen" id="sOptions">
@@ -7135,7 +7135,7 @@ function drawFighterAt(g,d,col,pose,x,y,dir,opts={}){
   if(o.leather&&!opts.flat)leatherCollar(g,o,col,h,sw,TO);
   if(o.stetho){g.strokeStyle="#2b2b30";g.lineWidth=2.6;g.beginPath();g.moveTo(-sw*0.75,-TO+3);g.quadraticCurveTo(-sw*0.2,-TO*0.45,4*h,-TO*0.42);g.moveTo(sw*0.7,-TO+3);g.quadraticCurveTo(sw*0.5,-TO*0.6,4*h,-TO*0.42);g.stroke();
     g.fillStyle="#c9ced6";g.strokeStyle="#333";g.lineWidth=1.5;g.beginPath();g.arc(4*h,-TO*0.38,4.2*h,0,7);g.fill();g.stroke()}
-  if(opts.badge)markBadge(g,hw,TO,h);if(opts.hang)markHanger(g,hw,TO,h);
+  if(opts.badge)markBadge(g,hw,TO,h);if(opts.hang)markHanger(g,hw,TO,h);if(opts.hay)markTwine78(g,hw,TO,h);
   g.restore();
   if(opts.diaper)drawDiaperOn(g,hw,h,opts,frame);
   drawHead(g,d,col,hc,HR,hr,opts);
@@ -7704,10 +7704,10 @@ function drawHead(g,d,col,c,R,rot,opts){
     if(opts.thirdEye){const f=G?G.frame:TICK;g.save();g.globalCompositeOperation="lighter";const gr=g.createRadialGradient(0,-R*0.62,1,0,-R*0.62,R*0.7);gr.addColorStop(0,"rgba(124,255,178,.9)");gr.addColorStop(1,"rgba(124,255,178,0)");g.fillStyle=gr;g.beginPath();g.arc(0,-R*0.62,R*0.7,0,7);g.fill();g.restore();
       g.fillStyle="#fff";g.beginPath();g.ellipse(0,-R*0.62,R*0.22,R*0.13,0,0,7);g.fill();g.fillStyle="#1d7a4a";g.beginPath();g.arc(Math.sin(f*0.1)*R*0.05,-R*0.62,R*0.09,0,7);g.fill()}
     if(opts.heartEyes)heartEyes(g,R,mt?mt.eyes.map(e=>[e[0],e[1]-0.08]):d.eyes);
-    if(opts.ears)foxEars(g,R,opts.ears);
+    if(opts.ears)catCosplay78(g,R,mt);
     if(d.outfit&&d.outfit.racHood)racHood(g,R,1);
     if(opts.pv)pvTicket(g,R);
-    if(opts.censor)markCensor(g,R,mt);if(opts.tape)markTape(g,R,mt);if(opts.hay)markHay(g,R,mt);if(opts.price)markPrice(g,R,mt);if(opts.fright)markFright(g,R);if(opts.slime)markSlime(g,R);if(opts.foilHat)markFoil(g,R);
+    if(opts.censor)markCensor(g,R,mt,im,S);if(opts.tape)markTape(g,R,mt);if(opts.diaper)markPacifier78(g,R,mt);if(opts.sole)markPhone78(g,R,mt);if(opts.badge)markKevin78(g,R,mt);if(opts.kiss)markBump78(g,R);if(opts.ball)dizzy78(g,R);if(opts.hay)markHay(g,R,mt);if(opts.price)markPrice(g,R,mt);if(opts.fright)markFright(g,R);if(opts.slime)markSlime(g,R);if(opts.foilHat)markFoil(g,R);
     if(hset)drawHeadset(g,R,d.headset,"front");
     if(opts.googly)drawGoogly(g,R,mt);
   }else{
@@ -19438,6 +19438,170 @@ BE_MAPS.prom.far=function(g,k){const w=this.fw;
     g.fillStyle="rgba(255,220,170,.35)";g.fillRect(x-14*s,y+4.5*s,28*s,1.2)};
   boat(330,334,0.8,true);boat(900,327,0.55,false);boat(1300,340,1.0,true);boat(1500,330,0.6,false);boat(560,322,0.4,true);boat(1040,321,0.35,true);
   for(const [x,y,cw,ch,sd] of [[200,190,520,46,3],[760,250,380,30,7],[1150,150,600,52,11],[1450,270,300,24,15],[520,110,420,34,19]])beCloud(g,x,y,cw,ch,sd,"#3d566c","#f3ad6c","rgba(255,214,160,1)")};
+
+/* ================= V7.9 · les souvenirs des supers, refaits =================
+   Ce qui reste sur l'adversaire jusqu'à la fin de la manche, une idée qui raconte la super de chacun :
+   Oni (couche + tétine) · Jérémy (le PV, plus vrai) · Le E (l'intubation réaliste : sonde, cale-dents, sparadrap, ballonnet, tuyau annelé) ·
+   Crouzet (le téléphone scotché à l'oreille, « en attente ») · Léo (l'étiquette « Kevin » sur le front, des étoiles qui tournent) ·
+   Flo (bleu-blanc-rouge sur la joue + trace de pneu sur le torse) · Kev1 (sans âme, inchangé) · Semi (la marque du râteau, une bosse) ·
+   Kirby (cosplay forcé : serre-tête oreilles de chat, moustaches) · Streamer (pixels de censure sur les yeux) · Guss (un petit fantôme
+   qui le suit) · Zoulman (la bouche fermée par une fermeture éclair) · Robtec (cheveux blancs dressés, cernes, sueur froide) ·
+   Jean (paille partout, ficelle de botte autour du torse) · Johan (sous blister : bulle de plastique, carton « Édition limitée », 2 €) ·
+   Le 7 (le ballon imprimé sur le front, étoiles) · Alain (l'affichette « Ne pas déranger » passée autour du cou). */
+const S79f=()=>G?G.frame:TICK;
+function s79tape(g,x,y,w,h,rot){g.save();g.translate(x,y);g.rotate(rot||0);
+  const P=()=>{g.beginPath();g.moveTo(-w/2,-h/2);for(let i=0;i<=4;i++)g.lineTo(-w/2+(i%2)*h*0.12,-h/2+i*h/4);g.lineTo(w/2,h/2);for(let i=4;i>=0;i--)g.lineTo(w/2-(i%2)*h*0.12,-h/2+i*h/4);g.closePath()};
+  g.save();g.translate(h*0.06,h*0.1);P();g.fillStyle="rgba(0,0,0,.16)";g.fill();g.restore();
+  P();g.fillStyle="rgba(248,245,237,.95)";g.fill();g.save();P();g.clip();g.fillStyle="rgba(255,255,255,.55)";g.fillRect(-w/2,-h/2,w,h*0.22);g.fillStyle="rgba(120,108,88,.14)";g.fillRect(-w/2,h/2-h*0.18,w,h*0.18);g.restore();g.restore()}
+function s79star(g,x,y,r,col){g.fillStyle=col;g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*0.45:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()}
+// --- Le E : l'intubation, réaliste (appelée avec la bouche en (0, 0,5 R))
+function tubeInMouth(g,R){g.save();g.lineCap="round";g.lineJoin="round";
+  // la sonde sort par le coin de la bouche côté nuque (la main de garde ne la cache plus), le raccord est sur la joue, le tuyau descend derrière l'épaule
+  const M=[0.02*R,0.5*R],C=[M[0]-R*0.15,M[1]+R*0.02],K=[C[0]-R*0.58,C[1]+R*0.1],an=Math.atan2(K[1]-C[1],K[0]-C[0]);
+  const hose=[[K[0]-R*0.16,K[1]+R*0.12],[K[0]-R*0.34,K[1]+R*0.4],[K[0]-R*0.12,K[1]+R*0.85],[K[0]-R*0.32,K[1]+R*1.35]];
+  g.strokeStyle="rgba(60,105,150,.6)";g.lineWidth=R*0.2;g.beginPath();g.moveTo(hose[0][0],hose[0][1]);g.bezierCurveTo(hose[1][0],hose[1][1],hose[2][0],hose[2][1],hose[3][0],hose[3][1]);g.stroke();
+  g.strokeStyle="rgba(180,218,242,.92)";g.lineWidth=R*0.15;g.stroke();g.strokeStyle="rgba(80,130,178,.6)";g.lineWidth=R*0.014;
+  for(let i=1;i<16;i++){const t=i/16,u=1-t,px=u*u*u*hose[0][0]+3*u*u*t*hose[1][0]+3*u*t*t*hose[2][0]+t*t*t*hose[3][0],py=u*u*u*hose[0][1]+3*u*u*t*hose[1][1]+3*u*t*t*hose[2][1]+t*t*t*hose[3][1];g.beginPath();g.moveTo(px-R*0.075,py-R*0.012);g.lineTo(px+R*0.075,py+R*0.012);g.stroke()}
+  g.strokeStyle="rgba(255,255,255,.45)";g.lineWidth=R*0.03;g.beginPath();g.moveTo(hose[0][0]+R*0.04,hose[0][1]);g.bezierCurveTo(hose[1][0]+R*0.04,hose[1][1],hose[2][0]+R*0.04,hose[2][1],hose[3][0]+R*0.04,hose[3][1]);g.stroke();
+  // le fil du ballonnet témoin, qui pend le long du menton, son petit ballon et sa valve
+  const B0=[C[0]-R*0.2,C[1]+R*0.05];g.strokeStyle="rgba(205,225,238,.95)";g.lineWidth=R*0.022;g.beginPath();g.moveTo(B0[0],B0[1]);g.quadraticCurveTo(B0[0]+R*0.06,B0[1]+R*0.3,B0[0]-R*0.04,B0[1]+R*0.52);g.stroke();
+  g.fillStyle="rgba(150,200,236,.9)";e77(g,B0[0]-R*0.05,B0[1]+R*0.6,R*0.06,R*0.085);g.fillStyle="rgba(255,255,255,.7)";e77(g,B0[0]-R*0.07,B0[1]+R*0.57,R*0.018,R*0.028);g.fillStyle="#f4f6f8";g.fillRect(B0[0]-R*0.09,B0[1]+R*0.68,R*0.08,R*0.09);
+  // les lèvres entrouvertes autour de la sonde
+  g.fillStyle="rgba(84,28,30,.82)";e77(g,C[0]+R*0.01,C[1],R*0.075,R*0.05);
+  // la sonde : plastique translucide, ligne bleue, graduations
+  const T=()=>{g.beginPath();g.moveTo(C[0]+R*0.04,C[1]);g.quadraticCurveTo((C[0]+K[0])/2,C[1]-R*0.02,K[0]+R*0.05,K[1])};
+  g.strokeStyle="rgba(50,80,100,.55)";g.lineWidth=R*0.16;T();g.stroke();g.strokeStyle="rgba(238,247,251,.96)";g.lineWidth=R*0.115;T();g.stroke();
+  g.strokeStyle="#3d7bff";g.lineWidth=R*0.022;g.beginPath();g.moveTo(C[0]+R*0.02,C[1]-R*0.025);g.quadraticCurveTo((C[0]+K[0])/2,C[1]-R*0.045,K[0]+R*0.05,K[1]-R*0.025);g.stroke();
+  g.strokeStyle="#1a1a1e";g.lineWidth=R*0.012;for(const t of [0.3,0.45,0.6]){const px=C[0]+(K[0]-C[0])*t,py=C[1]+(K[1]-C[1])*t*t;g.beginPath();g.moveTo(px,py-R*0.045);g.lineTo(px,py+R*0.045);g.stroke()}
+  // le raccord blanc et le coude bleu qui part vers le bas
+  g.save();g.translate(K[0],K[1]);g.rotate(an);g.fillStyle="rgba(0,0,0,.2)";g.fillRect(-R*0.02,-R*0.08,R*0.16,R*0.18);g.fillStyle="#f4f6f8";g.fillRect(-R*0.04,-R*0.09,R*0.14,R*0.18);g.fillStyle="rgba(0,0,0,.12)";g.fillRect(-R*0.04,R*0.05,R*0.14,R*0.04);g.restore();
+  g.fillStyle="#3d7bff";g.beginPath();g.moveTo(K[0]-R*0.1,K[1]-R*0.09);g.lineTo(K[0]-R*0.24,K[1]-R*0.07);g.quadraticCurveTo(K[0]-R*0.3,K[1]+R*0.06,K[0]-R*0.22,K[1]+R*0.18);g.lineTo(K[0]-R*0.08,K[1]+R*0.12);g.quadraticCurveTo(K[0]-R*0.14,K[1]+R*0.02,K[0]-R*0.1,K[1]-R*0.09);g.fill();
+  g.fillStyle="rgba(255,255,255,.35)";g.fillRect(K[0]-R*0.22,K[1]-R*0.06,R*0.1,R*0.025);
+  // le sparadrap : une bande sur la lèvre du haut, d'une joue à l'autre (elle passe sur la sonde), une petite sur la joue en travers
+  s79tape(g,M[0]-R*0.04,M[1]-R*0.11,R*0.84,R*0.11,0.05);s79tape(g,C[0]-R*0.3,C[1]+R*0.03,R*0.13,R*0.34,0.18);g.restore()}
+// --- Jérémy : le PV, comme un vrai (bandeau bleu, lignes, code-barres), tenu par un bout de scotch
+function pvTicket(g,R){g.save();g.translate(-R*0.05,-R*0.55);g.rotate(-0.22);const w=R*1.16,h=R*0.7;
+  g.fillStyle="rgba(0,0,0,.25)";g.fillRect(-w/2+R*0.03,-h/2+R*0.04,w,h);g.fillStyle="#fbfbf6";g.fillRect(-w/2,-h/2,w,h);g.fillStyle="#2f5fb4";g.fillRect(-w/2,-h/2,w,h*0.24);
+  g.fillStyle="rgba(40,40,50,.55)";for(let i=0;i<3;i++)g.fillRect(-w*0.42,-h*0.02+i*h*0.12,w*(0.34+((i*13)%4)*0.06),h*0.04);
+  g.fillStyle="#1a1a1e";for(let i=0;i<22;i++){const bw=((i*7)%3+1)*w*0.006;g.fillRect(w*0.06+i*w*0.017,h*0.18,bw,h*0.22)}
+  unmir(g);g.fillStyle="#fff";g.font=`${R*0.14}px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.fillText("AVIS DE CONTRAVENTION",0,-h*0.38);
+  g.fillStyle="#c41e2e";g.font=`${R*0.22}px ${FT}`;g.fillText("135 €",w*0.24,-h*0.02);g.restore();
+  s79tape(g,-R*0.05,-R*0.92,R*0.5,R*0.13,-0.2)}
+// --- Oni : la couche (molletonnée, élastique côtelé, attaches bleues, petit canard, suie de l'explosion) + la tétine
+function drawDiaperOn(g,hw,h,opts,f){g.save();
+  const P=()=>{g.beginPath();g.moveTo(-hw-6*h,-10*h);g.lineTo(hw+6*h,-10*h);g.quadraticCurveTo(hw+3*h,14*h,hw*0.45,27*h);g.quadraticCurveTo(0,33*h,-hw*0.45,27*h);g.quadraticCurveTo(-hw-3*h,14*h,-hw-6*h,-10*h);g.closePath()};
+  P();g.fillStyle=lin(g,0,-10*h,0,30*h,[[0,"#ffffff"],[1,"#e6e6dc"]]);g.fill();g.strokeStyle="rgba(0,0,0,.5)";g.lineWidth=2.2;g.stroke();
+  g.save();P();g.clip();g.strokeStyle="rgba(170,180,190,.45)";g.lineWidth=1;for(let i=-3;i<=3;i++){g.beginPath();g.moveTo(i*hw*0.3-hw*0.4,-6*h);g.lineTo(i*hw*0.3+hw*0.4,30*h);g.stroke();g.beginPath();g.moveTo(i*hw*0.3+hw*0.4,-6*h);g.lineTo(i*hw*0.3-hw*0.4,30*h);g.stroke()}
+  g.fillStyle="rgba(200,215,235,.7)";g.fillRect(-hw-8*h,-10*h,hw*2+16*h,5*h);g.strokeStyle="rgba(150,165,190,.6)";for(let x=-hw-6*h;x<hw+6*h;x+=3*h){g.beginPath();g.moveTo(x,-10*h);g.lineTo(x,-5*h);g.stroke()}g.restore();
+  g.fillStyle="#5fb4f0";for(const s of [-1,1]){g.save();g.translate(s*(hw+1*h),-4*h);g.fillRect(-4*h,-3*h,8*h,8*h);g.fillStyle="rgba(255,255,255,.5)";g.fillRect(-3*h,-2*h,6*h,2*h);g.restore();g.fillStyle="#5fb4f0"}
+  g.fillStyle="#f6c933";e77(g,0,10*h,4*h,3.2*h);e77(g,2.6*h,6.2*h,2.4*h,2.2*h);g.fillStyle="#f08a24";g.beginPath();g.moveTo(4.6*h,6*h);g.lineTo(7*h,6.6*h);g.lineTo(4.6*h,7.4*h);g.fill();g.fillStyle="#1a1a1e";e77(g,3.2*h,5.6*h,0.5*h,0.5*h);
+  if(opts.bomb){g.fillStyle="#141418";g.beginPath();g.arc(-hw-4*h,2*h,10*h,0,7);g.fill();g.fillStyle="rgba(255,255,255,.3)";g.beginPath();g.arc(-hw-7*h,-1*h,3*h,0,7);g.fill();
+    g.strokeStyle="#8a6a3a";g.lineWidth=2;g.beginPath();g.moveTo(-hw-4*h,-8*h);g.quadraticCurveTo(-hw-10*h,-16*h,-hw-6*h,-20*h);g.stroke();
+    g.fillStyle=f%4<2?"#ffd23d":"#ff6a1f";g.beginPath();g.arc(-hw-6*h,-21*h,3.5*h+Math.random()*2,0,7);g.fill()}
+  else if(opts.sooty){g.save();P();g.clip();const rs=srand(55);for(let i=0;i<26;i++){g.fillStyle=`rgba(30,24,20,${0.08+rs()*0.1})`;e77(g,(rs()-0.5)*hw*1.8,(rs()*30-6)*h,(2+rs()*5)*h,(1+rs()*2.5)*h,(rs()-0.5)*1.2)}g.restore();
+    if(f%3===0){g.fillStyle="rgba(120,120,120,.3)";g.beginPath();g.arc(rnd(-hw,hw),-14*h-rnd(0,10),rnd(4,8)*h,0,7);g.fill()}}
+  g.restore()}
+function markPacifier78(g,R,mt){const m=mt?mt.mouth:[0,0.44];g.save();g.translate(m[0]*R,(m[1]+0.02)*R);
+  g.fillStyle="rgba(0,0,0,.2)";e77(g,R*0.03,R*0.05,R*0.3,R*0.16);g.fillStyle="#ff8fb8";g.beginPath();g.moveTo(-R*0.32,0);g.quadraticCurveTo(-R*0.34,-R*0.16,-R*0.12,-R*0.12);g.quadraticCurveTo(0,-R*0.07,R*0.12,-R*0.12);g.quadraticCurveTo(R*0.34,-R*0.16,R*0.32,0);g.quadraticCurveTo(R*0.34,R*0.16,R*0.12,R*0.12);g.quadraticCurveTo(0,R*0.07,-R*0.12,R*0.12);g.quadraticCurveTo(-R*0.34,R*0.16,-R*0.32,0);g.fill();
+  g.fillStyle="rgba(255,255,255,.45)";e77(g,-R*0.17,-R*0.06,R*0.08,R*0.03);g.fillStyle="#ffffff";e77(g,0,0,R*0.08,R*0.08);g.strokeStyle="#ff5f9a";g.lineWidth=R*0.05;g.beginPath();g.ellipse(0,R*0.12,R*0.15,R*0.12,0,0,6.2832);g.stroke();g.strokeStyle="rgba(255,255,255,.6)";g.lineWidth=R*0.015;g.beginPath();g.ellipse(-R*0.02,R*0.1,R*0.13,R*0.1,0,3.6,5.2);g.stroke();g.restore()}
+// --- Crouzet : « J'te rappelle »… le téléphone est resté scotché à l'oreille, en attente
+function markSole(){}
+function markPhone78(g,R,mt){const f=S79f();g.save();g.translate(R*0.78,R*0.02);g.rotate(0.12);const w=R*0.46,h=R*0.86;
+  g.fillStyle="rgba(0,0,0,.25)";rr77(g,-w/2+R*0.03,-h/2+R*0.03,w,h,R*0.08);g.fill();g.fillStyle="#1c1d22";rr77(g,-w/2,-h/2,w,h,R*0.08);g.fill();g.fillStyle="#3a3c44";rr77(g,-w/2+R*0.015,-h/2+R*0.015,w-R*0.03,h-R*0.03,R*0.07);g.fill();
+  g.fillStyle=lin(g,0,-h/2,0,h/2,[[0,"#1d3a5a"],[1,"#0f1c2e"]]);rr77(g,-w/2+R*0.04,-h/2+R*0.07,w-R*0.08,h-R*0.14,R*0.04);g.fill();
+  g.fillStyle="#2fd46a";e77(g,0,h*0.26,R*0.08,R*0.08);g.fillStyle="#fff";g.save();g.translate(0,h*0.26);g.rotate(-0.6);g.fillRect(-R*0.045,-R*0.012,R*0.09,R*0.024);g.restore();
+  for(let i=0;i<3;i++){const on=((f>>4)%4)>i;g.fillStyle=on?"#e8f2ff":"rgba(232,242,255,.25)";e77(g,(i-1)*R*0.1,-h*0.02,R*0.03,R*0.03)}
+  unmir(g);g.fillStyle="#cfe2ff";g.font=`${R*0.085}px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.fillText("EN ATTENTE",0,-h*0.24);g.restore();
+  s79tape(g,R*0.62,-R*0.12,R*0.5,R*0.12,-0.5)}
+// --- Léo : l'étiquette « Bonjour, je m'appelle Kevin » collée sur le front, et des étoiles qui tournent (le bad trip continue)
+function markBadge(){}
+function markKevin78(g,R,mt){const f=S79f();g.save();g.translate(R*0.02,-R*0.62);g.rotate(-0.08);const w=R*1.15,h=R*0.6;
+  g.fillStyle="rgba(0,0,0,.22)";rr77(g,-w/2+R*0.03,-h/2+R*0.04,w,h,R*0.06);g.fill();g.fillStyle="#fbfbf8";rr77(g,-w/2,-h/2,w,h,R*0.06);g.fill();
+  g.fillStyle="#d8232a";g.fillRect(-w/2,-h/2+R*0.03,w,h*0.34);g.fillRect(-w/2,h/2-h*0.12,w,h*0.09);
+  g.fillStyle="#e8e6dc";g.beginPath();g.moveTo(w/2,h/2-R*0.14);g.lineTo(w/2-R*0.14,h/2);g.lineTo(w/2,h/2);g.closePath();g.fill();
+  unmir(g);g.textAlign="center";g.textBaseline="middle";g.fillStyle="#fff";g.font=`${h*0.24}px ${FT}`;g.fillText("BONJOUR, JE M'APPELLE",0,-h*0.31);
+  g.fillStyle="#1b2a8f";g.font=`italic 800 ${h*0.44}px ${FU}`;g.fillText("Kevin",0,h*0.12);g.restore();
+  for(let i=0;i<3;i++){const a=f*0.05+i*2.094,x=Math.cos(a)*R*1.1,y=-R*1.05+Math.sin(a)*R*0.22;s79star(g,x,y,R*0.11,["#ff5fb0","#5fe0ff","#ffe14a"][i])}}
+// --- Flo : bleu-blanc-rouge peint sur la joue (dans le contour du visage) ; la trace de pneu reste sur le torse
+function markTread(g,R){g.save();g.translate(-R*0.38,R*0.18);g.rotate(-0.08);for(const [i,c] of [[0,"#1f4fb4"],[1,"#f6f6f2"],[2,"#d8232a"]]){g.fillStyle=c;g.globalAlpha=0.88;rr77(g,-R*0.2+i*R*0.13,-R*0.2,R*0.12,R*0.4,R*0.05);g.fill()}
+  g.globalAlpha=0.3;g.strokeStyle="#fff";g.lineWidth=R*0.012;for(let i=0;i<3;i++){g.beginPath();g.moveTo(-R*0.17+i*R*0.13,-R*0.15);g.lineTo(-R*0.16+i*R*0.13,R*0.12);g.stroke()}g.restore()}
+// --- Semi : il s'est pris un râteau… pour de vrai : la marque du manche en travers du visage, et une bosse
+function markKiss(g,R,mt){g.save();g.translate(R*0.02,-R*0.2);g.rotate(-0.42);const L=R*1.25,w=R*0.2;
+  g.fillStyle="rgba(214,58,64,.4)";rr77(g,-w/2,-L/2,w,L,w/2);g.fill();g.fillStyle="rgba(150,20,30,.28)";rr77(g,-w/2,-L/2,w*0.22,L,w*0.11);g.fill();rr77(g,w/2-w*0.22,-L/2,w*0.22,L,w*0.11);g.fill();
+  g.fillStyle="rgba(255,214,200,.4)";rr77(g,-w*0.1,-L/2+R*0.06,w*0.2,L-R*0.12,w*0.1);g.fill();g.restore()}
+function markBump78(g,R){g.save();g.translate(R*0.24,-R*0.62);g.fillStyle="#eab89a";e77(g,0,0,R*0.17,R*0.14);g.fillStyle="rgba(220,70,70,.4)";e77(g,0,R*0.01,R*0.14,R*0.11);g.fillStyle="rgba(255,255,255,.65)";e77(g,-R*0.05,-R*0.06,R*0.05,R*0.03);
+  g.strokeStyle="rgba(120,40,40,.35)";g.lineWidth=R*0.018;g.beginPath();g.ellipse(0,0,R*0.17,R*0.14,0,0.2,2.9);g.stroke();
+  g.strokeStyle="rgba(60,60,70,.55)";g.lineWidth=R*0.02;g.lineCap="round";for(const [a,l] of [[-2.4,0.12],[-1.9,0.15],[-1.3,0.12]]){g.beginPath();g.moveTo(Math.cos(a)*R*0.22,Math.sin(a)*R*0.2);g.lineTo(Math.cos(a)*R*(0.22+l),Math.sin(a)*R*(0.2+l));g.stroke()}g.restore()}
+// --- Kirby 54 : cosplay forcé — serre-tête à oreilles de chat (fourrure, intérieur rose), petit nez et moustaches peints
+function catCosplay78(g,R,mt){const e=mt?mt.eyes:[[-0.3,-0.26],[0.3,-0.26]],ny=((e[0][1]+e[1][1])/2+0.38)*R,nx=((e[0][0]+e[1][0])/2)*R;
+  g.save();g.strokeStyle="#1d1d22";g.lineWidth=R*0.1;g.beginPath();g.ellipse(0,-R*0.18,R*0.84,R*0.9,0,Math.PI*1.08,Math.PI*1.92);g.stroke();
+  for(const sd of [-1,1]){g.save();g.translate(sd*R*0.5,-R*0.98);g.rotate(sd*0.28);g.fillStyle="#26262c";g.beginPath();g.moveTo(-R*0.28,R*0.16);g.quadraticCurveTo(-R*0.18,-R*0.35,0,-R*0.58);g.quadraticCurveTo(R*0.18,-R*0.35,R*0.28,R*0.16);g.closePath();g.fill();
+    g.fillStyle="#ff9ec4";g.beginPath();g.moveTo(-R*0.15,R*0.1);g.quadraticCurveTo(-R*0.1,-R*0.22,0,-R*0.38);g.quadraticCurveTo(R*0.1,-R*0.22,R*0.15,R*0.1);g.closePath();g.fill();
+    g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=R*0.02;for(let k=0;k<4;k++){g.beginPath();g.moveTo(-R*0.22+k*R*0.04,R*0.1-k*R*0.12);g.lineTo(-R*0.26+k*R*0.04,R*0.02-k*R*0.12);g.stroke()}g.restore()}
+  g.fillStyle="#ff6fa8";g.beginPath();g.moveTo(nx-R*0.07,ny-R*0.04);g.lineTo(nx+R*0.07,ny-R*0.04);g.lineTo(nx,ny+R*0.05);g.closePath();g.fill();
+  g.strokeStyle="rgba(25,20,25,.8)";g.lineWidth=R*0.022;g.lineCap="round";for(const sd of [-1,1])for(let k=-1;k<=1;k++){g.beginPath();g.moveTo(nx+sd*R*0.16,ny+R*0.06+k*R*0.06);g.lineTo(nx+sd*R*0.5,ny+R*0.02+k*R*0.1);g.stroke()}g.restore()}
+// --- le Streamer : l'adversaire est censuré… des gros pixels sur les yeux (pris dans sa propre photo)
+function markCensor(g,R,mt,im,S){const e=mt?mt.eyes:[[-0.3,-0.26],[0.3,-0.26]],cx=(e[0][0]+e[1][0])/2,cy=(e[0][1]+e[1][1])/2,hw=Math.max(0.5,Math.abs(e[1][0]-e[0][0])*1.05),hh=0.2;
+  const x0=(cx-hw)*R,y0=(cy-hh)*R,w=hw*2*R,h=hh*2*R;
+  if(im&&(im.naturalWidth||im.width)){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,cols=8,rows=3;let c=im._mos79;
+    if(!c){c=document.createElement("canvas");c.width=cols;c.height=rows;const q=c.getContext("2d");q.imageSmoothingEnabled=true;q.drawImage(im,(cx-hw+1.9)/3.8*iw,(cy-hh+1.9)/3.8*ih,hw*2/3.8*iw,hh*2/3.8*ih,0,0,cols,rows);im._mos79=c}
+    g.save();g.imageSmoothingEnabled=false;g.drawImage(c,x0,y0,w,h);g.restore();g.strokeStyle="rgba(0,0,0,.18)";g.lineWidth=Math.max(0.5,R*0.01);for(let i=1;i<8;i++){g.beginPath();g.moveTo(x0+i*w/8,y0);g.lineTo(x0+i*w/8,y0+h);g.stroke()}for(let j=1;j<3;j++){g.beginPath();g.moveTo(x0,y0+j*h/3);g.lineTo(x0+w,y0+j*h/3);g.stroke()}}
+  else{g.fillStyle="#111";g.fillRect(x0,y0,w,h)}}
+// --- Guss : la chasse a trop bien marché, un petit fantôme le suit partout (il flotte à côté de sa tête)
+function markSlime(g,R){const f=S79f(),bob=Math.sin(f*0.07)*R*0.1,tilt=Math.sin(f*0.045)*0.12;g.save();g.translate(R*1.1,-R*0.85+bob);g.rotate(tilt);unmir(g);
+  g.globalCompositeOperation="lighter";glow(g,0,0,R*0.75,"rgba(190,255,220,A)",0.35);g.globalCompositeOperation="source-over";
+  g.fillStyle="rgba(246,250,255,.9)";g.beginPath();g.moveTo(-R*0.3,R*0.3);g.lineTo(-R*0.3,-R*0.05);g.quadraticCurveTo(-R*0.3,-R*0.42,0,-R*0.42);g.quadraticCurveTo(R*0.3,-R*0.42,R*0.3,-R*0.05);g.lineTo(R*0.3,R*0.3);
+  for(let i=0;i<4;i++){const x=R*0.3-(i+1)*R*0.15,wv=Math.sin(f*0.15+i)*R*0.03;g.quadraticCurveTo(x+R*0.075,R*0.22+wv,x,R*0.32)}g.closePath();g.fill();
+  g.fillStyle="rgba(170,200,230,.45)";g.beginPath();g.moveTo(R*0.12,-R*0.38);g.quadraticCurveTo(R*0.3,-R*0.3,R*0.3,-R*0.05);g.lineTo(R*0.3,R*0.3);g.lineTo(R*0.18,R*0.26);g.quadraticCurveTo(R*0.22,-R*0.1,R*0.12,-R*0.38);g.fill();
+  g.fillStyle="#1a1a22";e77(g,-R*0.1,-R*0.12,R*0.055,R*0.08);e77(g,R*0.1,-R*0.12,R*0.055,R*0.08);e77(g,0,R*0.06,R*0.06,R*0.075);g.fillStyle="#fff";e77(g,-R*0.115,-R*0.15,R*0.018,R*0.022);e77(g,R*0.085,-R*0.15,R*0.018,R*0.022);
+  g.fillStyle="rgba(246,250,255,.9)";e77(g,-R*0.33,R*0.02,R*0.07,R*0.05,-0.6);e77(g,R*0.33,R*0.0,R*0.07,R*0.05,0.6);g.restore()}
+// --- Zoulman : parole coupée… la bouche fermée par une fermeture éclair (dents de métal, curseur, tirette, points de couture)
+function markTape(g,R,mt){const m=mt?mt.mouth:[0,0.44];g.save();g.translate(m[0]*R,(m[1]-0.01)*R);g.rotate(-0.03);const L=R*0.42,h=R*0.07;
+  g.fillStyle="#3a3c44";rr77(g,-L,-h,L*2,h*2,h*0.6);g.fill();g.fillStyle="#c9ced6";for(let x=-L+R*0.03;x<L-R*0.02;x+=R*0.045){g.fillRect(x,-h*0.7,R*0.03,h*0.6);g.fillRect(x+R*0.022,h*0.1,R*0.03,h*0.6)}
+  g.fillStyle="rgba(255,255,255,.5)";g.fillRect(-L,-h*0.05,L*2,h*0.1);g.strokeStyle="#f2f2ec";g.lineWidth=R*0.014;for(let x=-L+R*0.04;x<L;x+=R*0.07){g.beginPath();g.moveTo(x,-h*1.25);g.lineTo(x+R*0.035,-h*0.95);g.moveTo(x,h*1.25);g.lineTo(x+R*0.035,h*0.95);g.stroke()}
+  g.fillStyle="#d8dde4";rr77(g,L-R*0.08,-h*1.2,R*0.13,h*2.4,R*0.03);g.fill();g.fillStyle="#9aa2ac";g.fillRect(L-R*0.07,-h*0.4,R*0.11,h*0.8);g.fillStyle="#e8ecf0";rr77(g,L+R*0.0,h*0.8,R*0.06,R*0.2,R*0.02);g.fill();g.fillStyle="#7a828c";e77(g,L+R*0.03,h*0.8+R*0.16,R*0.012,R*0.012);g.restore()}
+// --- Robtec : le lore lui a fait trop peur — cheveux blancs dressés, cernes, sueur froide
+function markFright(g,R){const f=S79f(),rr=srand(77);g.save();
+  for(const sd of [-1,1]){g.fillStyle="rgba(70,50,90,.38)";g.beginPath();g.ellipse(sd*R*0.3,-R*0.1,R*0.17,R*0.06,0,0,Math.PI);g.fill();g.fillStyle="rgba(70,50,90,.18)";g.beginPath();g.ellipse(sd*R*0.3,-R*0.08,R*0.2,R*0.09,0,0,Math.PI);g.fill()}
+  g.lineCap="round";for(let i=0;i<22;i++){const u=(i/21-0.5)*2,x0=u*R*0.62,y0=-R*0.78-Math.cos(u*1.2)*R*0.16,len=R*(0.45+rr()*0.5)*(1-Math.abs(u)*0.3),ang=-Math.PI/2+u*0.55+(rr()-0.5)*0.25,wv=Math.sin(f*0.25+i)*R*0.025;
+    const x1=x0+Math.cos(ang)*len,y1=y0+Math.sin(ang)*len,mx=(x0+x1)/2+Math.sin(i*2.1)*R*0.08+wv,my=(y0+y1)/2;
+    g.strokeStyle="rgba(70,70,80,.6)";g.lineWidth=R*0.07;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(mx,my,x1,y1);g.stroke();
+    g.strokeStyle=i%3?"#f6f7fa":"#d8dce4";g.lineWidth=R*0.05;g.stroke()}
+  for(const [x,y,sc] of [[0.74,-0.36,1],[0.86,-0.05,0.75]]){const yy=y*R+((f*0.6+x*90)%30)*R*0.004;g.fillStyle="#8fd0ff";g.beginPath();g.moveTo(x*R,yy-R*0.13*sc);g.quadraticCurveTo(x*R+R*0.07*sc,yy,x*R,yy+R*0.06*sc);g.quadraticCurveTo(x*R-R*0.07*sc,yy,x*R,yy-R*0.13*sc);g.fill();g.fillStyle="rgba(255,255,255,.8)";e77(g,x*R-R*0.02*sc,yy-R*0.01,R*0.015*sc,R*0.03*sc)}g.restore()}
+// --- Jean : mis en botte — de la paille plein les cheveux et au col, un brin au coin de la bouche ; la ficelle de botte autour du torse
+function markHay(g,R,mt){const m=mt?mt.mouth:[0,0.44],rr=srand(91);g.save();g.lineCap="round";
+  for(const [cx,cy,a0,n] of [[-0.42,-0.86,0.35,9],[0.08,-0.98,-0.15,11],[0.5,-0.82,-0.5,8],[-0.78,-0.35,1.2,6],[0.8,-0.3,1.9,6]])for(let k=0;k<n;k++){const a=a0+(rr()-0.5)*0.6,L=R*(0.28+rr()*0.26),off=(rr()-0.5)*R*0.22,px=cx*R-Math.sin(a0)*off,py=cy*R+Math.cos(a0)*off;
+    const x0=px-Math.cos(a)*L/2,y0=py-Math.sin(a)*L/2,x1=px+Math.cos(a)*L/2,y1=py+Math.sin(a)*L/2;g.strokeStyle="rgba(120,90,30,.45)";g.lineWidth=R*0.045;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(px+(rr()-0.5)*R*0.05,py+(rr()-0.5)*R*0.05,x1,y1);g.stroke();
+    g.strokeStyle=["#ecc85e","#d9a83a","#f4dc80"][(rr()*3)|0];g.lineWidth=R*0.03;g.stroke()}
+  g.strokeStyle="rgba(120,90,30,.5)";g.lineWidth=R*0.055;g.beginPath();g.moveTo((m[0]+0.12)*R,(m[1]+0.02)*R);g.lineTo((m[0]+0.62)*R,(m[1]-0.22)*R);g.stroke();g.strokeStyle="#ecc85e";g.lineWidth=R*0.038;g.stroke();
+  g.strokeStyle="#c9963a";g.lineWidth=R*0.02;for(let k=0;k<4;k++){g.beginPath();g.moveTo((m[0]+0.56)*R,(m[1]-0.19)*R);g.lineTo((m[0]+0.66+k*0.02)*R,(m[1]-0.3+k*0.04)*R);g.stroke()}g.restore()}
+function markTwine78(g,hw,TO,h){g.save();g.lineCap="round";for(const [y,a] of [[-TO*0.62,-0.18],[-TO*0.3,0.12]]){g.save();g.translate(0,y);g.rotate(a);g.strokeStyle="rgba(0,0,0,.3)";g.lineWidth=4*h;g.beginPath();g.moveTo(-hw-3*h,1.5*h);g.lineTo(hw+3*h,1.5*h);g.stroke();
+    g.strokeStyle="#f08a24";g.lineWidth=3*h;g.beginPath();g.moveTo(-hw-3*h,0);g.lineTo(hw+3*h,0);g.stroke();g.strokeStyle="rgba(255,220,170,.6)";g.lineWidth=1;for(let x=-hw;x<hw;x+=4*h){g.beginPath();g.moveTo(x,-1.2*h);g.lineTo(x+2*h,1.2*h);g.stroke()}g.restore()}
+  g.fillStyle="#f08a24";e77(g,hw*0.35,-TO*0.6,3.5*h,3*h);g.strokeStyle="#f08a24";g.lineWidth=2.4*h;g.beginPath();g.moveTo(hw*0.35,-TO*0.6);g.quadraticCurveTo(hw*0.5,-TO*0.45,hw*0.45,-TO*0.36);g.moveTo(hw*0.35,-TO*0.6);g.quadraticCurveTo(hw*0.18,-TO*0.42,hw*0.24,-TO*0.34);g.stroke();
+  const rr=srand(93);for(const [x,y] of [[-hw*0.7,-TO*0.98],[hw*0.6,-TO*0.96],[0,-TO*0.4]])for(let k=0;k<5;k++){const a=-Math.PI/2+(rr()-0.5)*2.2,L=(5+rr()*6)*h;g.strokeStyle="#e8c45a";g.lineWidth=1.4*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*L,y+Math.sin(a)*L);g.stroke()}g.restore()}
+// --- Johan : sous blister ! bulle de plastique sur la tête, carton « Édition limitée » au-dessus, pastille 2 €
+function markPrice(g,R,mt){g.save();const x0=-R*1.02,y0=-R*1.28,w=R*2.04,h=R*2.42;
+  g.fillStyle="rgba(214,236,255,.16)";rr77(g,x0,y0,w,h,R*0.42);g.fill();g.strokeStyle="rgba(255,255,255,.75)";g.lineWidth=R*0.035;rr77(g,x0,y0,w,h,R*0.42);g.stroke();
+  g.strokeStyle="rgba(255,255,255,.35)";g.lineWidth=R*0.08;rr77(g,x0-R*0.08,y0-R*0.04,w+R*0.16,h+R*0.1,R*0.48);g.stroke();
+  g.fillStyle="rgba(255,255,255,.4)";g.beginPath();g.moveTo(x0+R*0.24,y0+R*0.2);g.lineTo(x0+R*0.4,y0+R*0.2);g.lineTo(x0+R*0.2,y0+h-R*0.6);g.lineTo(x0+R*0.1,y0+h-R*0.7);g.closePath();g.fill();
+  g.fillStyle="rgba(255,255,255,.25)";g.fillRect(x0+w-R*0.3,y0+R*0.3,R*0.06,h*0.5);
+  const cy=y0-R*0.62;g.fillStyle="#f2c230";rr77(g,x0-R*0.1,cy,w+R*0.2,R*0.62,R*0.08);g.fill();g.fillStyle="#d8232a";g.fillRect(x0-R*0.1,cy+R*0.38,w+R*0.2,R*0.16);
+  g.fillStyle="#fbfbf6";e77(g,0,cy+R*0.14,R*0.12,R*0.08);g.strokeStyle="rgba(0,0,0,.3)";g.lineWidth=R*0.015;g.stroke();
+  unmir(g);g.textAlign="center";g.textBaseline="middle";g.fillStyle="#1a1a1e";g.font=`${R*0.17}px ${FT}`;g.fillText("ÉDITION LIMITÉE",0,cy+R*0.31);g.fillStyle="#fff";g.font=`${R*0.12}px ${FT}`;g.fillText("LE VRAI ?",0,cy+R*0.47);
+  g.restore();g.save();g.translate(R*0.62,R*0.72);g.rotate(0.25);g.fillStyle="#f08a24";e77(g,0,0,R*0.2,R*0.2);g.strokeStyle="#fff";g.lineWidth=R*0.02;g.stroke();unmir(g);g.fillStyle="#fff";g.font=`${R*0.17}px ${FT}`;g.textAlign="center";g.textBaseline="middle";g.fillText("2 €",0,R*0.01);g.restore()}
+// --- Le 7 : le ballon s'est imprimé sur le front (panneaux et coutures en relief rouge), des étoiles tournent
+function markBall(g,R){g.save();g.translate(R*0.05,-R*0.42);const r=R*0.36;g.fillStyle="rgba(226,70,78,.36)";e77(g,0,0,r,r*0.94);g.fillStyle="rgba(255,190,180,.25)";e77(g,-r*0.2,-r*0.25,r*0.5,r*0.4);
+  g.strokeStyle="rgba(170,30,40,.5)";g.lineWidth=R*0.025;const hex=(cx,cy,s)=>{g.beginPath();for(let i=0;i<6;i++){const a=i*Math.PI/3+Math.PI/6;g.lineTo(cx+Math.cos(a)*s,cy+Math.sin(a)*s)}g.closePath();g.stroke()};
+  hex(0,0,r*0.36);for(let i=0;i<6;i++){const a=i*Math.PI/3;hex(Math.cos(a)*r*0.66,Math.sin(a)*r*0.62,r*0.32)}g.restore()}
+function dizzy78(g,R){const f=S79f();for(let i=0;i<3;i++){const a=f*0.08+i*2.094,x=Math.cos(a)*R*0.75,y=-R*1.12+Math.sin(a)*R*0.16;if(Math.sin(a)<-0.2)continue;s79star(g,x,y,R*0.13,"#ffd84a");g.strokeStyle="rgba(140,90,0,.5)";g.lineWidth=R*0.015;g.stroke()}}
+// --- Alain : l'affichette de porte « Ne pas déranger » passée autour du cou (le cou dans le trou), bleu nuit, lune dorée
+function markHanger(g,hw,TO,h){const f=G?G.frame:TICK,sw=Math.sin(f*0.05)*0.05;g.save();g.translate(0,-TO+2*h);g.rotate(sw);const w=Math.max(hw*1.55,28*h),hh=w*1.15,y0=-hw*0.15;
+  g.fillStyle="rgba(0,0,0,.25)";g.beginPath();g.moveTo(-w/2+3*h,y0+2*h);g.lineTo(w/2+3*h,y0+2*h);g.lineTo(w/2+3*h,y0+hh+2*h);g.lineTo(-w/2+3*h,y0+hh+2*h);g.closePath();g.fill();
+  g.fillStyle="#1b2a52";g.beginPath();g.moveTo(-w/2,y0+w*0.3);g.quadraticCurveTo(-w/2,y0,-w*0.25,y0);g.lineTo(w*0.25,y0);g.quadraticCurveTo(w/2,y0,w/2,y0+w*0.3);g.lineTo(w/2,y0+hh-3*h);g.quadraticCurveTo(w/2,y0+hh,w/2-3*h,y0+hh);g.lineTo(-w/2+3*h,y0+hh);g.quadraticCurveTo(-w/2,y0+hh,-w/2,y0+hh-3*h);g.closePath();g.fill();
+  g.strokeStyle="#d8b45a";g.lineWidth=1.4;g.stroke();g.fillStyle="#0c1428";g.beginPath();g.ellipse(0,y0+w*0.22,w*0.2,w*0.16,0,0,6.2832);g.fill();g.strokeStyle="#d8b45a";g.lineWidth=1.2;g.stroke();
+  g.fillStyle="#f2d16b";g.beginPath();g.arc(-w*0.18,y0+hh*0.5,w*0.08,0,6.2832);g.fill();g.fillStyle="#1b2a52";g.beginPath();g.arc(-w*0.14,y0+hh*0.48,w*0.07,0,6.2832);g.fill();
+  s79star(g,-w*0.3,y0+hh*0.4,w*0.03,"#f2d16b");s79star(g,-w*0.08,y0+hh*0.38,w*0.025,"#f2d16b");
+  unmir(g);g.fillStyle="#f6ead2";g.textAlign="center";g.textBaseline="middle";g.font=`${hh*0.15}px ${FT}`;g.fillText("NE PAS",w*0.08,y0+hh*0.62);g.fillText("DÉRANGER",0,y0+hh*0.8);g.restore()}
 
 window.__game={get LS(){return LS},NET,get G(){return G},get fx(){return fx},newMatch,ROSTER,step,render,P,startCine,pause:v=>{paused=v},ARENAS,getBG,ctx:()=>ctx};
 </script>
