@@ -365,7 +365,7 @@ canvas#c{position:absolute;display:block}
   <div class="logo"><div class="t1">Fighter</div><div class="t2">Khey</div></div>
   <div class="press">APPUIE SUR L'ÉCRAN</div>
   <div class="ver l">9 COMBATTANTS · 11 À VENIR</div>
-  <div class="ver">V8.3</div>
+  <div class="ver">V8.4</div>
 </div>
 
 <div class="screen" id="sMenu">
@@ -379,7 +379,7 @@ canvas#c{position:absolute;display:block}
     <div class="mi" data-mode="options" data-ic="◐" data-t="Options" data-desc="Musique, bruitages, voix de l'annonceur, sang et blessures, et le juke-box pour écouter toutes les musiques du jeu."><i>06</i>Options</div>
   </div>
   <div class="mright"><div class="mcard" id="mcard"><div class="ic" id="mcIc"></div><div class="ct" id="mcT"></div><div class="cd" id="mcD"></div><div class="tag" id="mcTag">BIENTÔT</div></div></div>
-  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V8.3</span></div>
+  <div class="mfoot"><span>MENU PRINCIPAL</span><span>V8.4</span></div>
 </div>
 
 <div class="screen" id="sOptions">
@@ -16436,7 +16436,7 @@ stWire();beWire();img(CHLOE_FACE);gfxApply();resize();show("sTitle");requestAnim
    Transport : MQTT sur WebSocket via des serveurs publics gratuits (aucun compte). Le 1er caractère du code dit quel serveur.
    Combat : « lockstep » avec retard d'entrée — chaque téléphone calcule le combat lui-même avec les touches des deux joueurs,
    au même rythme d'images ; les spectateurs du roi de la colline calculent aussi le combat à partir des mêmes touches. */
-const NET_PV="8.3",NET_FAST=/[?&]fast=1/.test(location.search);
+const NET_PV="8.4",NET_FAST=/[?&]fast=1/.test(location.search);
 // serveurs publics essayés dans l'ordre (le dernier passe par le port 443, utile si un wifi bloque les autres ports)
 // plusieurs serveurs publics en même temps : chaque message part sur tous ceux qui répondent (si un réseau en bloque un, les autres prennent le relais)
 const NETB=[["wss://broker.emqx.io:8084/mqtt"],["wss://broker.hivemq.com:8884/mqtt"],["wss://test.mosquitto.org:8081/mqtt"],["wss://mqtt.eclipseprojects.io:443/mqtt"],["wss://public.cloud.shiftr.io",{u:"public",p:"public"}]];
@@ -16641,7 +16641,7 @@ function netTick(){
    Chaque joueur voit ses propres coups tout de suite (2 à 4 images de délai seulement). Les touches de l'adversaire
    qui ne sont pas encore arrivées sont devinées (il garde les mêmes touches) ; quand les vraies arrivent et sont
    différentes, on revient en arrière et on rejoue les dernières images en un éclair, sans son. */
-const RB_MAXR=12;let RB_REPLAY=false;const RB_SKIP=new Set();
+const RB_MAXR=20;let RB_REPLAY=false;const RB_SKIP=new Set();
 function rbInitSkip(){if(RB_SKIP.size)return;const add=o=>{if(o&&typeof o==="object"&&!RB_SKIP.has(o)){RB_SKIP.add(o);for(const k in o)add(o[k])}};
   for(const d of ROSTER)add(d);for(const k in P)add(P[k]);for(const a of ARENAS)add(a);add(SUPP);add(CINE_CFG);add(STYLE_COL)}
 function rbClone(v,m){
@@ -16660,7 +16660,7 @@ function rbConf(L,s){let c=L.conf[s];while(L.w[s][c+1]!==undefined)c++;L.conf[s]
 function rbPred(L,s){const c=L.conf[s];return c>=0&&L.w[s][c]!==undefined?L.w[s][c]:0}
 function rbSim(L,n){
   const R=1-L.side,wl=L.w[L.side][n],wr=L.w[R][n]!==undefined?L.w[R][n]:rbPred(L,R);
-  L.snap[n]=rbSave();L.used[n]=wr;L.curW=L.side===0?[wl,wr]:[wr,wl];
+  if(L.w[R][n]===undefined)L.snap[n]=rbSave();L.used[n]=wr;L.curW=L.side===0?[wl,wr]:[wr,wl];
   const MR=Math.random;Math.random=nrand;try{step()}finally{Math.random=MR;if(LS)LS.curW=null}
   if(LS!==L)return;
   L.frame=n+1;
@@ -16707,7 +16707,7 @@ function netStartMatch(m){
   RS=m.sd>>>0||7;hitstop=0;slowmo=0;superFreeze=0;superUser=null;slowAcc=0;flash=0;shake=0;paused=false;
   for(const k in keys)keys[k]=0;NLATCH=0;
   rbInitSkip();
-  LS={mid:m.mid,side,delay:m.dl,frame:0,w:[[],[]],last:[m.dl-1,m.dl-1],conf:[m.dl-1,m.dl-1],snap:{},used:{},hashTmp:{},rbFrom:null,rb:0,rbDepth:0,advS:null,slowC:0,pend:[],pendF:-1,curW:null,live:true,stall:0,stallT:0,hash:{},rh:{},sent:[],needT:0,desync:0};
+  LS={mid:m.mid,side,delay:m.dl,frame:0,w:[[],[]],last:[m.dl-1,m.dl-1],conf:[m.dl-1,m.dl-1],snap:{},used:{},hashTmp:{},rbFrom:null,rb:0,rbDepth:0,advS:null,slowC:0,rawQ:[],rawMin:null,rRa:null,syncCd:0,pend:[],pendF:-1,curW:null,live:true,stall:0,stallT:0,hash:{},rh:{},sent:[],needT:0,desync:0};
   for(let f=0;f<m.dl;f++){LS.w[0][f]=0;LS.w[1][f]=0}
   if(m.mode==="coop"){coSkip();coStart({lv:m.lv||0,heroes:[{c:m.ca,name:m.na},{c:m.cb,name:m.nb}],seed:m.sd,online:m,side,ck:m.ck||0});root.classList.toggle("spec",side<0);return}
   newMatch(ROSTER[m.ca]||ROSTER[0],ROSTER[m.cb]||ROSTER[0],"online",1,false,m.ar);
@@ -16720,12 +16720,12 @@ function netOnInputs(m,via){
   const a=LS.w[m.s];for(let k=0;k<m.w.length;k++){if(a[m.f+k]===undefined)a[m.f+k]=m.w[k]}
   const nw=m.f+m.w.length-1>LS.last[m.s];if(nw)LS.last[m.s]=m.f+m.w.length-1;
   if(LS.side>=0&&m.s!==LS.side){rbOnInputs(LS,m.s);if(via)LS.p2pIn=(LS.p2pIn||0)+1;else LS.mqIn=(LS.mqIn||0)+1;
-    if(nw){const ow=via&&p2pRtt(via)?p2pRtt(via)/2:NET.rtt;const est=(m.f+m.w.length-1-LS.delay)+ow/16.67,adv=LS.frame-est;LS.advS=LS.advS==null?adv:LS.advS*0.85+adv*0.15}}
+    if(m.fr!=null){const A=LS.rawQ;A.push(LS.frame-m.fr);if(A.length>40)A.shift();let mn=A[0];for(let i=1;i<A.length;i++)if(A[i]<mn)mn=A[i];LS.rawMin=mn;if(m.ra!=null)LS.rRa=m.ra}}
 }
 // chaque envoi répète aussi les 6 images précédentes : un message perdu ne bloque pas le combat
-function netFlush(){if(!LS||!LS.pend.length)return;const a=LS.w[LS.side],f0=Math.max(0,LS.pendF-6);netSend({t:"i",mid:LS.mid,s:LS.side,f:f0,w:a.slice(f0,LS.pendF+LS.pend.length)});LS.pend=[];LS.pendF=-1}
+function netFlush(){if(!LS||!LS.pend.length)return;const a=LS.w[LS.side],f0=Math.max(0,LS.pendF-6);const o={t:"i",mid:LS.mid,s:LS.side,f:f0,w:a.slice(f0,LS.pendF+LS.pend.length),fr:LS.frame};if(LS.rawMin!=null)o.ra=LS.rawMin;netSend(o);LS.pend=[];LS.pendF=-1}
 function netResend(f){const a=LS.w[LS.side];const top=LS.frame+LS.delay;if(f<0||f>top)return;const w=[];for(let i=f;i<=top&&w.length<240;i++){if(a[i]===undefined)break;w.push(a[i])}
-  if(w.length)netSend({t:"i",mid:LS.mid,s:LS.side,f,w})}
+  if(w.length){const o={t:"i",mid:LS.mid,s:LS.side,f,w,fr:LS.frame};if(LS.rawMin!=null)o.ra=LS.rawMin;netSend(o)}}
 function netVals(){if(G&&G.co)return coVals();const r=v=>Math.round(v*1000)/1000,o=[];for(const f of [G.p1,G.p2])o.push(r(f.x),r(f.y),r(f.vx||0),r(f.vy||0),f.hp,r(f.meter||0));return o}
 function netCheck(f){const a=LS.hash[f],b=LS.rh[f];if(!a||!b||LS.side===0)return;delete LS.rh[f];
   let bad=false;for(let i=0;i<a.length;i++)if(Math.abs(a[i]-b[i])>0.002)bad=true;
@@ -16756,7 +16756,7 @@ function netLoop(){
   if(document.hidden){acc=0;if(LS)LS.lastLoop=performance.now();return}
   if(LS&&LS.side>=0){const L=LS;
     if(L.rbFrom!=null)rbRewind(L);
-    {const gap=L.frame-L.conf[1-L.side],ev=gap>9?2:(L.advS!=null&&L.advS>3)||gap>7?3:(L.advS!=null&&L.advS>1)?5:0;if(ev&&acc>=FR-0.3&&(++L.slowC%ev===0))acc-=FR} // on est en avance : on ralentit (d'autant plus que l'écart grandit) pour rester calés
+    {const d=L.rawMin!=null&&L.rRa!=null?(L.rawMin-L.rRa)/2:0;L.advS=d;if(L.syncCd>0)L.syncCd--;else if(d>=1.5&&acc>=FR-0.3){acc-=FR;L.slowC++;L.syncCd=d>=5?6:d>=3?12:20}} // seul le téléphone vraiment en avance attend une image (plus souvent si l'écart est grand) ; le retard du réseau ne ralentit plus le jeu
     while(acc>=FR-0.3&&LS===L&&L.live){if(!netStep()){acc=0;break}acc-=FR;st++}
     if(LS===L&&L.live)rbHashes(L);
     // temps passé à attendre l'adversaire, compté seulement quand ce téléphone tourne (une mise en veille ne compte pas)
@@ -17691,9 +17691,9 @@ function netDelayFor(A,B){
   if(A.id===NET.me&&p2pRtt(B.id))ks.push(p2pRtt(B.id));if(B.id===NET.me&&p2pRtt(A.id))ks.push(p2pRtt(A.id));
   if(A.pr&&A.pr[B.id])ks.push(A.pr[B.id]);if(B.pr&&B.pr[A.id])ks.push(B.pr[A.id]);
   if(ks.length)pr=Math.min(...ks);
-  if(pr){const ow=pr/2;return Math.max(1,Math.min(4,Math.round(ow/16.67*0.45+0.35)))}
+  if(pr){const l=pr/2/16.67;return Math.max(1,Math.min(7,Math.max(Math.round(l*0.45+0.35),Math.ceil(l-9))))}
   const oneWay=((A.id===NET.me?NET.rtt:A.rtt||90)+(B.id===NET.me?NET.rtt:B.rtt||90))/2;
-  return Math.max(2,Math.min(4,Math.round(oneWay/16.67*0.45)))}
+  const l=oneWay/16.67;return Math.max(2,Math.min(7,Math.max(Math.round(l*0.4),Math.ceil(l-9))))}
 
 /* ================= V7.4 · fluidité : tout ce qui se fabrique une seule fois est fait avant d'en avoir besoin =================
    Avant : au premier coup reçu, le visage « flash » blanc (contour + silhouette, 17 dessins d'une image 512×512) se fabriquait
