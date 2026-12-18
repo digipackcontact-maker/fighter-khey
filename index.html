@@ -75,11 +75,11 @@ async function open(code,auto){
   code=norm(code);if(code.length<3)return false;
   if(!window.crypto||!crypto.subtle){say("Ce navigateur ne peut pas ouvrir le jeu.",1);return false}
   if(!auto){load.style.display="flex"}
-  let r=null;try{r=await fetch("g/"+(await sha("fk-porte|"+code)).slice(0,20)+".bin",{cache:"no-cache"})}catch(e){}
+  let r=null,b64=false;const id=(await sha("fk-porte|"+code)).slice(0,20);try{r=await fetch("g/"+id+".bin",{cache:"no-cache"});if(!r.ok){const r2=await fetch("g/"+id+".txt",{cache:"no-cache"});if(r2.ok){r=r2;b64=true}}}catch(e){}
   if(!r||!r.ok){load.style.display="none";if(!auto){say(r?"Code inconnu":"Pas de réseau, réessaie",1);slots.classList.remove("shake");void slots.offsetWidth;slots.classList.add("shake")}return false}
   try{
     load.style.display="flex";
-    const buf=new Uint8Array(await r.arrayBuffer());
+    let buf;if(b64){const t=atob((await r.text()).trim());buf=new Uint8Array(t.length);for(let i=0;i<t.length;i++)buf[i]=t.charCodeAt(i)}else buf=new Uint8Array(await r.arrayBuffer());
     const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
     const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:buf.slice(4,20),iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
     const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:buf.slice(20,32)},key,buf.slice(32)));
